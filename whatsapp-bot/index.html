@@ -280,7 +280,7 @@ details.more[open]{padding-bottom:6px}
 </header>
 
 <nav class="nav" aria-label="ניווט במדריך"><div class="scroll">
- <a href="#how">איך זה עובד</a><a href="#need">מה צריך</a><a href="#s1">1. התקנה</a><a href="#s2">2. כתובת חיצונית</a><a href="#s3">3. ג'מיני</a><a href="#s4">4. הרשאות</a><a href="#s5">5. אפליקציה במטא</a><a href="#s6">6. <bdi>Token</bdi> ו־<bdi>App secret</bdi></a><a href="#s7">7. הגדרת הבוט</a><a href="#s8">8. חיבור והפעלה</a><a href="#alerts">התראות</a><a href="#safety">אבטחה</a><a href="#trouble">תקלות</a>
+ <a href="#how">איך זה עובד</a><a href="#need">מה צריך</a><a href="#s1">1. התקנה</a><a href="#s2">2. כתובת חיצונית</a><a href="#s3">3. ג'מיני</a><a href="#s4">4. הרשאות</a><a href="#s5">5. אפליקציה במטא</a><a href="#s6">6. <bdi>Token</bdi> ו־<bdi>App secret</bdi></a><a href="#s7">7. הגדרת הבוט</a><a href="#s8">8. חיבור ופרסום</a><a href="#alerts">התראות</a><a href="#safety">אבטחה</a><a href="#trouble">תקלות</a>
 </div></nav>
 
 <main>
@@ -521,7 +521,7 @@ whatsapp_business_management</pre></div>
 
 <!-- STEP 8 -->
 <article class="step" id="s8">
- <div class="shead"><span class="num">8</span><div><h2>חיבור למטא, רישום והפעלה</h2><span class="time">כ־15 דקות</span></div></div>
+ <div class="shead"><span class="num">8</span><div><h2>חיבור למטא, רישום ופרסום</h2><span class="time">כ־15 דקות</span></div></div>
  <div class="cols">
   <div>
    <h3 style="margin-top:6px">חיבור הכתובת</h3>
@@ -549,10 +549,18 @@ data:
    <div class="codebox"><pre>action: whatsapp_assist.subscribe_app
 data:
   waba_id: "987654321098765"</pre></div>
-   <h3>הפעלה</h3>
+   <h3>פרסום האפליקציה במטא (חובה)</h3>
+   <div class="note warn"><span>כל עוד האפליקציה לא פורסמה, מטא שולחת רק הודעות בדיקה מלוח הבקרה. הודעות אמיתיות מוואטסאפ לא יגיעו להום אסיסטנט, גם לא ממכם. הפרסום הוא מה שמפעיל את הבוט, ועושים אותו רק אחרי שהכתובת, קוד האימות והרישום לשדה <bdi>messages</bdi> מוגדרים.</span></div>
    <ol class="do">
-    <li>במטא, ב־<span class="path">App settings › Basic</span>, מלאו את <span class="path">Privacy policy URL</span>. מטא דורשת אותה לפני הפעלה. הדרך הקלה: כתבו את המדיניות במסמך גוגל, ובחרו <span class="path">File › Share › Publish to web</span>. הדביקו את הקישור שתקבלו.</li>
-    <li>העבירו את מצב האפליקציה ל־<span class="path">Live</span>: בתפריט האפליקציה באתר המפתחים, ב־<span class="path">Publish</span>.</li>
+    <li>באתר המפתחים, בתפריט שמשמאל: <span class="path">App settings › Basic</span> (בעברית: בסיסי).</li>
+    <li>מלאו את <span class="path">Privacy policy URL</span>. בלי זה אי אפשר לפרסם. הדרך הקלה: כתבו את המדיניות במסמך גוגל, בחרו <span class="path">File › Share › Publish to web</span> והדביקו את הקישור שתקבלו. יש דוגמה לטקסט למטה.</li>
+    <li>בשדה <span class="path">Category</span> בחרו <span class="path">Utility &amp; productivity</span> (בעברית: תועלת ופרודוקטיביות). את <span class="path">User data deletion</span> השאירו ריק: הוא לא חובה.</li>
+    <li>לחצו למטה מימין <span class="path">Save Changes</span>. תופיע הודעה שהשינויים נשמרו. ייתכן שמטא תבקש שוב את סיסמת הפייסבוק. אם היא נדחית, בדקו שהמקלדת באנגלית.
+     <figure class="shot" style="max-width:620px"><div class="sw"><img src="shots/s8o-basic.png" alt="" loading="lazy"><span class="bx" style="left:0.6%;top:75%;width:29.5%;height:6%"></span><span class="bx" style="left:39%;top:51.5%;width:25.3%;height:7%"></span><span class="bx" style="left:39%;top:90%;width:25.3%;height:7%"></span></div><figcaption><bdi>Basic</bdi> בתפריט, <bdi>Privacy policy URL</bdi> ו־<bdi>Category</bdi>. השדות האפורים הוסתרו בצילום</figcaption></figure></li>
+    <li>בתפריט שמשמאל לחצו <span class="path">Publish</span> (בעברית: פרסום), שמסומן <span class="path">Unpublished</span>. בדף יופיע שכל ההגדרות הנדרשות הושלמו, ומתחת מקרה השימוש של וואטסאפ. לחצו על הכפתור הכחול <span class="path">Publish</span> למטה מימין.
+     <figure class="shot" style="max-width:620px"><div class="sw"><img src="shots/s8p-publish.png" alt="" loading="lazy"><span class="bx" style="left:0%;top:23%;width:18.5%;height:5%"></span><span class="bx" style="left:91.4%;top:95%;width:6.8%;height:4.5%"></span></div><figcaption><bdi>Publish</bdi> בתפריט, ואז הכפתור <bdi>Publish</bdi> למטה</figcaption></figure></li>
+    <li>בחלון שנפתח לחצו <span class="path">Done</span>. בתפריט יופיע עכשיו <span class="path">Published</span>.
+     <figure class="shot" style="max-width:620px"><div class="sw"><img src="shots/s8q-published.png" alt="" loading="lazy"><span class="bx" style="left:62.5%;top:48.5%;width:5.6%;height:4.6%"></span><span class="bx" style="left:11.8%;top:23.6%;width:6.6%;height:4%"></span></div><figcaption>האפליקציה פורסמה: <bdi>Done</bdi>, והסימון בתפריט מתחלף ל־<bdi>Published</bdi></figcaption></figure></li>
     <li>שלחו לבוט הודעה מטלפון מורשה. כדי להתחיל שיחה מאפס, כתבו "שיחה חדשה".</li>
    </ol>
    <div class="note warn"><span>מדיניות הפרטיות צריכה להיות דף ציבורי שמתאר בכנות אילו נתונים עוברים דרך הבוט. אם אינכם בטוחים מה לכתוב, היעזרו באיש מקצוע.</span></div>
@@ -614,7 +622,7 @@ data:
   <thead><tr><th>מה קורה</th><th>מה לבדוק</th></tr></thead>
   <tbody>
    <tr><td>מטא לא מצליחה לאמת את הכתובת</td><td>שהגישה מרחוק פעילה, שהכתובת כוללת את הסיומת המלאה, שהאינטגרציה הותקנה והום אסיסטנט הופעל מחדש, ושקוד האימות זהה בשני המקומות.</td></tr>
-   <tr><td>הבוט לא עונה בכלל</td><td>שהמספר שלכם ברשימת המורשים, שהאדם מקושר למשתמש, שהרצתם את שתי פעולות הרישום, שנרשמתם לשדה ההודעות ושהאפליקציה במצב פעיל.</td></tr>
+   <tr><td>הבוט לא עונה בכלל</td><td>שהמספר שלכם ברשימת המורשים, שהאדם מקושר למשתמש, שהרצתם את שתי פעולות הרישום, שנרשמתם לשדה ההודעות ושהאפליקציה פורסמה (בתפריט שלה כתוב <bdi>Published</bdi>). לפני הפרסום מגיעות רק הודעות בדיקה.</td></tr>
    <tr><td>עבד יום אחד והפסיק</td><td>כנראה השתמשתם ב<bdi>Access token</bdi> הזמני. צרו <bdi>Access token</bdi> של <bdi>System user</bdi> (שלב 6) והחליפו אותו בהגדרות האינטגרציה.</td></tr>
    <tr><td>הבוט אומר שהשירות עמוס</td><td>ג'מיני עמוס או שהמכסה של המפתח נגמרה. נסו שוב בעוד דקה, ובדקו את המכסה בגוגל אי־איי סטודיו.</td></tr>
    <tr><td>הבוט לא מכיר מכשיר</td><td>המכשיר לא חשוף לעוזר. חזרו לשלב 4.</td></tr>
