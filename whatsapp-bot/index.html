@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בוט וואטסאפ להום אסיסטנט: מדריך התקנה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE: a calm, patient friend who knows smart homes; honest about cost and effort.
+   IDEA: a printed setup manual for a home appliance: numbered steps, each with its own annotated screen.
+   PICTURE: a phone chatting with "the home", then the path of a message drawn as a flow.
+   COLOUR and TYPE: HomeMindIL by RS brand: indigo #5B5BF0, mint #22C3A6, ink #14213D on soft white; Heebo + JetBrains Mono.
+   LAYOUT: hero with phone, flow band, checklist, eight step cards with mock screens, then reference sections. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F5F7FC,#0E1424);--paper:light-dark(#FFFFFF,#161E33);--ink:light-dark(#14213D,#E8ECF7);--muted:light-dark(#56627F,#A3AECB);
+ --line:light-dark(#E3E8F4,#26304A);--indigo:light-dark(#4B4BE0,#8C8CFF);--indigo-bg:light-dark(#EEF0FF,#22264A);
+ --mint:light-dark(#139E86,#4FD8BE);--mint-bg:light-dark(#E3F8F3,#13302C);--warn:light-dark(#B45309,#F4B860);--warn-bg:light-dark(#FFF6E6,#33270F);
+ --red:light-dark(#C2410C,#FF9C7A);--red-bg:light-dark(#FFF0EA,#3A1F17);--code:light-dark(#F1F3FA,#0B1020);--shadow:light-dark(#14213D14,#00000055)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Heebo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--indigo);font-weight:600;text-underline-offset:3px}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.86em}
+code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.05;font-weight:900;margin:14px 0 18px;text-wrap:balance;letter-spacing:-.5px}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h3{font-size:21px;line-height:1.3;margin:22px 0 8px}
+p{margin:0 0 12px}
+.lead{font-size:20px;color:var(--muted);max-width:40em}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.phone{animation:none!important}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 85% 0%,light-dark(#DCDFFF,#232A5C) 0,transparent 70%),radial-gradient(50% 60% at 0% 100%,light-dark(#CFF3EA,#123A35) 0,transparent 70%),var(--bg)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:20px;direction:ltr}
+.brand b{color:var(--indigo)}
+.bname{display:inline-flex;align-items:baseline;gap:0}.bname small{font-size:.62em;font-weight:600;color:var(--muted);margin-left:8px;letter-spacing:.3px}
+.foot .bname small{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#5B5BF0,#22C3A6);display:grid;place-items:center;box-shadow:0 8px 22px #5B5BF040}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:15px;line-height:1.35;box-shadow:0 4px 14px var(--shadow)}
+.fact b{display:block;font-size:17px}
+.phone{width:min(340px,100%);margin-inline:auto;aspect-ratio:9/15;border-radius:44px;background:#0B1324;padding:12px;box-shadow:0 34px 70px var(--shadow);transform:rotate(-3deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-3deg) translateY(-8px)}}
+.screen{height:100%;border-radius:34px;background:#EFEAE2;background-image:radial-gradient(#d9d2c5 1px,transparent 1.4px);background-size:18px 18px;color:#111B21;overflow:hidden;display:flex;flex-direction:column}
+.chathead{background:#008069;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.2}
+.chathead small{display:block;font-weight:400;opacity:.85;font-size:12.5px}
+.av{width:38px;height:38px;border-radius:50%;background:#DFE5E7;display:grid;place-items:center}
+.av svg{stroke:#8696A0}
+.msgs{flex:1;overflow:hidden;justify-content:flex-end;padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.38}
+.m{max-width:82%;padding:6px 9px 4px;border-radius:8px;box-shadow:0 1px .5px #0b141a26}
+.m.bot{align-self:flex-start;background:#fff;border-top-right-radius:0}
+.m.me{align-self:flex-end;background:#D9FDD3;border-top-left-radius:0}
+.m i{display:block;font-style:normal;font-size:11px;color:#667781;text-align:left;direction:ltr;margin-top:1px}
+.m.me i::after{content:" \2713\2713";color:#53BDEB;letter-spacing:-3px;margin-left:3px}
+.wbar{display:flex;gap:8px;align-items:center;padding:8px 10px 12px}
+.wbar span{flex:1;background:#fff;border-radius:20px;padding:9px 14px;font-size:13.5px;color:#8696A0}
+.wbar b{width:38px;height:38px;border-radius:50%;background:#00A884;display:grid;place-items:center}
+.sample{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+
+/* section nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;max-width:1080px;margin:0 auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.nav a{white-space:nowrap;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--indigo-bg);color:var(--indigo);outline:none}
+@media(max-width:900px){.nav{position:static}}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;align-items:stretch}
+.node{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;box-shadow:0 8px 22px var(--shadow);margin-inline:14px}
+.node:not(:last-child)::after{content:"";position:absolute;top:50%;left:-24px;width:20px;height:2px;background:var(--indigo)}
+.node:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 5px);left:-26px;border:6px solid transparent;border-right-color:var(--indigo);border-left:0}
+.node .ic{width:46px;height:46px;border-radius:14px;margin:0 auto 10px;display:grid;place-items:center;background:var(--indigo-bg);color:var(--indigo)}
+.node.ai .ic{background:var(--mint-bg);color:var(--mint)}
+.node b{display:block;font-size:16px;line-height:1.3}
+.node span{display:block;font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:4px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr);gap:22px}.node{margin:0}.node:not(:last-child)::after{top:auto;bottom:-18px;left:50%;width:2px;height:14px}.node:not(:last-child)::before{top:auto;bottom:-24px;left:calc(50% - 5px);border:6px solid transparent;border-top-color:var(--indigo);border-bottom:0}}
+
+/* checklist */
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.item .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--indigo-bg);color:var(--indigo)}
+.item b{display:block;font-size:17px;line-height:1.35}
+.item p{font-size:15px;color:var(--muted);margin:4px 0 0;line-height:1.55}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:16px;margin-top:14px}
+th,td{text-align:start;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--code);font-weight:700;font-size:15px}
+tr:last-child td{border-bottom:0}
+
+/* steps */
+.step{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);margin-top:26px;box-shadow:0 14px 40px var(--shadow);break-inside:auto}
+.shead{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+.num{flex:none;width:54px;height:54px;border-radius:16px;background:var(--indigo);color:#fff;font-weight:900;font-size:26px;display:grid;place-items:center}
+.shead h2{margin:0;font-size:clamp(24px,3vw,32px)}
+.time{font-size:14px;color:var(--muted);font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+ol.do{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.do>li{counter-increment:s;position:relative;padding-inline-start:40px;margin-bottom:12px}
+ol.do>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--indigo-bg);color:var(--indigo);font-weight:800;font-size:15px;display:grid;place-items:center}
+.path{display:inline;unicode-bidi:isolate;white-space:nowrap;background:var(--indigo-bg);color:var(--indigo);border-radius:6px;padding:1px 7px;font-weight:600;font-size:.94em}
+
+/* notes */
+.note{border-radius:16px;padding:14px 18px;margin:14px 0;font-size:15.5px;line-height:1.6;display:flex;gap:12px}
+.note::before{flex:none;font-weight:800;border-radius:8px;padding:0 8px;height:26px;display:grid;place-items:center;font-size:13px}
+.note.tip{background:var(--mint-bg)}.note.tip::before{content:"טיפ";background:var(--mint);color:var(--paper)}
+.note.warn{background:var(--warn-bg)}.note.warn::before{content:"שימו לב";background:var(--warn);color:var(--paper)}
+.note.lock{background:var(--red-bg)}.note.lock::before{content:"שימו לב";background:var(--red);color:var(--paper)}
+
+/* code */
+.codebox{position:relative;margin:12px 0}
+.codebox pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:14px;padding:14px 16px;padding-inline-end:16px;padding-top:40px;direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.6}
+.copy{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;font:600 13px Heebo,sans-serif;padding:4px 12px;min-height:32px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+
+/* mock screens */
+.mock{background:#fff;color:#1d2433;border-radius:18px;border:1px solid #DDE3F0;box-shadow:0 18px 44px var(--shadow);overflow:hidden;direction:ltr;font-family:Heebo,system-ui,sans-serif;font-size:14px;line-height:1.45}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F2F4FA;border-bottom:1px solid #E3E8F4;font-size:12.5px;color:#66708A}
+.bar i{width:10px;height:10px;border-radius:50%;background:#D5DAE6}
+.bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb{padding:18px;position:relative}
+.mt{font-weight:800;font-size:16px;margin-bottom:12px}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:12px;color:#66708A;margin-bottom:3px}
+.fld div{border:1px solid #D5DAE6;border-radius:8px;padding:7px 10px;background:#FAFBFE;font-family:'JetBrains Mono',monospace;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld.rtl{direction:rtl;text-align:right}.fld.rtl div{direction:ltr;text-align:left}
+.hl{position:relative;box-shadow:0 0 0 3px #5B5BF0;border-radius:9px}
+.fld.hl{box-shadow:none}.fld.hl div{box-shadow:0 0 0 3px #5B5BF0;border-color:#5B5BF0}
+.btn{display:inline-block;background:#4B4BE0;color:#fff;border-radius:8px;padding:7px 16px;font-weight:700;font-size:13px}
+.btn.ghost{background:#EEF0FF;color:#4B4BE0}
+.tg{display:inline-block;width:34px;height:20px;border-radius:999px;background:#22C3A6;position:relative;vertical-align:middle}
+.tg::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.chk::before{content:"✓";width:16px;height:16px;border-radius:4px;background:#4B4BE0;color:#fff;font-size:11px;display:grid;place-items:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #EEF1F7}
+.row:last-child{border-bottom:0}
+.fld,.row,.btn,.hl{position:relative}
+.pin{position:absolute;top:-12px;right:-12px;width:26px;height:26px;border-radius:50%;background:#F43F5E;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;box-shadow:0 4px 10px #F43F5E66;z-index:2;font-family:Heebo,sans-serif}
+.pin.l{right:auto;left:-12px}.row .pin{top:50%;margin-top:-13px;right:-14px}
+.shot{margin:0 auto 20px}.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #DDE3F0;box-shadow:0 14px 36px var(--shadow)}.shot figcaption{font-size:13.5px;color:var(--muted);text-align:center;margin-top:8px}
+.sw{position:relative;display:block}.sw .pp{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#F0384F;color:#fff;font:700 16px/30px Heebo,system-ui,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.45);border:2px solid #fff;direction:ltr}
+.step .cols{grid-template-columns:minmax(0,1fr)}.step .cols>div:empty{display:none}
+.do li .shot,.step .shot.in{margin:14px 0 18px;max-width:560px}
+.sw .bx{position:absolute;border:2.5px solid #F0384F;border-radius:7px;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 12px rgba(240,56,79,.35)}
+.do li .codebox{margin-top:10px}.do li .codebox pre{white-space:pre-wrap;word-break:break-all}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+.legend{font-size:14.5px;color:var(--muted);margin-top:10px;padding:0;list-style:none}
+.legend li{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}
+.legend b{flex:none;width:20px;height:20px;border-radius:50%;background:#F43F5E;color:#fff;font-size:11px;display:grid;place-items:center}
+
+/* footer */
+.foot{background:var(--ink);color:var(--bg)}
+.foot a{color:light-dark(#9FE8DA,#139E86)}
+.foot p{color:color-mix(in srgb,var(--bg) 78%,transparent);font-size:15px}
+.foot .brand b{color:light-dark(#A9A9FF,#4B4BE0)}
+
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.phone{width:min(300px,80%)}}
+@media(max-width:600px){.path{white-space:normal;display:inline-block;direction:ltr;max-width:100%;line-height:1.45;padding:2px 7px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}body{font-size:16px}}
+
+@page{size:A4;margin:14mm 12mm}
+@media print{
+ .step .cols{grid-template-columns:1fr !important}.do li .shot img{max-height:240px}
+ .sw{display:block;width:fit-content;max-width:100%;margin:0 auto}.sw .bx{box-shadow:none!important}.do li .shot,.step .shot.in{margin-inline:0!important;max-width:100%!important}.sw .pp{width:22px;height:22px;font-size:12px;line-height:22px}
+ .shot{break-inside:avoid}.shot img{box-shadow:none;max-height:300px;width:auto;max-width:100%;margin:0 auto}.shot figcaption{font-size:11.5px}
+ :root{color-scheme:light}
+ body{font-size:13px;background:#fff}
+ .nav,.copy{display:none!important}
+ .band{padding:10px 0}
+ .hero{background:#fff}
+ .phone{animation:none;width:240px;box-shadow:none}
+ .step,.item,.node,.mock,.fact{box-shadow:none}
+ .step{border:1px solid #E3E8F4;padding:18px;margin-top:16px;border-radius:18px}
+ .shead{break-after:avoid}h2,h3{break-after:avoid}
+ .hero .in{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:20px}
+ .phone,.phone[style]{transform:none!important;width:210px!important}
+ .m,.logo,.pin,.fact{box-shadow:none!important}
+ .need{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .item{padding:12px}
+ .flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .node{padding:10px 6px;margin-inline:8px}.node span{font-size:11px}
+ #s8 .phone{display:none}
+ .node:not(:last-child)::after{top:50%;bottom:auto;left:-14px;width:12px;height:2px}
+ .node:not(:last-child)::before{top:calc(50% - 5px);bottom:auto;left:-16px;border:5px solid transparent;border-right-color:#4B4BE0;border-left:0}
+ .note{font-size:12.5px}.lead{font-size:15px}.legend,.cap{font-size:11.5px}table{font-size:12.5px}.codebox pre{font-size:11.5px}
+ .codebox pre{padding-top:12px;white-space:pre-wrap;word-break:break-all}
+ h3{font-size:16px;margin:14px 0 6px}
+ .item b{font-size:14px}.item p{font-size:12px}
+ .mock,.note,.codebox,.item,table,.node{break-inside:avoid}
+ .cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+ h1{font-size:40px}h2{font-size:26px}
+ a{color:#4B4BE0}
+ .foot{background:#fff;color:#14213D;border-top:2px solid #E3E8F4}.foot p{color:#56627F}.foot a{color:#4B4BE0}
+ .printurl{display:inline!important}
+}
+.printurl{display:none;font-family:'JetBrains Mono',monospace;font-size:.8em;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+
+details.more{margin:14px 0;border:1px solid var(--line);border-radius:16px;padding:0 16px;background:var(--indigo-bg)}
+details.more>summary{cursor:pointer;font-weight:700;color:var(--indigo);padding:13px 0;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-block;width:1.3em;font-weight:800}
+details.more[open]>summary::before{content:"−"}
+details.more[open]{padding-bottom:6px}
+.shot img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(8,12,24,.92);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.lb .sw{width:min(1000px,100%)!important;max-width:none!important;margin:auto;flex:none}
+.lb .sw img{width:100%;max-height:none;border-radius:10px}
+.lb .x{position:fixed;top:10px;left:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;line-height:40px}
+@media(max-width:600px){
+ .step{padding:16px 14px;border-radius:20px}
+ ol.do>li{padding-inline-start:34px}
+ .do li .shot,.step .shot.in{max-width:none!important;margin-inline-start:-34px;margin-block:12px 16px}
+ .step .shot.in{margin-inline-start:0}
+ .shot img{border-radius:10px}
+ .shot figcaption::after{content:" · הקישו להגדלה";opacity:.75}
+ .hero .phone{aspect-ratio:auto;transform:none;animation:none;width:min(320px,92%)}
+ .hero .phone .screen{height:auto}
+ .hero .phone .msgs{flex:none}
+}
+@media print{details.more{border:0;padding:0;background:none}details.more>summary{padding:4px 0}details.more>summary::before{content:none}.lb{display:none}}
+
+@media(max-width:600px){
+ .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .fact{padding:8px 8px;font-size:12.5px}
+ .flow{gap:8px}
+ .node{display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:center;text-align:start;padding:10px 12px;border-radius:14px}
+ .node .ic{width:38px;height:38px;margin:0;grid-row:span 2;border-radius:11px}
+ .node b{font-size:15px}.node span{margin-top:0;font-size:13px}
+ .node:not(:last-child)::after,.node:not(:last-child)::before{display:none}
+ .need{gap:8px}.need .item{padding:12px}
+}
+
+@media(max-width:600px){
+ .stack td{padding:2px 14px!important;padding-inline-start:14px!important}
+ .stack td::before{display:none!important}
+ .stack td:first-child{font-weight:700}
+ .stack td:nth-child(2){color:var(--indigo);font-weight:600}
+ .stack td:nth-child(3){color:var(--muted);font-size:13.5px;line-height:1.5}
+}
+.dl{display:inline-block;background:var(--indigo);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:12px}@media print{.dl{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <span class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="12" cy="14.5" r="2.2"/></svg></span><span class="bname">HomeMind<b>IL</b><small>by RS</small></span></span>
+   <h1>הבית שלכם עונה בוואטסאפ: מדריך התקנה מלא</h1>
+   <p class="lead">איך מחברים את הום אסיסטנט לוואטסאפ, כך שתוכלו לשאול מה המצב בבית, להדליק ולכבות מכשירים ולקבל התראות, בשפה חופשית ומכל מקום. החיבור עובר דרך הממשק הרשמי של וואטסאפ לעסקים, בעזרת אינטגרציה חינמית בקוד פתוח.</p>
+   <div class="facts">
+    <div class="fact"><b>שעה עד שעתיים</b>זמן עבודה משוער</div>
+    <div class="fact"><b>8 שלבים</b>בלי תכנות, רק העתקה והדבקה</div>
+    <div class="fact"><b>סבלנות ומחשב</b>מה שצריך מכם</div>
+   </div>
+   <p style="margin-top:16px"><a class="dl" href="whatsapp-bot-guide-he.pdf" download>הורדת המדריך כקובץ להדפסה</a></p>
+  </div>
+  <div>
+   <div class="phone" role="img" aria-label="הדמיה של שיחה עם הבית בצ'אט">
+    <div class="screen">
+     <div class="chathead"><span class="av"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span><div>הבית<small>מחובר</small></div></div>
+     <div class="msgs">
+      <div class="m me">המזגן בסלון עדיין דולק?<i>21:04</i></div>
+      <div class="m bot">כן, הוא דולק על 24 מעלות. לכבות?<i>21:04</i></div>
+      <div class="m me">כן, ותדליק את האור בכניסה<i>21:05</i></div>
+      <div class="m bot">בוצע. המזגן כבוי והאור בכניסה דולק.<i>21:05</i></div>
+      <div class="m me">מתי בפעם האחרונה נפתחה דלת המחסן?<i>21:06</i></div>
+      <div class="m bot">היום ב־17:42, ומאז היא סגורה.<i>21:06</i></div>
+     </div>
+     <div class="wbar"><span>הודעה</span><b><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></b></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="ניווט במדריך"><div class="scroll">
+ <a href="#how">איך זה עובד</a><a href="#need">מה צריך</a><a href="#s1">1. התקנה</a><a href="#s2">2. כתובת חיצונית</a><a href="#s3">3. ג'מיני</a><a href="#s4">4. הרשאות</a><a href="#s5">5. אפליקציה במטא</a><a href="#s6">6. <bdi>Token</bdi> ו־<bdi>App secret</bdi></a><a href="#s7">7. הגדרת הבוט</a><a href="#s8">8. חיבור והפעלה</a><a href="#alerts">התראות</a><a href="#safety">אבטחה</a><a href="#trouble">תקלות</a>
+</div></nav>
+
+<main>
+<section class="band" id="how"><div class="in">
+ <h2>איך זה עובד</h2>
+ <p class="lead">ההודעה שלכם עוברת מסלול קצר. כל חוליה בו היא משהו שתגדירו במדריך.</p>
+ <div class="flow">
+  <div class="node"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><b>הטלפון שלכם</b><span>כותבים למספר של הבוט</span></div>
+  <div class="node"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19z"/></svg></div><b>הענן של מטא</b><span>ממשק וואטסאפ לעסקים מעביר את ההודעה</span></div>
+  <div class="node"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><b>כתובת חיצונית</b><span>נאבו קאסה או <bdi>Tailscale Funnel</bdi></span></div>
+  <div class="node"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></div><b>הום אסיסטנט</b><span>בודק שאתם מורשים ומפעיל את המכשירים</span></div>
+  <div class="node ai"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><b>ג'מיני של גוגל</b><span>מבין את הבקשה ומנסח תשובה</span></div>
+ </div>
+ <div class="note tip"><span>אם ג'מיני עמוס, הבוט ממתין רגע ומנסה שוב. אפשר גם להגדיר עוזר גיבוי חינמי, וזה מוסבר בשלב 3. פעולה שכבר בוצעה בבית לא תתבצע פעמיים.</span></div>
+</div></section>
+
+<section class="band" id="need" style="padding-top:0"><div class="in">
+ <h2>מה צריך לפני שמתחילים</h2>
+ <div class="need">
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span><div><b>הום אסיסטנט מעודכן, עם HACS</b><p>גרסה <bdi>2025.8</bdi> ומעלה. HACS היא חנות התוספים של הקהילה.</p></div></div>
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19z"/></svg></span><div><b>גישה מרחוק בכתובת ציבורית</b><p>נאבו קאסה, השירות של הום אסיסטנט (בתשלום), או <bdi>Tailscale Funnel</bdi> (חינם לשימוש אישי).</p></div></div>
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><b>חשבון פייסבוק</b><p>כדי לפתוח אפליקציה חינמית למפתחים במטא ותיק עסקי.</p></div></div>
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>מספר טלפון נפרד לבוט</b><p>מספר שלא רשום בוואטסאפ או בוואטסאפ ביזנס. הכי פשוט: כרטיס סים חדש וזול.</p></div></div>
+  <div class="item"><span class="ic" style="background:var(--mint-bg);color:var(--mint)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><div><b>מפתח חינמי לג'מיני של גוגל</b><p>עוזר השיחה שמבין את ההודעות. נדרש רק חשבון גוגל.</p></div></div>
+ </div>
+
+ 
+
+ <h3>כמה זה עולה</h3>
+ <table class="stack">
+  <thead><tr><th>רכיב</th><th>עלות</th><th>הערה</th></tr></thead>
+  <tbody>
+   <tr><td>האינטגרציה עצמה</td><td>חינם</td><td>קוד פתוח ברישיון <bdi>MIT</bdi></td></tr>
+   <tr><td>גישה מרחוק</td><td>חינם או מנוי חודשי</td><td><bdi>Tailscale Funnel</bdi> חינמי לשימוש אישי. נאבו קאסה הוא מנוי בתשלום, כ־6.5 דולר לחודש. בדקו את המחיר העדכני באתר שלהם</td></tr>
+   <tr><td>שיחה עם הבוט: אתם כותבים, הוא עונה, וגם התראות בתוך 24 שעות מההודעה האחרונה שלכם</td><td>חינם עד 1,000 הודעות בחודש</td><td>מטא נותנת לכל מספר 1,000 הודעות חינם בחודש. בבית, זה בדרך כלל יותר ממספיק. לא צריך כרטיס אשראי: בלי אמצעי תשלום, מטא פשוט לא תשלח מעבר למכסה ולא תחייב</td></tr>
+   <tr><td>התראה יזומה, כשלא כתבתם לבוט ב־24 השעות האחרונות</td><td>תשלום קטן להודעה, רק אם הוספתם אמצעי תשלום</td><td>נשלחת כתבנית מאושרת, לפי המחירון של מטא. בלי אמצעי תשלום פשוט לא משתמשים בזה, והבוט עובד כרגיל</td></tr>
+   <tr><td>ג'מיני</td><td>מפתח חינמי</td><td>למפתח החינמי יש מגבלה יומית, אבל בשימוש ביתי רגיל, גם עם כמה בני בית, כמעט לא מגיעים אליה. אם בכל זאת תגיעו, המכסה מתאפסת כל יום. לא צריך כרטיס אשראי. שימו לב: בשכבה החינמית גוגל עשויה להשתמש בתוכן השיחות לשיפור השירותים שלה</td></tr>
+   <tr><td>מספר טלפון לבוט</td><td>לפי החבילה שתבחרו</td><td>אפשר חבילה בסיסית, המספר רק צריך לקבל מסרון או שיחת אימות. חלופות לסים רגיל: סים וירטואלי, מספר וירטואלי מספק אינטרנטי, או קו נייח</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+
+<!-- STEP 1 -->
+<article class="step" id="s1">
+ <div class="shead"><span class="num">1</span><div><h2>התקנת האינטגרציה דרך HACS</h2><span class="time">כ־10 דקות, או כ־40 אם צריך להתקין HACS</span></div></div>
+ <div class="cols">
+  <div>
+   <p>אם HACS עוד לא מותקן אצלכם, התחילו מהמדריך הרשמי שלהם. זה לוקח כ־20 עד 30 דקות, וצריך חשבון חינמי בגיטהאב:</p>
+   <p><a href="https://hacs.xyz/docs/use/" target="_blank" rel="noopener">מדריך ההתקנה של HACS</a> <span class="printurl">hacs.xyz/docs/use</span></p>
+   <ol class="do">
+    <li>פתחו את <span class="path">Settings › Marketplace</span>. זו החנות הקהילתית, שנקראת גם <span class="path">HACS</span>.
+     <figure class="shot" style="max-width:480px"><div class="sw"><img src="shots/s0-settings-top.png" alt="" loading="lazy"><span class="bx" style="left:1%;top:70%;width:98%;height:15%"></span></div><figcaption><bdi>Settings › Marketplace</bdi></figcaption></figure></li>
+    <li>לחצו על הכפתור <span class="path">Add from link</span>, הדביקו בשדה <span class="path">GitHub link</span> את הכתובת שלמטה ואשרו.
+     <div class="codebox"><pre>https://github.com/HomeMindIL/whatsapp-assist-bridge</pre></div>
+     <figure class="shot" style="max-width:520px"><div class="sw"><img src="shots/s1a-marketplace-add.png" alt="" loading="lazy"><span class="bx" style="left:74%;top:2%;width:18%;height:10%"></span></div><figcaption>לוחצים <bdi>Add from link</bdi></figcaption></figure>
+     <figure class="shot" style="max-width:470px"><div class="sw"><img src="shots/s1-hacs-add-link.png" alt="" loading="lazy"><span class="bx" style="left:4%;top:43%;width:92%;height:18%"></span><span class="bx" style="left:87%;top:83%;width:12%;height:13%"></span></div><figcaption>מדביקים את הכתובת ולוחצים <bdi>Add</bdi></figcaption></figure></li>
+    <li>חפשו ברשימה את <span class="path">WhatsApp Assist Bridge</span> ופתחו אותה. היא מופיעה רק אחרי ההוספה בסעיף 2, כי היא לא חלק מהרשימה הקבועה. בדף שנפתח לחצו <span class="path">Install</span>.
+     <figure class="shot" style="max-width:560px"><div class="sw"><img src="shots/s1b-install.png" alt="" loading="lazy"><span class="bx" style="left:83.5%;top:67%;width:14%;height:24%"></span></div><figcaption>דף האינטגרציה בחנות: לוחצים <bdi>Install</bdi></figcaption></figure></li>
+    <li>הפעילו מחדש את הום אסיסטנט: <span class="path">Settings › System › Restart</span>.
+     <figure class="shot" style="max-width:520px"><div class="sw"><img src="shots/s1c-restart.png" alt="" loading="lazy"><span class="bx" style="left:92%;top:0%;width:7%;height:11%"></span><span class="bx" style="left:0%;top:73%;width:74%;height:14%"></span></div><figcaption>כפתור ההפעלה למעלה, ואז <bdi>Restart Home Assistant</bdi></figcaption></figure></li>
+   </ol>
+   <div class="note tip"><span>אחרי ההפעלה מחדש עוד לא יופיע שום דבר חדש. זה תקין: האינטגרציה מותקנת, וההגדרה שלה מגיעה בשלב 7.</span></div>
+  </div>
+  <div>
+  </div>
+ </div>
+</article>
+
+<!-- STEP 2 -->
+<article class="step" id="s2">
+ <div class="shead"><span class="num">2</span><div><h2>כתובת חיצונית לבית</h2><span class="time">10 עד 20 דקות</span></div></div>
+ <div class="cols">
+  <div>
+   <p>מטא שולחת כל הודעה לכתובת ציבורית ומאובטחת <bdi>(HTTPS)</bdi> של הום אסיסטנט. בחרו אחת משתי הדרכים הנפוצות.</p>
+   <p><b>מה ההבדל?</b> נאבו קאסה עולה כ־6.5 דולר לחודש (נכון לכתיבת המדריך), מופעל בלחיצה אחת ותומך בפיתוח של הום אסיסטנט. טיילסקייל חינמי, אבל רק עם <bdi>Funnel</bdi>, שנותן כתובת ציבורית. <b>ההמלצה:</b> נאבו קאסה הכי פשוט, ו־<bdi>Tailscale Funnel</bdi> אם אתם רוצים בחינם.</p>
+   <h3>דרך א: נאבו קאסה (הכי פשוט, בתשלום)</h3>
+   <p>בתפריט השירות נקרא <bdi>Home Assistant Cloud</bdi>, ונאבו קאסה היא החברה שמפעילה אותו.</p>
+   <ol class="do">
+    <li>היכנסו ל־<span class="path">Settings › Home Assistant Cloud</span>.</li>
+    <li>פתחו חשבון או התחברו, והפעילו מנוי.</li>
+    <li>הפעילו את <span class="path">Remote access</span> והעתיקו את הכתובת.
+     <figure class="shot" style="max-width:480px"><div class="sw"><img src="shots/s2-cloud-features.png" alt="" loading="lazy"><span class="bx" style="left:2%;top:55%;width:96%;height:23%"></span></div><figcaption>לוחצים <bdi>Remote access</bdi></figcaption></figure>
+     <figure class="shot" style="max-width:480px"><div class="sw"><img src="shots/s2-nabu-remote.png" alt="" loading="lazy"><span class="bx" style="left:87%;top:6%;width:12%;height:13%"></span></div><figcaption>מדליקים את המתג. הכתובת (מטושטשת כאן) היא הכתובת לשלב 8</figcaption></figure></li>
+   </ol>
+   <details class="more"><summary>דרך ב: חינם, עם טיילסקייל (לחצו לפתיחה)</summary>
+<h3 style="margin-top:8px">דרך ב: <bdi>Tailscale Funnel</bdi> (חינם, קצת יותר הגדרות)</h3>
+   <ol class="do">
+    <li>התקינו בהום אסיסטנט את התוסף <span class="path">Tailscale</span> והתחברו לחשבון שלכם.</li>
+    <li>בלשונית <span class="path">Configuration</span> של התוסף הפעילו את <span class="path">proxy</span> ואת <span class="path">funnel</span>, שמרו והפעילו את התוסף מחדש. אם תתבקשו, אשרו את <span class="path">Funnel</span> בחשבון של טיילסקייל. אין צורך לציין פורט.</li>
+    <li>אפשרו להום אסיסטנט לקבל חיבורים דרך התוסף: הוסיפו לקובץ <span class="path">configuration.yaml</span> את השורות שלמטה, ואז הפעילו מחדש את הום אסיסטנט. את הקובץ עורכים בעזרת התוסף <span class="path">File editor</span> או <span class="path">Studio Code Server</span>.
+     <div class="codebox"><pre>http:
+  use_x_forwarded_for: true
+  trusted_proxies:
+    - 127.0.0.1</pre></div>
+     אם כבר יש בקובץ חלק בשם <bdi>http:</bdi>, הוסיפו את השורות לתוכו ולא חלק שני. פרטים נוספים בתיעוד של התוסף:
+     <br><a href="https://github.com/hassio-addons/app-tailscale/blob/main/tailscale/DOCS.md" target="_blank" rel="noopener">התיעוד של תוסף טיילסקייל</a> <span class="printurl">github.com/hassio-addons/app-tailscale</span></li>
+    <li>העתיקו את הכתובת הציבורית שקיבלתם. היא נגמרת ב־<span class="path">ts.net</span>.</li>
+   </ol>
+   
+<div class="note warn"><span>טיילסקייל רגיל, בלי <bdi>Funnel</bdi>, לא מספיק: הוא פותח את הבית רק למכשירים שלכם, ומטא לא יכולה להגיע אליו. גם דרכים אחרות יעבדו, כל עוד יש כתובת ציבורית ומאובטחת שמגיעה להום אסיסטנט.</span></div>
+</details>
+   <div class="note lock"><span>בשתי הדרכים הום אסיסטנט נגיש מהאינטרנט. השתמשו בסיסמה חזקה ובאימות דו־שלבי (בפרופיל שלכם: <span class="path">Security › Multi-factor authentication</span>), ואל תפרסמו את הכתובת או תצלמו אותה בצילומי מסך שאתם משתפים. שמרו אותה לשלב 8.</span></div>
+  </div>
+  <div>
+  </div>
+ </div>
+</article>
+
+<!-- STEP 3 -->
+<article class="step" id="s3">
+ <div class="shead"><span class="num">3</span><div><h2>ג'מיני כעוזר השיחה</h2><span class="time">כ־10 דקות</span></div></div>
+ <div class="cols">
+  <div>
+   <ol class="do">
+    <li>צרו מפתח חינמי בגוגל אי־איי סטודיו: התחברו עם חשבון גוגל, לחצו <span class="path">Create API key</span>, ואם תתבקשו בחרו ליצור פרויקט חדש.
+     <br><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">יצירת מפתח לג'מיני</a> <span class="printurl">aistudio.google.com/apikey</span>
+     <figure class="shot" style="max-width:600px"><div class="sw"><img src="shots/s3-gemini-key.png" alt="" loading="lazy"><span class="bx" style="left:80%;top:3%;width:19%;height:15%"></span></div><figcaption>לוחצים <bdi>Create API key</bdi>. המפתח שנוצר מופיע ברשימה</figcaption></figure></li>
+    <li>בהום אסיסטנט: <span class="path">Settings › Devices &amp; services › Add integration</span>, בחרו <span class="path">Google Gemini</span> והדביקו את המפתח.
+     <figure class="shot" style="max-width:470px"><div class="sw"><img src="shots/s3b-add-gemini.png" alt="" loading="lazy"><span class="bx" style="left:1%;top:74%;width:98%;height:25%"></span></div><figcaption>בוחרים <bdi>Google Gemini</bdi></figcaption></figure></li>
+    <li>אפשרו לעוזר לשלוט בבית: <span class="path">Settings › Devices &amp; services › Google Gemini</span>, ובשורה של <span class="path">Google AI Conversation</span> לחצו על גלגל השיניים. שם, ובחלק <span class="path">AI tools</span> סמנו <span class="path">Device control</span>.
+     <figure class="shot" style="max-width:520px"><div class="sw"><img src="shots/s3-gemini-integration.png" alt="" loading="lazy"><span class="bx" style="left:79%;top:74%;width:8%;height:9%"></span></div><figcaption>גלגל השיניים בשורה של <bdi>Google AI Conversation</bdi></figcaption></figure>
+     <figure class="shot" style="max-width:450px"><div class="sw"><img src="shots/s3c-device-control.png" alt="" loading="lazy"><span class="bx" style="left:1%;top:29%;width:32%;height:17%"></span></div><figcaption>מסמנים <bdi>Device control</bdi>, ואז <bdi>Submit</bdi></figcaption></figure></li>
+   </ol>
+   <details class="more"><summary>רשות: עוזר גיבוי חינמי (לחצו לפתיחה)</summary>
+   <p>הבוט כבר מנסה שוב מעצמו כשג'מיני עמוס. אם תרצו גיבוי נוסף, בדף האינטגרציה של ג'מיני לחצו <span class="path">Add conversation agent</span>. כדי לבחור מודל, בטלו את הסימון של <span class="path">Recommended model settings</span>, ובשדה <span class="path">Model</span> בחרו מודל קל יותר, למשל אחד ששמו מסתיים ב־<bdi>flash-lite</bdi>. שמות המודלים משתנים עם הזמן. סמנו גם אצלו <span class="path">Device control</span>.</p>
+   <figure class="shot in" style="max-width:520px"><div class="sw"><img src="shots/s3-gemini-integration.png" alt="" loading="lazy"><span class="bx" style="left:16%;top:22%;width:32%;height:10%"></span></div><figcaption><bdi>Add conversation agent</bdi></figcaption></figure>
+   
+</details><div class="note tip"><span>בשלב 7, טופס ההגדרה של הבוט יציע אוטומטית את עוזר ג'מיני. אם הוספתם עוזר שני, הוא יוצע כגיבוי.</span></div>
+   <div class="note lock"><span>מפתח הוא כמו סיסמה. אל תשלחו אותו לאף אחד ואל תצלמו אותו.</span></div>
+  </div>
+  <div>
+  </div>
+ </div>
+</article>
+
+<!-- STEP 4 -->
+<article class="step" id="s4">
+ <div class="shead"><span class="num">4</span><div><h2>מה הבוט רשאי לעשות, ולמי</h2><span class="time">כ־10 דקות</span></div></div>
+ <div class="cols">
+  <div>
+   <p>כל מכשיר שהעוזר רואה, אפשר יהיה להפעיל גם מוואטסאפ. לכן זה השלב החשוב ביותר לבטיחות.</p>
+   <ol class="do">
+    <li>היכנסו ל־<span class="path">Settings › Voice assistants › Expose</span> והשאירו חשופים רק מכשירים שנוח לכם לשלוט בהם מרחוק.
+     <figure class="shot" style="max-width:480px"><div class="sw"><img src="shots/s0-settings-bottom.png" alt="" loading="lazy"><span class="bx" style="left:1%;top:14%;width:98%;height:17%"></span></div><figcaption><bdi>Settings › Voice assistants</bdi></figcaption></figure>
+     <figure class="shot" style="max-width:480px"><div class="sw"><img src="shots/s4-expose.png" alt="" loading="lazy"><span class="bx" style="left:91%;top:22%;width:7%;height:6%"></span><span class="bx" style="left:75%;top:90%;width:24%;height:9%"></span></div><figcaption>רשימת המכשירים שהעוזר רואה (כאן מסוננת לדוגמה). ✕ מוציא מכשיר, <bdi>Expose entities</bdi> מוסיף</figcaption></figure></li>
+    <li>כבו את המתג <span class="path">Expose new entities</span>. הוא דלוק כברירת מחדל, ואז כל מכשיר חדש שתוסיפו נחשף לבוט אוטומטית. המתג נמצא בלשונית <span class="path">Assistants</span>, בהגדרות של <span class="path">Assist</span>.</li>
+    <li>היכנסו ל־<span class="path">Settings › People</span>. לכל אדם שיורשה לכתוב לבוט, פתחו את הכרטיס שלו והדליקו את <span class="path">Allow login</span>. כך הוא מקושר למשתמש בהום אסיסטנט.</li>
+    <li>רשמו את המזהה של כל אדם. הוא נראה כמו <bdi>person.dana</bdi>, ומוצג ב־<span class="path">Settings › Entities</span> כשמחפשים <bdi>person.</bdi>. תצטרכו אותו בשלב 7.</li>
+    <li>לבני בית השאירו את <span class="path">Administrator</span> כבוי. הבוט פועל בהרשאות של המשתמש של מי שכותב.</li>
+   </ol>
+  </div>
+  <div>
+  </div>
+ </div>
+</article>
+
+<!-- STEP 5 -->
+<article class="step" id="s5">
+ <div class="shead"><span class="num">5</span><div><h2>אפליקציה במטא ומספר הבוט</h2><span class="time">כ־20 דקות</span></div></div>
+ <div class="cols">
+  <div>
+   <ol class="do">
+    <li>הכניסו את הסים החדש לטלפון כלשהו, רק כדי לקבל מסרון אימות. אל תתקינו עליו וואטסאפ.</li>
+    <li>היכנסו לאתר המפתחים של מטא וצרו אפליקציה:
+     <br><a href="https://developers.facebook.com/apps" target="_blank" rel="noopener">האפליקציות שלי במטא</a> <span class="printurl">developers.facebook.com/apps</span></li>
+    <li>בחרו את מקרה השימוש <span class="path">Connect with customers through WhatsApp</span>, ותנו שם, למשל <span class="path">Smart Home Demo</span>. אם תתבקשו, צרו תיק עסקי. אפשר שם פרטי, ולא צריך עסק רשום.</li>
+    <li>במסך מקרה השימוש, בשלב <span class="path">Step 2. Production setup</span>, פתחו את <span class="path">Register your WhatsApp phone number</span>. הוסיפו את מספר הבוט, בחרו שם תצוגה ואמתו את המספר במסרון או בשיחה. אל תשתמשו במספר הבדיקה החינמי שמטא מציעה: הוא זמני ומוגבל.
+     <figure class="shot" style="max-width:560px"><div class="sw"><img src="shots/s5-meta-production-setup.png" alt="" loading="lazy"><span class="bx" style="left:37%;top:55%;width:61%;height:10%"></span></div><figcaption><bdi>Step 2. Production setup › Register your WhatsApp phone number</bdi></figcaption></figure></li>
+    <li>אחרי הרישום, העתיקו ורשמו את שני המזהים שמוצגים למספר: <span class="path">Phone number ID</span>, לשלב 7, ו־<span class="path">WhatsApp Business Account ID</span>, לשלב 8.</li>
+   </ol>
+   <div class="note warn"><span>אם המספר כבר רשום בוואטסאפ, צריך קודם למחוק את החשבון באפליקציה: <span class="path">Settings › Account › Delete account</span>. מטא גם בודקת את שם התצוגה של המספר, ולפעמים מבקשת לשנות אותו.</span></div>
+  </div>
+  <div>
+  </div>
+ </div>
+</article>
+
+<!-- STEP 6 -->
+<article class="step" id="s6">
+ <div class="shead"><span class="num">6</span><div><h2><bdi>Access token</bdi> ו־<bdi>App secret</bdi></h2><span class="time">כ־15 דקות</span></div></div>
+ <div class="cols">
+  <div>
+   <p>ה־<bdi>Access token</bdi> שמופיע במסך ההגדרה פג אחרי 24 שעות. לבוט שעובד לאורך זמן צריך <bdi>Access token</bdi> של <bdi>System user</bdi>.</p>
+   <ol class="do">
+    <li>היכנסו להגדרות העסק במטא:
+     <br><a href="https://business.facebook.com/settings/system-users" target="_blank" rel="noopener"><bdi>System users</bdi> בהגדרות העסק</a> <span class="printurl">business.facebook.com/settings/system-users</span>
+     <br>אם נפתח לכם <bdi>Meta Business Suite</bdi>: <span class="path">Settings › Users › System users</span>.</li>
+    <li>הוסיפו <bdi>System user</bdi> בתפקיד <span class="path">Admin</span>.</li>
+    <li>בכפתור <span class="path">Assign assets</span> תנו לו שליטה מלאה באפליקציה שלכם ובחשבון הוואטסאפ.</li>
+    <li>לחצו <span class="path">Generate token</span>, בחרו את האפליקציה ותוקף <span class="path">Never</span>, וסמנו את שתי ההרשאות שלמטה. אם הן לא מופיעות, חזרו לצעד 3 וודאו שהאפליקציה וחשבון הוואטסאפ שויכו.
+     <figure class="shot" style="max-width:450px"><div class="sw"><img src="shots/s6-system-user.png" alt="" loading="lazy"><span class="bx" style="left:39%;top:17%;width:21%;height:10%"></span></div><figcaption>בכרטיס של ה־<bdi>System user</bdi>: הכפתור ליצירת <bdi>Access token</bdi> (בעברית: ליצור אסימון)</figcaption></figure></li>
+    <li>העתיקו את ה־<bdi>Access token</bdi> מיד. מטא מציגה אותו פעם אחת בלבד.</li>
+    <li>באתר המפתחים: <span class="path">App settings › Basic</span>, לחצו <span class="path">Show</span> ליד <span class="path">App secret</span> והעתיקו.
+     <figure class="shot" style="max-width:450px"><div class="sw"><img src="shots/s6-app-secret.png" alt="" loading="lazy"><span class="bx" style="left:83%;top:11%;width:15%;height:13%"></span></div><figcaption>לוחצים <bdi>Show</bdi> ליד <bdi>App secret</bdi></figcaption></figure></li>
+   </ol>
+   <div class="codebox"><pre>whatsapp_business_messaging
+whatsapp_business_management</pre></div>
+   <div class="note lock"><span>ה־<bdi>Access token</bdi> וה־<bdi>App secret</bdi> הם המפתחות לבוט שלכם. שמרו אותם במנהל סיסמאות, ואל תשלחו ואל תצלמו אותם. תוקף <bdi>Never</bdi> אומר שאין לו תאריך תפוגה, אבל מטא עדיין יכולה לבטל אותו.</span></div>
+  </div>
+  <div>
+  </div>
+ </div>
+</article>
+
+<!-- STEP 7 -->
+<article class="step" id="s7">
+ <div class="shead"><span class="num">7</span><div><h2>הגדרת הבוט בהום אסיסטנט</h2><span class="time">כ־10 דקות</span></div></div>
+ <div class="cols">
+  <div>
+   <ol class="do">
+    <li>היכנסו ל־<span class="path">Settings › Devices &amp; services › Add integration</span> ובחרו <span class="path">WhatsApp Assist Bridge</span>.
+     <figure class="shot" style="max-width:470px"><div class="sw"><img src="shots/s7a-add-whatsapp.png" alt="" loading="lazy"><span class="bx" style="left:1%;top:64%;width:98%;height:27%"></span></div><figcaption>מחפשים ובוחרים <bdi>WhatsApp Assist Bridge</bdi></figcaption></figure></li>
+    <li>הדביקו בשדות: <span class="path">Phone number ID</span> משלב 5, ואת <span class="path">Access token</span> ו־<span class="path">App secret</span> משלב 6.</li>
+    <li>בשדה <span class="path">Verify token</span> כבר יש ערך אקראי. השאירו אותו, והעתיקו אותו לשלב 8.</li>
+    <li>בשדה <span class="path">Allowed people</span> כתבו אדם אחד בכל שורה: מספר, סימן שוויון, ואז המזהה שלו משלב 4.</li>
+    <li>בשדה של עוזר השיחה בחרו את עוזר ג'מיני. את שדה עוזר הגיבוי אפשר להשאיר ריק, או לבחור את העוזר השני משלב 3. בשדה השפה בחרו עברית.</li>
+    <li>לחצו <span class="path">Submit</span>. אם הום אסיסטנט מוצג אצלכם בעברית, שמות השדות יופיעו בעברית, באותו סדר.
+     <figure class="shot" style="max-width:470px"><div class="sw"><img src="shots/s7-integration-form.png" alt="" loading="lazy"><span class="bx" style="left:4%;top:25%;width:92%;height:10%"></span><span class="bx" style="left:4%;top:38%;width:92%;height:9%"></span><span class="bx" style="left:4%;top:54%;width:92%;height:9%"></span><span class="bx" style="left:4%;top:69%;width:92%;height:11%"></span><span class="bx" style="left:4%;top:83%;width:92%;height:8%"></span><span class="bx" style="left:82%;top:90%;width:16%;height:8%"></span></div><figcaption>השדות בטופס לפי הסדר. השדה האפור הוא ה־<bdi>Verify token</bdi>, שהוסתר בצילום</figcaption></figure></li>
+   </ol>
+   <div class="codebox"><pre>0500000000=person.dana
+0520000000=person.yoni</pre></div>
+   <div class="note tip"><span>מספר ישראלי רגיל, שמתחיל ב־05, מתקבל כמו שהוא. למספר מחו"ל כתבו פורמט בינלאומי, עם פלוס וקידומת המדינה.</span></div>
+  </div>
+  <div>
+  </div>
+ </div>
+</article>
+
+<!-- STEP 8 -->
+<article class="step" id="s8">
+ <div class="shead"><span class="num">8</span><div><h2>חיבור למטא, רישום והפעלה</h2><span class="time">כ־15 דקות</span></div></div>
+ <div class="cols">
+  <div>
+   <h3 style="margin-top:6px">חיבור הכתובת</h3>
+   <ol class="do">
+    <li>באתר המפתחים, במסך מקרה השימוש: <span class="path">Step 2. Production setup › Configure Webhooks</span>.</li>
+    <li>בשדה <span class="path">Callback URL</span> הדביקו את הכתובת משלב 2, ואחריה את הסיומת שלמטה.</li>
+    <li>בשדה <span class="path">Verify token</span> הדביקו את הערך משלב 7 ולחצו <span class="path">Verify and save</span>.
+     <figure class="shot" style="max-width:420px"><div class="sw"><img src="shots/s8-webhook-config.png" alt="" loading="lazy"><span class="bx" style="left:4%;top:38%;width:93%;height:13%"></span><span class="bx" style="left:4%;top:57%;width:93%;height:13%"></span><span class="bx" style="left:40%;top:79%;width:31%;height:13%"></span></div><figcaption><bdi>Callback URL</bdi>, <bdi>Verify token</bdi>, ואז <bdi>Verify and save</bdi></figcaption></figure></li>
+    <li>ברשימת השדות, הירשמו לשדה <span class="path">messages</span>.
+     <figure class="shot" style="max-width:380px"><div class="sw"><img src="shots/s8-webhook-messages.png" alt="" loading="lazy"><span class="bx" style="left:1%;top:37%;width:98%;height:26%"></span></div><figcaption>מדליקים את המתג בשורה של <bdi>messages</bdi></figcaption></figure></li>
+   </ol>
+   <div class="codebox"><pre>/api/whatsapp_assist/webhook</pre></div>
+   <p>לדוגמה, עם נאבו קאסה הכתובת המלאה נראית כך:</p>
+   <div class="codebox"><pre>https://xxxxxxxxxxxx.ui.nabu.casa/api/whatsapp_assist/webhook</pre></div>
+   <details class="more"><summary>כתובת לדוגמה עם טיילסקייל</summary>
+<p>ועם <bdi>Tailscale Funnel</bdi>:</p>
+   <div class="codebox"><pre>https://homeassistant.tailxxxx.ts.net/api/whatsapp_assist/webhook</pre></div>
+</details>
+   <h3>רישום המספר, פעם אחת</h3>
+   <p>בהום אסיסטנט: <span class="path">Settings › Tools › Actions</span>. לחצו למעלה על <span class="path">YAML mode</span>, מחקו את מה שבתיבה, הדביקו את הפעולה הראשונה ולחצו <span class="path">Perform action</span>. אחר כך עשו אותו דבר עם השנייה. בפעולה הראשונה החליפו את הפין בקוד בן 6 ספרות שתבחרו: הוא הופך לקוד האימות הדו־שלבי של המספר. שמרו אותו, כי מטא תבקש אותו שוב אם תרשמו את המספר מחדש. בשנייה שימו את ה־<bdi>WABA ID</bdi> משלב 5.</p>
+   <figure class="shot in" style="max-width:560px"><div class="sw"><img src="shots/s8-register-number.png" alt="" loading="lazy"><span class="bx" style="left:82%;top:4%;width:16%;height:9%"></span><span class="bx" style="left:79%;top:88%;width:20%;height:11%"></span></div><figcaption><bdi>YAML mode</bdi> למעלה, ובסוף <bdi>Perform action</bdi>. כאן רואים את הפעולה במצב הרגיל</figcaption></figure>
+   <div class="codebox"><pre>action: whatsapp_assist.register_number
+data:
+  pin: "123456"</pre></div>
+   <div class="codebox"><pre>action: whatsapp_assist.subscribe_app
+data:
+  waba_id: "987654321098765"</pre></div>
+   <h3>הפעלה</h3>
+   <ol class="do">
+    <li>במטא, ב־<span class="path">App settings › Basic</span>, מלאו את <span class="path">Privacy policy URL</span>. מטא דורשת אותה לפני הפעלה. הדרך הקלה: כתבו את המדיניות במסמך גוגל, ובחרו <span class="path">File › Share › Publish to web</span>. הדביקו את הקישור שתקבלו.</li>
+    <li>העבירו את מצב האפליקציה ל־<span class="path">Live</span>: בתפריט האפליקציה באתר המפתחים, ב־<span class="path">Publish</span>.</li>
+    <li>שלחו לבוט הודעה מטלפון מורשה. כדי להתחיל שיחה מאפס, כתבו "שיחה חדשה".</li>
+   </ol>
+   <div class="note warn"><span>מדיניות הפרטיות צריכה להיות דף ציבורי שמתאר בכנות אילו נתונים עוברים דרך הבוט. אם אינכם בטוחים מה לכתוב, היעזרו באיש מקצוע.</span></div>
+   <details class="more"><summary>דוגמה לטקסט של מדיניות פרטיות (לחצו לפתיחה)</summary>
+<p>נקודת פתיחה לדוגמה, שכדאי להתאים לעצמכם:</p>
+   <div class="codebox"><pre style="direction:rtl;text-align:right;font-family:inherit">זהו בוט פרטי לשליטה בבית, שמשמש רק את בני הבית שאושרו.
+הודעות שנשלחות לבוט עוברות דרך וואטסאפ (מטא) ודרך שירות הבינה המלאכותית של גוגל, כדי להבין את הבקשה ולענות.
+תוכן ההודעות נשמר במערכת הבית בלבד, ולא נמסר לאף גורם אחר.
+לבקשת מחיקה של מידע, פנו לבעל הבית.</pre></div>
+</details>
+  </div>
+  <div>
+  </div>
+ </div>
+</article>
+</div></section>
+
+<section class="band" id="alerts" style="padding-top:0"><div class="in">
+ <h2>בונוס: התראות מאוטומציות</h2>
+ <details class="more"><summary>איך שולחים התראות (לחצו לפתיחה)</summary>
+<p>אפשר לשלוח הודעה לאדם מורשה מכל אוטומציה, למשל כשדלת נשארת פתוחה. הוסיפו לאוטומציה פעולה כזו:</p>
+ <div class="codebox"><pre>action: whatsapp_assist.alert
+data:
+  person: person.dana
+  title: מחסן
+  message: דלת המחסן פתוחה כבר 10 דקות.</pre></div>
+ <p>בתוך 24 שעות מההודעה האחרונה של אותו אדם, ההתראה נשלחת כטקסט רגיל. מחוץ לחלון הזה וואטסאפ דורשת תבנית מאושרת. יוצרים אותה פעם אחת, והאישור במטא לוקח בין כמה דקות ליום:</p>
+ <div class="codebox"><pre>action: whatsapp_assist.create_template
+data:
+  waba_id: "987654321098765"
+  body: "עדכון מהבית: {{1}}"
+  example: "דלת המחסן פתוחה"</pre></div>
+ <p>את מצב האישור בודקים עם הפעולה הזו:</p>
+ <div class="codebox"><pre>action: whatsapp_assist.list_templates
+data:
+  waba_id: "987654321098765"</pre></div>
+ <div class="note warn"><span>מחוץ לחלון של 24 השעות, בלי תבנית מאושרת או בלי אמצעי תשלום במטא, ההתראה לא תגיע בוואטסאפ. שם התבנית ושפתה צריכים להתאים להגדרות האינטגרציה. שם ברירת המחדל הוא <bdi>home_alert</bdi>.</span></div>
+</details>
+</div></section>
+
+<section class="band" id="safety" style="padding-top:0"><div class="in">
+ <h2>אבטחה ופרטיות</h2>
+ <div class="need">
+  <div class="item"><div><b>רק מספרים מורשים</b><p>הודעות ממספרים אחרים לא נענות, ונרשמות ביומן בלי המספר.</p></div></div>
+  <div class="item"><div><b>כל הודעה נבדקת</b><p>כל בקשה ממטא נבדקת מול <bdi>App secret</bdi>. בקשות מזויפות נדחות.</p></div></div>
+  <div class="item"><div><b>ההרשאות שלכם, לא של המערכת</b><p>כל אדם פועל כמשתמש שלו. משתמש רגיל נשאר משתמש רגיל.</p></div></div>
+  <div class="item"><div><b>לאן עובר הטקסט</b><p>תוכן ההודעות עובר דרך מטא ודרך ספק הבינה המלאכותית. קראו את תנאי הפרטיות שלהם, וספרו על כך לבני הבית שאתם מוסיפים.</p></div></div>
+  <div class="item"><div><b>היכן נשמרים הפרטים</b><p>ה־<bdi>Access token</bdi> וה־<bdi>App secret</bdi> נשמרים רק בהגדרות של הום אסיסטנט אצלכם.</p></div></div>
+  <div class="item"><div><b>בוט לבית, לא צ'אט כללי</b><p>הבוט עונה רק על נושאים שקשורים לבית, בהתאם לכללים של מטא.</p></div></div>
+  <div class="item"><div><b>יומן ההודעות</b><p>טקסט ההודעות נשמר במסד הנתונים של הבית כאירוע. אפשר להחריג אותו בהגדרות של רכיב ההקלטה.</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="trouble" style="padding-top:0"><div class="in">
+ <h2>תקלות נפוצות</h2>
+<details class="more"><summary>הבוט לא עונה? פתחו את רשימת התקלות</summary>
+
+ <table class="stack">
+  <thead><tr><th>מה קורה</th><th>מה לבדוק</th></tr></thead>
+  <tbody>
+   <tr><td>מטא לא מצליחה לאמת את הכתובת</td><td>שהגישה מרחוק פעילה, שהכתובת כוללת את הסיומת המלאה, שהאינטגרציה הותקנה והום אסיסטנט הופעל מחדש, ושקוד האימות זהה בשני המקומות.</td></tr>
+   <tr><td>הבוט לא עונה בכלל</td><td>שהמספר שלכם ברשימת המורשים, שהאדם מקושר למשתמש, שהרצתם את שתי פעולות הרישום, שנרשמתם לשדה ההודעות ושהאפליקציה במצב פעיל.</td></tr>
+   <tr><td>עבד יום אחד והפסיק</td><td>כנראה השתמשתם ב<bdi>Access token</bdi> הזמני. צרו <bdi>Access token</bdi> של <bdi>System user</bdi> (שלב 6) והחליפו אותו בהגדרות האינטגרציה.</td></tr>
+   <tr><td>הבוט אומר שהשירות עמוס</td><td>ג'מיני עמוס או שהמכסה של המפתח נגמרה. נסו שוב בעוד דקה, ובדקו את המכסה בגוגל אי־איי סטודיו.</td></tr>
+   <tr><td>הבוט לא מכיר מכשיר</td><td>המכשיר לא חשוף לעוזר. חזרו לשלב 4.</td></tr>
+   <tr><td>הבוט עונה רק על טקסט</td><td>כרגע זה צפוי: הודעות קוליות ותמונות לא נתמכות.</td></tr>
+  </tbody>
+ </table>
+ <p style="margin-top:16px">המסכים במטא ובהום אסיסטנט מתעדכנים מדי פעם, ולכן ייתכן שתראו מסך קצת שונה מהצילומים. במקרה כזה, הקוד ופירוט ההתקנה העדכני נמצאים במאגר:</p>
+ <p><a href="https://github.com/HomeMindIL/whatsapp-assist-bridge" target="_blank" rel="noopener">המאגר של האינטגרציה בגיטהאב</a> <span class="printurl">github.com/HomeMindIL/whatsapp-assist-bridge</span></p>
+</details>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="in">
+ <span class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="12" cy="14.5" r="2.2"/></svg></span><span class="bname">HomeMind<b>IL</b><small>by RS</small></span></span>
+ <p style="margin-top:14px">מדריכים לבית חכם, בעברית ובגובה העיניים.</p>
+ <p>המדריך והאינטגרציה הם פרויקט עצמאי בקוד פתוח. אין להם קשר רשמי, חסות או אישור מצד מטא, וואטסאפ, הום אסיסטנט, נאבו קאסה, טיילסקייל או גוגל. כל הסימנים המסחריים שייכים לבעליהם.</p>
+ <p>המדריך מסופק כמו שהוא, ללא אחריות. אתם אחראים להגדרות ולאבטחה של המערכת שלכם, לעמידה בתנאי השימוש של כל שירות, ולעלויות שלו. כל השמות, המספרים והכתובות במדריך בדויים.</p>
+</div></footer>
+
+<script>
+{
+ for (const box of document.querySelectorAll('.codebox')) {
+  const b = document.createElement('button');
+  b.className = 'copy'; b.type = 'button'; b.textContent = 'העתקה';
+  b.addEventListener('click', async () => {
+   const text = box.querySelector('pre').textContent;
+   try { await navigator.clipboard.writeText(text); b.textContent = 'הועתק'; }
+   catch (e) { b.textContent = 'סמנו והעתיקו'; }
+   setTimeout(() => { b.textContent = 'העתקה'; }, 1800);
+  });
+  box.appendChild(b);
+ }
+}
+</script>
+
+<script>
+addEventListener('beforeprint',()=>document.querySelectorAll('details.more').forEach(d=>d.open=true));
+if(matchMedia('print').matches)document.querySelectorAll('details.more').forEach(d=>d.open=true);
+document.addEventListener('click',e=>{
+ const img=e.target.closest('.shot img'); if(!img||img.closest('.lb'))return;
+ const lb=document.createElement('div'); lb.className='lb';
+ const c=img.closest('.sw').cloneNode(true); lb.appendChild(c);
+ if(innerWidth<700){c.style.setProperty('width',Math.max(img.naturalWidth*1.4,innerWidth-24)+'px','important');lb.style.alignItems='flex-start';lb.style.justifyContent='flex-start'}
+ const x=document.createElement('button'); x.className='x'; x.type='button'; x.textContent='×'; x.setAttribute('aria-label','סגירה'); lb.appendChild(x);
+ lb.addEventListener('click',ev=>{if(ev.target===lb||ev.target===x)lb.remove()});
+ document.body.appendChild(lb);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.lb')?.remove()});
+</script>
+</body>
+</html>
