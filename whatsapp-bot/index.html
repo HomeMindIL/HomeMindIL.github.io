@@ -465,7 +465,7 @@ main a[href^="http"]:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba
     <li>בשני המסכים האחרונים, <span class="path">Requirements</span> ו־<span class="path">Overview</span>, לחצו <span class="path">Next</span> ואשרו את יצירת האפליקציה. ייתכן שמטא תבקש את סיסמת הפייסבוק שלכם.</li>
     <li>במסך מקרה השימוש, בשלב <span class="path">Step 2. Production setup</span>, פתחו את <span class="path">Register your WhatsApp phone number</span>. הוסיפו את מספר הבוט, בחרו שם תצוגה ואמתו את המספר במסרון או בשיחה. <b>אל תשתמשו במספר הבדיקה החינמי שמטא מציעה.</b> התשובות ממנו נחסמות לעיתים קרובות בהודעה שהחשבון נעול, והוא גם לא חוסך את הפרסום ואת דף הפרטיות. השתמשו במספר נפרד משלכם: סים, סים וירטואלי או קו נייח שיכול לקבל קוד בשיחה קולית.
      <figure class="shot" style="max-width:560px"><div class="sw"><img src="shots/s5-meta-production-setup.png" alt="" loading="lazy"><span class="bx" style="left:37%;top:55%;width:61%;height:10%"></span></div><figcaption><bdi>Step 2. Production setup › Register your WhatsApp phone number</bdi></figcaption></figure></li>
-    <li>אחרי הרישום, העתיקו ורשמו את שני המזהים שמוצגים למספר: <span class="path">Phone number ID</span>, לשלב 7, ו־<span class="path">WhatsApp Business Account ID</span>, לשלב 8.</li>
+    <li>אחרי הרישום, העתיקו ורשמו את שני המזהים שמוצגים למספר: <span class="path">Phone number ID</span> ו־<span class="path">WhatsApp Business Account ID</span>. שניהם נדרשים בשלב 7.</li>
    </ol>
    <div class="note warn"><span>אם המספר כבר רשום בוואטסאפ, צריך קודם למחוק את החשבון באפליקציה: <span class="path">Settings › Account › Delete account</span>. מטא גם בודקת את שם התצוגה של המספר, ולפעמים מבקשת לשנות אותו.</span></div>
   </div>
@@ -509,12 +509,14 @@ whatsapp_business_management</pre></div>
    <ol class="do">
     <li>היכנסו ל־<span class="path">Settings › Devices &amp; services › Add integration</span> ובחרו <span class="path">WhatsApp Assist Bridge</span>.
      <figure class="shot" style="max-width:470px"><div class="sw"><img src="shots/s7a-add-whatsapp.png" alt="" loading="lazy"><span class="bx" style="left:1%;top:64%;width:98%;height:27%"></span></div><figcaption>מחפשים ובוחרים <bdi>WhatsApp Assist Bridge</bdi></figcaption></figure></li>
-    <li>הדביקו בשדות: <span class="path">Phone number ID</span> משלב 5, ואת <span class="path">Access token</span> ו־<span class="path">App secret</span> משלב 6.</li>
+    <li>הדביקו בשדות: <span class="path">Phone number ID</span> ו־<span class="path">WhatsApp Business Account ID</span> משלב 5, ואת <span class="path">Access token</span> ו־<span class="path">App secret</span> משלב 6.</li>
+    <li>בשדה <span class="path">Two-step verification PIN</span> (קוד אימות דו־שלבי) כתבו 6 ספרות. הקוד רושם את המספר לבוט. אם למספר עוד אין קוד, בחרו 6 ספרות כלשהן ושמרו אותן במנהל הסיסמאות, כי מטא תבקש אותן אם תרשמו את המספר מחדש. אם המספר כבר רשום, השאירו ריק. הקוד משמש פעם אחת ולא נשמר.</li>
     <li>בשדה <span class="path">Verify token</span> כבר יש ערך אקראי. השאירו אותו, והעתיקו אותו לשלב 8.</li>
     <li>בשדה <span class="path">Allowed people</span> כתבו אדם אחד בכל שורה: מספר, סימן שוויון, ואז המזהה שלו משלב 4.</li>
+    <li>המתג <span class="path">Also send phone notifications to WhatsApp</span> דלוק מראש. השאירו אותו כך, וההתראות שהבית כבר שולח לטלפון יגיעו גם בוואטסאפ. פרטים בפרק <a href="#alerts">התראות</a> שלמטה.</li>
     <li>בשדה של עוזר השיחה בחרו את עוזר ג'מיני. את שדה עוזר הגיבוי אפשר להשאיר ריק, או לבחור את העוזר השני משלב 3. בשדה השפה בחרו עברית.</li>
-    <li>לחצו <span class="path">Submit</span>. אם הום אסיסטנט מוצג אצלכם בעברית, שמות השדות יופיעו בעברית, באותו סדר.
-     <figure class="shot" style="max-width:470px"><div class="sw"><img src="shots/s7-integration-form.png" alt="" loading="lazy"><span class="bx" style="left:4%;top:25%;width:92%;height:10%"></span><span class="bx" style="left:4%;top:38%;width:92%;height:9%"></span><span class="bx" style="left:4%;top:54%;width:92%;height:9%"></span><span class="bx" style="left:4%;top:69%;width:92%;height:11%"></span><span class="bx" style="left:4%;top:83%;width:92%;height:8%"></span><span class="bx" style="left:82%;top:90%;width:16%;height:8%"></span></div><figcaption>השדות בטופס לפי הסדר. השדה האפור הוא ה־<bdi>Verify token</bdi>, שהוסתר בצילום</figcaption></figure></li>
+    <li>לחצו <span class="path">Submit</span>. הטופס רושם את המספר, מחבר את האפליקציה לחשבון הוואטסאפ ושולח למטא לאישור את תבנית ההתראות, כך שאין צורך לעשות את זה ידנית. אם הום אסיסטנט מוצג אצלכם בעברית, שמות השדות יופיעו בעברית.
+     <figure class="shot" style="max-width:470px"><div class="sw"><img src="shots/s7-integration-form.png" alt="" loading="lazy"><span class="bx" style="left:4%;top:25%;width:92%;height:10%"></span><span class="bx" style="left:4%;top:38%;width:92%;height:9%"></span><span class="bx" style="left:4%;top:54%;width:92%;height:9%"></span><span class="bx" style="left:4%;top:69%;width:92%;height:11%"></span><span class="bx" style="left:4%;top:83%;width:92%;height:8%"></span><span class="bx" style="left:82%;top:90%;width:16%;height:8%"></span></div><figcaption>הצילום מגרסה קודמת של הטופס. בגרסה הנוכחית יש גם שדה למזהה החשבון העסקי, שדה לקוד האימות הדו־שלבי ומתג להתראות. השדה האפור הוא ה־<bdi>Verify token</bdi>, שהוסתר בצילום</figcaption></figure></li>
    </ol>
    <div class="codebox"><pre>0500000000=person.dana
 0520000000=person.yoni</pre></div>
@@ -527,7 +529,7 @@ whatsapp_business_management</pre></div>
 
 <!-- STEP 8 -->
 <article class="step" id="s8">
- <div class="shead"><span class="num">8</span><div><h2>חיבור למטא, רישום ופרסום</h2><span class="time">כ־15 דקות</span></div></div>
+ <div class="shead"><span class="num">8</span><div><h2>חיבור למטא ופרסום</h2><span class="time">כ־10 דקות</span></div></div>
  <div class="cols">
   <div>
    <h3 style="margin-top:6px">חיבור הכתובת</h3>
@@ -546,17 +548,8 @@ whatsapp_business_management</pre></div>
 <p>ועם <bdi>Tailscale Funnel</bdi>:</p>
    <div class="codebox"><pre>https://homeassistant.tailxxxx.ts.net/api/whatsapp_assist/webhook</pre></div>
 </details>
-   <h3>רישום המספר, פעם אחת</h3>
-   <p>בהום אסיסטנט: <span class="path">Settings › Tools › Actions</span>. לחצו למעלה על <span class="path">YAML mode</span>, מחקו את מה שבתיבה, הדביקו את הפעולה הראשונה ולחצו <span class="path">Perform action</span>. אחר כך עשו אותו דבר עם השנייה. בפעולה הראשונה החליפו את הפין בקוד בן 6 ספרות שתבחרו: הוא הופך לקוד האימות הדו־שלבי של המספר. שמרו אותו, כי מטא תבקש אותו שוב אם תרשמו את המספר מחדש. בשנייה שימו את ה־<bdi>WABA ID</bdi> משלב 5. הפעולה השנייה מחברת את האפליקציה לחשבון הוואטסאפ, ובלעדיה לא יגיעו הודעות.</p>
-   <figure class="shot in" style="max-width:560px"><div class="sw"><img src="shots/s8-register-number.png" alt="" loading="lazy"><span class="bx" style="left:82%;top:4%;width:16%;height:9%"></span><span class="bx" style="left:79%;top:88%;width:20%;height:11%"></span></div><figcaption><bdi>YAML mode</bdi> למעלה, ובסוף <bdi>Perform action</bdi>. כאן רואים את הפעולה במצב הרגיל</figcaption></figure>
-   <div class="codebox"><pre>action: whatsapp_assist.register_number
-data:
-  pin: "123456"</pre></div>
-   <div class="codebox"><pre>action: whatsapp_assist.subscribe_app
-data:
-  waba_id: "987654321098765"</pre></div>
    <h3>פרסום האפליקציה במטא (חובה)</h3>
-   <div class="note warn"><span>כל עוד האפליקציה לא פורסמה, מטא שולחת רק הודעות בדיקה מלוח הבקרה. הודעות אמיתיות מוואטסאפ לא יגיעו להום אסיסטנט, גם לא ממכם. הפרסום הוא מה שמפעיל את הבוט, ועושים אותו רק אחרי שהכתובת, קוד האימות והרישום לשדה <bdi>messages</bdi> מוגדרים.</span></div>
+   <div class="note warn"><span>כל עוד האפליקציה לא פורסמה, מטא שולחת רק הודעות בדיקה מלוח הבקרה. הודעות אמיתיות מוואטסאפ לא יגיעו להום אסיסטנט, גם לא ממכם. הפרסום הוא מה שמפעיל את הבוט, ועושים אותו רק אחרי שהטופס בשלב 7 נשמר, והכתובת והרישום לשדה <bdi>messages</bdi> מוגדרים.</span></div>
    <ol class="do">
     <li>באתר המפתחים, בתפריט שמשמאל: <span class="path">App settings › Basic</span> (בעברית: בסיסי).</li>
     <li>מלאו את <span class="path">Privacy policy URL</span>. בלי זה אי אפשר לפרסם. הדרך הקלה: כתבו את המדיניות במסמך גוגל, בחרו <span class="path">File › Share › Publish to web</span> והדביקו את הקישור שתקבלו.</li>
@@ -577,26 +570,14 @@ data:
 </div></section>
 
 <section class="band" id="alerts" style="padding-top:0"><div class="in">
- <h2>בונוס: התראות מאוטומציות</h2>
- <details class="more"><summary>איך שולחים התראות (לחצו לפתיחה)</summary>
-<p>אפשר לשלוח הודעה לאדם מורשה מכל אוטומציה, למשל כשדלת נשארת פתוחה. הוסיפו לאוטומציה פעולה כזו:</p>
- <div class="codebox"><pre>action: whatsapp_assist.alert
-data:
-  person: person.dana
-  title: מחסן
-  message: דלת המחסן פתוחה כבר 10 דקות.</pre></div>
- <p>בתוך 24 שעות מההודעה האחרונה של אותו אדם, ההתראה נשלחת כטקסט רגיל. מחוץ לחלון הזה וואטסאפ דורשת תבנית מאושרת. יוצרים אותה פעם אחת, והאישור במטא לוקח בין כמה דקות ליום:</p>
- <div class="codebox"><pre>action: whatsapp_assist.create_template
-data:
-  waba_id: "987654321098765"
-  body: "עדכון מהבית: {{1}}"
-  example: "דלת המחסן פתוחה"</pre></div>
- <p>את מצב האישור בודקים עם הפעולה הזו:</p>
- <div class="codebox"><pre>action: whatsapp_assist.list_templates
-data:
-  waba_id: "987654321098765"</pre></div>
- <div class="note warn"><span>מחוץ לחלון של 24 השעות, בלי תבנית מאושרת או בלי אמצעי תשלום במטא, ההתראה לא תגיע בוואטסאפ. שם התבנית ושפתה צריכים להתאים להגדרות האינטגרציה. שם ברירת המחדל הוא <bdi>home_alert</bdi>.</span></div>
-</details>
+ <h2>התראות לוואטסאפ, בלי הגדרה</h2>
+ <p>כל התראה שהאוטומציות שלכם כבר שולחות לאפליקציית הום אסיסטנט בטלפון של אדם מורשה מגיעה אליו גם בוואטסאפ, אוטומטית. הבוט יודע של מי הטלפון לפי ההגדרה ב־<span class="path">Settings › People</span>.</p>
+ <div class="need">
+  <div class="item"><div><b>כפתורים עובדים</b><p>כפתורים בהתראה הופכים לכפתורים בוואטסאפ, עד 3. לחיצה עליהם בוואטסאפ עובדת כמו לחיצה בטלפון, כך שאוטומציה שמחכה לכפתור ממשיכה לעבוד.</p></div></div>
+  <div class="item"><div><b>יעד בעורך האוטומציות</b><p>לכל אדם מורשה יש יעד התראות משלו, למשל <bdi>notify.whatsapp_dana</bdi>. בעורך בחרו <span class="path">Notifications › Send a notification message</span> ואת היעד.</p></div></div>
+  <div class="item"><div><b>אחרי 24 שעות</b><p>אם האדם לא כתב לבוט ב־24 השעות האחרונות, ההתראה נשלחת בתבנית שהאינטגרציה יצרה. מטא בודקת את התבנית, בין כמה דקות ליום. הודעה בתבנית דורשת אמצעי תשלום בחשבון העסקי במטא, עשויה לעלות כסף, ונשלחת בלי כפתורים.</p></div></div>
+  <div class="item"><div><b>לא רוצים?</b><p>כבו את המתג של ההתראות בהגדרות האינטגרציה. למי שכותב אוטומציות ב־<bdi>YAML</bdi> יש גם את הפעולה <bdi>whatsapp_assist.alert</bdi>.</p></div></div>
+ </div>
 </div></section>
 
 <section class="band" id="safety" style="padding-top:0"><div class="in">
@@ -620,7 +601,8 @@ data:
   <thead><tr><th>מה קורה</th><th>מה לבדוק</th></tr></thead>
   <tbody>
    <tr><td>מטא לא מצליחה לאמת את הכתובת</td><td>שהגישה מרחוק פעילה, שהכתובת כוללת את הסיומת המלאה, שהאינטגרציה הותקנה והום אסיסטנט הופעל מחדש, ושקוד האימות זהה בשני המקומות.</td></tr>
-   <tr><td>הבוט לא עונה בכלל</td><td>שהמספר שלכם ברשימת המורשים, שהאדם מקושר למשתמש, שהרצתם את שתי פעולות הרישום, שנרשמתם לשדה ההודעות ושהאפליקציה פורסמה (בתפריט שלה כתוב <bdi>Published</bdi>). לפני הפרסום מגיעות רק הודעות בדיקה.</td></tr>
+   <tr><td>הבוט לא עונה בכלל</td><td>שהמספר שלכם ברשימת המורשים, שהאדם מקושר למשתמש, שהטופס בשלב 7 נשמר בלי שגיאה, שנרשמתם לשדה ההודעות ושהאפליקציה פורסמה (בתפריט שלה כתוב <bdi>Published</bdi>). לפני הפרסום מגיעות רק הודעות בדיקה.</td></tr>
+   <tr><td>התראה לא הגיעה בוואטסאפ</td><td>שהמתג של ההתראות בהגדרות האינטגרציה דלוק, ושהטלפון משויך לאדם ב־<span class="path">Settings › People</span>. אם האדם לא כתב לבוט ב־24 השעות האחרונות: שמטא אישרה את התבנית ושיש אמצעי תשלום בחשבון העסקי.</td></tr>
    <tr><td>עבד יום אחד והפסיק</td><td>כנראה השתמשתם ב־<bdi>Access token</bdi> הזמני. צרו <bdi>Access token</bdi> של <bdi>System user</bdi> (שלב 6) והחליפו אותו בהגדרות האינטגרציה.</td></tr>
    <tr><td>הבוט אומר שהשירות עמוס</td><td>ג'מיני עמוס או שהמכסה של המפתח נגמרה. נסו שוב בעוד דקה, ובדקו את המכסה בגוגל אי־איי סטודיו.</td></tr>
    <tr><td>הבוט לא מכיר מכשיר</td><td>המכשיר לא חשוף לעוזר. חזרו לשלב 4.</td></tr>
