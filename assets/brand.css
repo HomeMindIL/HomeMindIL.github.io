@@ -1,0 +1,118 @@
+/* HomeMindIL by RS – shared brand layer for the site (https://homemindil.github.io).
+   Source of truth for the tokens and the mark: the approved WhatsApp guide (whatsapp-bot/)
+   and the homemindil-guide skill (references/brand.md). Do not restyle; extend.
+   Load from any page in the site:  <link rel="stylesheet" href="/assets/brand.css">
+   (or a relative path such as ../assets/brand.css, which also works in a local preview).
+   Light/dark follows the system; <html data-theme="light|dark"> forces one. */
+
+:root{color-scheme:light dark;
+ --bg:light-dark(#F5F7FC,#0E1424);--paper:light-dark(#FFFFFF,#161E33);--ink:light-dark(#14213D,#E8ECF7);--muted:light-dark(#56627F,#A3AECB);
+ --line:light-dark(#E3E8F4,#26304A);--indigo:light-dark(#4B4BE0,#8C8CFF);--indigo-bg:light-dark(#EEF0FF,#22264A);
+ --mint:light-dark(#139E86,#4FD8BE);--mint-bg:light-dark(#E3F8F3,#13302C);--warn:light-dark(#B45309,#F4B860);--warn-bg:light-dark(#FFF6E6,#33270F);
+ --red:light-dark(#C2410C,#FF9C7A);--red-bg:light-dark(#FFF0EA,#3A1F17);--code:light-dark(#F1F3FA,#0B1020);--shadow:light-dark(#14213D14,#00000055);
+ --grad:linear-gradient(135deg,#5B5BF0,#22C3A6);--grad-text:linear-gradient(90deg,#5B5BF0,#8B5CF6 55%,#22C3A6);
+ --radius:20px;--wrap:1080px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* base */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Heebo,system-ui,-apple-system,sans-serif;overflow-x:clip}
+@media(min-width:601px){body{font-size:17px}}
+a{color:var(--indigo);font-weight:600;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:8px}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.86em}
+bdi,.ltr{unicode-bidi:isolate}.ltr{direction:ltr}
+img{max-width:100%;height:auto}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;font-weight:900;margin:14px 0 16px;text-wrap:balance;letter-spacing:-.5px}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:clamp(19px,2vw,21px);line-height:1.3;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:40em}
+.grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:20;background:var(--paper);padding:8px 14px;border-radius:10px}
+.skip:focus{top:10px}
+
+/* layout */
+.band{padding:clamp(36px,6vw,80px) max(5vw,16px)}
+.in{max-width:var(--wrap);margin:0 auto}
+.kicker{display:inline-block;font-size:14px;font-weight:700;color:var(--indigo);background:var(--indigo-bg);border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.alt{background:var(--paper);border-block:1px solid var(--line)}
+
+/* the mark: .brand > .logo + .bname  (always LTR) */
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;direction:ltr;color:var(--ink);text-decoration:none;line-height:1}
+.brand b{color:var(--indigo)}
+.bname{display:inline-flex;align-items:baseline}.bname small{font-size:.62em;font-weight:600;color:var(--muted);margin-left:7px;letter-spacing:.3px}
+.logo{flex:none;width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 22px #5B5BF040}
+.logo svg{stroke:#fff}
+
+/* site header: brand = link home */
+.site-head{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.site-head .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:calc(var(--wrap) + 10vw)}
+.site-nav{display:flex;gap:2px;align-items:center}
+.site-nav a{padding:8px 12px;border-radius:999px;font-size:15px;color:var(--muted);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.site-nav a:hover,.site-nav a[aria-current=page]{background:var(--indigo-bg);color:var(--indigo)}
+@media(max-width:600px){.site-nav a.opt{display:none}.brand{font-size:17px}.logo{width:34px;height:34px;border-radius:11px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--indigo);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.btn svg{flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap}
+.chip.ok{background:var(--mint-bg);color:var(--mint)}
+.chip.soon{background:var(--warn-bg);color:var(--warn)}
+.chip.info{background:var(--indigo-bg);color:var(--indigo)}
+.chip.ok::before,.chip.soon::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:22px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 8px 24px var(--shadow);color:var(--ink);text-decoration:none;transition:transform .15s,border-color .15s}
+a.card:hover,.card:has(a.stretch:hover){transform:translateY(-2px);border-color:color-mix(in srgb,var(--indigo) 45%,var(--line))}
+.card .top{display:flex;gap:14px;align-items:center}
+.card .pic{flex:none;width:56px;height:56px;border-radius:16px;overflow:hidden;box-shadow:0 6px 16px var(--shadow)}
+.card .pic img{display:block;width:100%;height:100%}
+.card h3{margin:0}
+.card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.6}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:4px;font-size:13.5px;color:var(--muted)}
+.card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.card .links .btn{min-height:40px;padding:7px 16px;font-size:15px}
+.card.soon{border-style:dashed;box-shadow:none}
+a.stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card .links a{position:relative;z-index:1}
+
+/* feature items */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
+.feat .item{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;gap:14px;align-items:flex-start}
+.alt .feat .item{background:var(--bg)}
+.feat .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--indigo-bg);color:var(--indigo)}
+.feat .ic.m{background:var(--mint-bg);color:var(--mint)}
+.feat b{display:block;font-size:17px;line-height:1.35}
+.feat p{font-size:15px;color:var(--muted);margin:4px 0 0;line-height:1.55}
+
+/* footer: ink band with the no-affiliation and "as is" lines */
+.foot{background:var(--ink);color:var(--bg)}
+.foot .brand{color:var(--bg)}
+.foot .brand b{color:light-dark(#A9A9FF,#4B4BE0)}
+.foot .bname small{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.foot a{color:light-dark(#9FE8DA,#139E86)}
+.foot p{color:color-mix(in srgb,var(--bg) 78%,transparent);font-size:14.5px;max-width:60em}
+.foot .tag{margin-top:14px;font-size:16px;color:var(--bg)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 18px;font-size:15px}
+
+@media print{.site-head{position:static}.foot{background:#fff;color:#14213D;border-top:2px solid #E3E8F4}.foot p{color:#56627F}.card{box-shadow:none}}
+.card .sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;text-align:start}
+.card .chip{margin-bottom:2px}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:var(--indigo)}
+bdi{white-space:nowrap}
+.bname{white-space:nowrap}
+.card .meta{gap:4px 16px}
+.card .meta .chip{margin:0}
+.card.integ .meta{gap:6px}
