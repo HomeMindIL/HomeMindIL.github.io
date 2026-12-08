@@ -36,14 +36,14 @@
     {
       "slug": "kol-shabbat",
       "integration": "kol-shabbat",
-      "status": "coming-soon",
-      "title_he": "הבית מספר את פרשת השבוע",
-      "description_he": "מדריך להתקנת קול שבת ולבחירת הרמקולים בבית, צעד אחר צעד.",
-      "time_he": "",
+      "status": "published",
+      "title_he": "קול-שבת: אינטגרציה להשמעת פרשת השבוע במערכת הרמקולים הביתית",
+      "description_he": "מדריך התקנה מלא בעברית, צעד אחר צעד, עם צילום מסך לכל פעולה: מפתח חינמי לג׳מיני, התקנה מהחנות ובחירת הרמקולים.",
+      "time_he": "כ־20 דקות",
       "icon": "assets/icons/kol-shabbat.png",
       "version": "0.1.3",
-      "updated": "",
-      "pdf": ""
+      "updated": "2026-12-08",
+      "pdf": "kol-shabbat-guide-he.pdf"
     }
   ]
 }
