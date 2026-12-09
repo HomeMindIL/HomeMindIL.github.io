@@ -47,7 +47,7 @@ def load():
             fail(f"integration {i['id']}: icon file {i['icon']} not found")
     slugs = set()
     for g in data["guides"]:
-        for k in ("slug", "integration", "status", "title_he", "description_he", "icon"):
+        for k in ("slug", "status", "title_he", "description_he", "icon"):
             if not g.get(k):
                 fail(f"guide {g.get('slug')}: missing {k}")
         if not re.fullmatch(r"[a-z0-9-]+", g["slug"]):
@@ -57,7 +57,7 @@ def load():
         slugs.add(g["slug"])
         if g["status"] not in STATUSES:
             fail(f"guide {g['slug']}: status must be one of {sorted(STATUSES)}")
-        if g["integration"] not in ints:
+        if g.get("integration") and g["integration"] not in ints:
             fail(f"guide {g['slug']}: unknown integration {g['integration']}")
         if not (SITE / g["icon"]).is_file():
             fail(f"guide {g['slug']}: icon file {g['icon']} not found")
@@ -83,7 +83,8 @@ def guide_href(g, base, up):
 
 
 def guide_card(g, ints, base, up):
-    integ = ints[g["integration"]]
+    integ = ints.get(g.get("integration") or "")
+    about = f'<span>לאינטגרציה <bdi>{e(integ["name"])}</bdi></span>' if integ else '<span>מדריך כללי</span>'
     icon = f'<span class="pic"><img src="{up}{e(g["icon"])}" alt="" width="56" height="56" loading="lazy"></span>'
     if g["status"] == "published":
         href = guide_href(g, base, up)
@@ -95,14 +96,14 @@ def guide_card(g, ints, base, up):
                 f'  <div class="top">{icon}<div><span class="chip ok">זמין</span>\n'
                 f'  <h3><a class="stretch" href="{e(href)}">{e(g["title_he"])}</a></h3></div></div>\n'
                 f'  <p>{e(g["description_he"])}</p>\n'
-                f'  <div class="meta"><span>לאינטגרציה <bdi>{e(integ["name"])}</bdi></span>{"".join(meta)}</div>\n'
+                f'  <div class="meta">{about}{"".join(meta)}</div>\n'
                 f'  <div class="links">{links}</div>\n'
                 f'</article>')
     return (f'<article class="card guide soon" id="guide-{e(g["slug"])}">\n'
             f'  <div class="top">{icon}<div><span class="chip soon">בקרוב</span>\n'
             f'  <h3>{e(g["title_he"])}</h3></div></div>\n'
             f'  <p>{e(g["description_he"])}</p>\n'
-            f'  <div class="meta"><span>לאינטגרציה <bdi>{e(integ["name"])}</bdi></span><span>המדריך בהכנה</span></div>\n'
+            f'  <div class="meta">{about}<span>המדריך בהכנה</span></div>\n'
             f'</article>')
 
 

@@ -65,6 +65,17 @@
       "version": "0.1.0",
       "updated": "2026-12-09",
       "pdf": "kriza-guide-he.pdf"
+    },
+    {
+      "slug": "ac-remote",
+      "status": "published",
+      "title_he": "מזגן בלי וויי־פיי, בשליטה מהטלפון: גם כשהמותג לא ברשימה",
+      "description_he": "איך מלמדים שלט חכם אינפרא־אדום (כמו ברודלינק) לשלוט במזגן כמו טורנדו, למה הלימוד \"לא מבודד אותות\", ושתי דרכים שעובדות.",
+      "time_he": "10 עד 25 דקות",
+      "icon": "assets/icons/ac-remote.svg",
+      "version": "",
+      "updated": "2026-12-09",
+      "pdf": "ac-remote-guide-he.pdf"
     }
   ]
 }

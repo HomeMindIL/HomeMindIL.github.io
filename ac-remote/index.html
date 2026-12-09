@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מזגן בלי וויי־פיי בשליטה מהטלפון: מלמדים שלט חכם לשלוט במזגן</title>
+<meta name="claude:search" content="מדריך בעברית: איך מלמדים שלט חכם אינפרא־אדום (ברודלינק / בסטקון) לשלוט במזגן שאין לו וויי־פיי, גם כשהמותג (למשל טורנדו) לא מופיע באפליקציה. מסביר למה הלימוד לא מבודד אותות, ונותן שתי דרכים: מאגר קודים עם מותג תואם, או כפתור לכל מצב.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE: a calm, patient friend who knows smart homes; honest about cost and effort.
+   IDEA: a printed setup manual for a home appliance: numbered steps, each with its own annotated screen.
+   PICTURE: an AC remote whose one press sends a full snapshot
+   COLOUR and TYPE: HomeMindIL by RS brand: indigo #5B5BF0, mint #22C3A6, ink #14213D on soft white; Heebo + JetBrains Mono.
+   LAYOUT: hero with picture, flow band, checklist + cost, numbered step cards with real screenshots, then reference sections. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F5F7FC,#0E1424);--paper:light-dark(#FFFFFF,#161E33);--ink:light-dark(#14213D,#E8ECF7);--muted:light-dark(#56627F,#A3AECB);
+ --line:light-dark(#E3E8F4,#26304A);--indigo:light-dark(#4B4BE0,#8C8CFF);--indigo-bg:light-dark(#EEF0FF,#22264A);
+ --mint:light-dark(#139E86,#4FD8BE);--mint-bg:light-dark(#E3F8F3,#13302C);--warn:light-dark(#B45309,#F4B860);--warn-bg:light-dark(#FFF6E6,#33270F);
+ --red:light-dark(#C2410C,#FF9C7A);--red-bg:light-dark(#FFF0EA,#3A1F17);--code:light-dark(#F1F3FA,#0B1020);--shadow:light-dark(#14213D14,#00000055)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Heebo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--indigo);font-weight:600;text-underline-offset:3px}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.86em}
+code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.05;font-weight:900;margin:14px 0 18px;text-wrap:balance;letter-spacing:-.5px}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h3{font-size:21px;line-height:1.3;margin:22px 0 8px}
+p{margin:0 0 12px}
+.lead{font-size:20px;color:var(--muted);max-width:40em}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.phone{animation:none!important}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 85% 0%,light-dark(#DCDFFF,#232A5C) 0,transparent 70%),radial-gradient(50% 60% at 0% 100%,light-dark(#CFF3EA,#123A35) 0,transparent 70%),var(--bg)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:20px;direction:ltr}
+.brand b{color:var(--indigo)}
+.bname{display:inline-flex;align-items:baseline;gap:0}.bname small{font-size:.62em;font-weight:600;color:var(--muted);margin-left:8px;letter-spacing:.3px}
+.foot .bname small{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#5B5BF0,#22C3A6);display:grid;place-items:center;box-shadow:0 8px 22px #5B5BF040}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:15px;line-height:1.35;box-shadow:0 4px 14px var(--shadow)}
+.fact b{display:block;font-size:17px}
+.phone{width:min(340px,100%);margin-inline:auto;aspect-ratio:9/15;border-radius:44px;background:#0B1324;padding:12px;box-shadow:0 34px 70px var(--shadow);transform:rotate(-3deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-3deg) translateY(-8px)}}
+.screen{height:100%;border-radius:34px;background:#EFEAE2;background-image:radial-gradient(#d9d2c5 1px,transparent 1.4px);background-size:18px 18px;color:#111B21;overflow:hidden;display:flex;flex-direction:column}
+.chathead{background:#008069;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.2}
+.chathead small{display:block;font-weight:400;opacity:.85;font-size:12.5px}
+.av{width:38px;height:38px;border-radius:50%;background:#DFE5E7;display:grid;place-items:center}
+.av svg{stroke:#8696A0}
+.msgs{flex:1;overflow:hidden;justify-content:flex-end;padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.38}
+.m{max-width:82%;padding:6px 9px 4px;border-radius:8px;box-shadow:0 1px .5px #0b141a26}
+.m.bot{align-self:flex-start;background:#fff;border-top-right-radius:0}
+.m.me{align-self:flex-end;background:#D9FDD3;border-top-left-radius:0}
+.m i{display:block;font-style:normal;font-size:11px;color:#667781;text-align:left;direction:ltr;margin-top:1px}
+.m.me i::after{content:" \2713\2713";color:#53BDEB;letter-spacing:-3px;margin-left:3px}
+.wbar{display:flex;gap:8px;align-items:center;padding:8px 10px 12px}
+.wbar span{flex:1;background:#fff;border-radius:20px;padding:9px 14px;font-size:13.5px;color:#8696A0}
+.wbar b{width:38px;height:38px;border-radius:50%;background:#00A884;display:grid;place-items:center}
+.sample{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+
+/* section nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;max-width:1080px;margin:0 auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.nav a{white-space:nowrap;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--indigo-bg);color:var(--indigo);outline:none}
+@media(max-width:900px){.nav{position:static}}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;align-items:stretch}
+.node{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;box-shadow:0 8px 22px var(--shadow);margin-inline:14px}
+.node:not(:last-child)::after{content:"";position:absolute;top:50%;left:-24px;width:20px;height:2px;background:var(--indigo)}
+.node:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 5px);left:-26px;border:6px solid transparent;border-right-color:var(--indigo);border-left:0}
+.node .ic{width:46px;height:46px;border-radius:14px;margin:0 auto 10px;display:grid;place-items:center;background:var(--indigo-bg);color:var(--indigo)}
+.node.ai .ic{background:var(--mint-bg);color:var(--mint)}
+.node b{display:block;font-size:16px;line-height:1.3}
+.node span{display:block;font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:4px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr);gap:22px}.node{margin:0}.node:not(:last-child)::after{top:auto;bottom:-18px;left:50%;width:2px;height:14px}.node:not(:last-child)::before{top:auto;bottom:-24px;left:calc(50% - 5px);border:6px solid transparent;border-top-color:var(--indigo);border-bottom:0}}
+
+/* checklist */
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.item .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--indigo-bg);color:var(--indigo)}
+.item b{display:block;font-size:17px;line-height:1.35}
+.item p{font-size:15px;color:var(--muted);margin:4px 0 0;line-height:1.55}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:16px;margin-top:14px}
+th,td{text-align:start;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--code);font-weight:700;font-size:15px}
+tr:last-child td{border-bottom:0}
+
+/* steps */
+.step{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);margin-top:26px;box-shadow:0 14px 40px var(--shadow);break-inside:auto}
+.shead{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+.num{flex:none;width:54px;height:54px;border-radius:16px;background:var(--indigo);color:#fff;font-weight:900;font-size:26px;display:grid;place-items:center}
+.shead h2{margin:0;font-size:clamp(24px,3vw,32px)}
+.time{font-size:14px;color:var(--muted);font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+ol.do{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.do>li{counter-increment:s;position:relative;padding-inline-start:40px;margin-bottom:12px}
+ol.do>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--indigo-bg);color:var(--indigo);font-weight:800;font-size:15px;display:grid;place-items:center}
+.path{display:inline;unicode-bidi:isolate;white-space:nowrap;background:var(--indigo-bg);color:var(--indigo);border-radius:6px;padding:1px 7px;font-weight:600;font-size:.94em}
+
+/* notes */
+.note{border-radius:16px;padding:14px 18px;margin:14px 0;font-size:15.5px;line-height:1.6;display:flex;gap:12px}
+.note::before{flex:none;font-weight:800;border-radius:8px;padding:0 8px;height:26px;display:grid;place-items:center;font-size:13px}
+.note.tip{background:var(--mint-bg)}.note.tip::before{content:"טיפ";background:var(--mint);color:var(--paper)}
+.note.warn{background:var(--warn-bg)}.note.warn::before{content:"שימו לב";background:var(--warn);color:var(--paper)}
+.note.lock{background:var(--red-bg)}.note.lock::before{content:"שימו לב";background:var(--red);color:var(--paper)}
+
+/* code */
+.codebox{position:relative;margin:12px 0}
+.codebox pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:14px;padding:14px 16px;padding-inline-end:16px;padding-top:40px;direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.6}
+.copy{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;font:600 13px Heebo,sans-serif;padding:4px 12px;min-height:32px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+
+/* mock screens */
+.mock{background:#fff;color:#1d2433;border-radius:18px;border:1px solid #DDE3F0;box-shadow:0 18px 44px var(--shadow);overflow:hidden;direction:ltr;font-family:Heebo,system-ui,sans-serif;font-size:14px;line-height:1.45}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F2F4FA;border-bottom:1px solid #E3E8F4;font-size:12.5px;color:#66708A}
+.bar i{width:10px;height:10px;border-radius:50%;background:#D5DAE6}
+.bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb{padding:18px;position:relative}
+.mt{font-weight:800;font-size:16px;margin-bottom:12px}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:12px;color:#66708A;margin-bottom:3px}
+.fld div{border:1px solid #D5DAE6;border-radius:8px;padding:7px 10px;background:#FAFBFE;font-family:'JetBrains Mono',monospace;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld.rtl{direction:rtl;text-align:right}.fld.rtl div{direction:ltr;text-align:left}
+.hl{position:relative;box-shadow:0 0 0 3px #5B5BF0;border-radius:9px}
+.fld.hl{box-shadow:none}.fld.hl div{box-shadow:0 0 0 3px #5B5BF0;border-color:#5B5BF0}
+.btn{display:inline-block;background:#4B4BE0;color:#fff;border-radius:8px;padding:7px 16px;font-weight:700;font-size:13px}
+.btn.ghost{background:#EEF0FF;color:#4B4BE0}
+.tg{display:inline-block;width:34px;height:20px;border-radius:999px;background:#22C3A6;position:relative;vertical-align:middle}
+.tg::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.chk::before{content:"✓";width:16px;height:16px;border-radius:4px;background:#4B4BE0;color:#fff;font-size:11px;display:grid;place-items:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #EEF1F7}
+.row:last-child{border-bottom:0}
+.fld,.row,.btn,.hl{position:relative}
+.pin{position:absolute;top:-12px;right:-12px;width:26px;height:26px;border-radius:50%;background:#F43F5E;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;box-shadow:0 4px 10px #F43F5E66;z-index:2;font-family:Heebo,sans-serif}
+.pin.l{right:auto;left:-12px}.row .pin{top:50%;margin-top:-13px;right:-14px}
+.shot{margin:0 auto 20px}.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #DDE3F0;box-shadow:0 14px 36px var(--shadow)}.shot figcaption{font-size:13.5px;color:var(--muted);text-align:center;margin-top:8px}
+.sw{position:relative;display:block}.sw .pp{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#F0384F;color:#fff;font:700 16px/30px Heebo,system-ui,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.45);border:2px solid #fff;direction:ltr}
+.step .cols{grid-template-columns:minmax(0,1fr)}.step .cols>div:empty{display:none}
+.do li .shot,.step .shot.in{margin:14px 0 18px;max-width:560px}
+.sw .bx{position:absolute;border:2.5px solid #F0384F;border-radius:7px;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 12px rgba(240,56,79,.35)}
+.do li .codebox{margin-top:10px}.do li .codebox pre{white-space:pre-wrap;word-break:break-all}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+.legend{font-size:14.5px;color:var(--muted);margin-top:10px;padding:0;list-style:none}
+.legend li{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}
+.legend b{flex:none;width:20px;height:20px;border-radius:50%;background:#F43F5E;color:#fff;font-size:11px;display:grid;place-items:center}
+
+/* footer */
+.foot{background:var(--ink);color:var(--bg)}
+.foot a{color:light-dark(#9FE8DA,#139E86)}
+.foot p{color:color-mix(in srgb,var(--bg) 78%,transparent);font-size:15px}
+.foot .brand b{color:light-dark(#A9A9FF,#4B4BE0)}
+
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.phone{width:min(300px,80%)}}
+@media(max-width:600px){.path{white-space:normal;display:inline-block;direction:ltr;max-width:100%;line-height:1.45;padding:2px 7px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}body{font-size:16px}}
+
+@page{size:A4;margin:14mm 12mm}
+@media print{
+ .step .cols{grid-template-columns:1fr !important}.do li .shot img{max-height:240px}
+ .sw{display:block;width:fit-content;max-width:100%;margin:0 auto}.sw .bx{box-shadow:none!important}.do li .shot,.step .shot.in{margin-inline:0!important;max-width:100%!important}.sw .pp{width:22px;height:22px;font-size:12px;line-height:22px}
+ .shot{break-inside:avoid}.shot img{box-shadow:none;max-height:300px;width:auto;max-width:100%;margin:0 auto}.shot figcaption{font-size:11.5px}
+ :root{color-scheme:light}
+ body{font-size:13px;background:#fff}
+ .nav,.copy{display:none!important}
+ .band{padding:10px 0}
+ .hero{background:#fff}
+ .phone{animation:none;width:240px;box-shadow:none}
+ .step,.item,.node,.mock,.fact{box-shadow:none}
+ .step{border:1px solid #E3E8F4;padding:18px;margin-top:16px;border-radius:18px}
+ .shead{break-after:avoid}h2,h3{break-after:avoid}
+ .hero .in{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:20px}
+ .phone,.phone[style]{transform:none!important;width:210px!important}
+ .m,.logo,.pin,.fact{box-shadow:none!important}
+ .need{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .item{padding:12px}
+ .flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .node{padding:10px 6px;margin-inline:8px}.node span{font-size:11px}
+ .node:not(:last-child)::after{top:50%;bottom:auto;left:-14px;width:12px;height:2px}
+ .node:not(:last-child)::before{top:calc(50% - 5px);bottom:auto;left:-16px;border:5px solid transparent;border-right-color:#4B4BE0;border-left:0}
+ .note{font-size:12.5px}.lead{font-size:15px}.legend,.cap{font-size:11.5px}table{font-size:12.5px}.codebox pre{font-size:11.5px}
+ .codebox pre{padding-top:12px;white-space:pre-wrap;word-break:break-all}
+ h3{font-size:16px;margin:14px 0 6px}
+ .item b{font-size:14px}.item p{font-size:12px}
+ .mock,.note,.codebox,.item,table,.node{break-inside:avoid}
+ .cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+ h1{font-size:40px}h2{font-size:26px}
+ a{color:#4B4BE0}
+ .foot{background:#fff;color:#14213D;border-top:2px solid #E3E8F4}.foot p{color:#56627F}.foot a{color:#4B4BE0}
+ .printurl{display:inline!important}
+}
+.printurl{display:none;font-family:'JetBrains Mono',monospace;font-size:.8em;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+
+details.more{margin:14px 0;border:1px solid var(--line);border-radius:16px;padding:0 16px;background:var(--indigo-bg)}
+details.more>summary{cursor:pointer;font-weight:700;color:var(--indigo);padding:13px 0;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-block;width:1.3em;font-weight:800}
+details.more[open]>summary::before{content:"−"}
+details.more[open]{padding-bottom:6px}
+.shot img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(8,12,24,.92);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.lb .sw{width:min(1000px,100%)!important;max-width:none!important;margin:auto;flex:none}
+.lb .sw img{width:100%;max-height:none;border-radius:10px}
+.lb .x{position:fixed;top:10px;left:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;line-height:40px}
+@media(max-width:600px){
+ .step{padding:16px 14px;border-radius:20px}
+ ol.do>li{padding-inline-start:34px}
+ .do li .shot,.step .shot.in{max-width:none!important;margin-inline-start:-34px;margin-block:12px 16px}
+ .step .shot.in{margin-inline-start:0}
+ .shot img{border-radius:10px}
+ .shot figcaption::after{content:" · הקישו להגדלה";opacity:.75}
+ .hero .phone{aspect-ratio:auto;transform:none;animation:none;width:min(320px,92%)}
+ .hero .phone .screen{height:auto}
+ .hero .phone .msgs{flex:none}
+}
+@media print{details.more{border:0;padding:0;background:none}details.more>summary{padding:4px 0}details.more>summary::before{content:none}.lb{display:none}}
+
+@media(max-width:600px){
+ .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .fact{padding:8px 8px;font-size:12.5px}
+ .flow{gap:8px}
+ .node{display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:center;text-align:start;padding:10px 12px;border-radius:14px}
+ .node .ic{width:38px;height:38px;margin:0;grid-row:span 2;border-radius:11px}
+ .node b{font-size:15px}.node span{margin-top:0;font-size:13px}
+ .node:not(:last-child)::after,.node:not(:last-child)::before{display:none}
+ .need{gap:8px}.need .item{padding:12px}
+}
+
+@media(max-width:600px){
+ .stack td{padding:2px 14px!important;padding-inline-start:14px!important}
+ .stack td::before{display:none!important}
+ .stack td:first-child{font-weight:700}
+ .stack td:nth-child(2){color:var(--indigo);font-weight:600}
+ .stack td:nth-child(3){color:var(--muted);font-size:13.5px;line-height:1.5}
+}
+
+main a[href^="http"]{display:inline-flex;align-items:center;gap:7px;margin:6px 0 2px;padding:8px 16px;border-radius:999px;background:var(--indigo);color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 4px 14px rgba(91,91,240,.35);transition:transform .15s,box-shadow .15s}
+main a[href^="http"]::before{content:"🔗";font-size:14px}
+main a[href^="http"]::after{content:"↗";font-size:15px;opacity:.9}
+main a[href^="http"]:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,91,240,.45)}
+@media print{main a[href^="http"]{display:inline;padding:0;background:none;color:var(--indigo)!important;box-shadow:none;margin:0}main a[href^="http"]::before,main a[href^="http"]::after{content:none}}
+/* hero picture: one press = a full snapshot */
+.snap{display:grid;gap:14px;justify-items:center}
+.remote{width:190px;background:light-dark(#F4F1EA,#E9E5DB);border-radius:34px;padding:16px 16px 22px;box-shadow:0 24px 50px var(--shadow);transform:rotate(-3deg);border:1px solid light-dark(#E2DDD2,#CFC9BC)}
+.lcd{background:#C9D3C2;border-radius:12px;padding:12px;display:grid;gap:2px;color:#1E2A1C;text-align:center;box-shadow:inset 0 2px 6px #0003}
+.lcd .deg{font:900 44px/1 Heebo,sans-serif}.lcd .mode,.lcd .fan{font-size:13px;font-weight:700}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.keys i{height:26px;border-radius:9px;background:#fff;border:1px solid #D9D4C8;font-style:normal;display:grid;place-items:center;color:#14213D;font-size:12px}
+.keys i:first-child{background:#3E4350}.keys .dn{background:var(--indigo);color:#fff;border-color:var(--indigo);box-shadow:0 0 0 4px light-dark(#5B5BF033,#8C8CFF44)}
+.beam{display:flex;gap:6px}.beam span{width:10px;height:10px;border-radius:50%;background:var(--indigo);opacity:.35}.beam span:nth-child(2){opacity:.6}.beam span:nth-child(3){opacity:.9}
+.packet{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 14px 34px var(--shadow);text-align:center;max-width:340px}
+.packet small{display:block;font-size:13px;color:var(--muted);font-weight:600}
+.row1{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.row1 b{background:var(--indigo-bg);color:var(--indigo);border-radius:8px;padding:2px 9px;font-size:14px}
+.row1 b:nth-child(3){background:var(--mint-bg);color:var(--mint)}
+.packet em{font-style:normal;font-size:14px;font-weight:700}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.item .ic.mint{background:var(--mint-bg);color:var(--mint)}
+.need .item>.ic{font-weight:900;font-size:19px}
+.item p b{display:inline;font-size:inherit}
+@media print{.remote{transform:none;box-shadow:none}.packet{box-shadow:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <span class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="12" cy="14.5" r="2.2"/></svg></span><span class="bname">HomeMind<b>IL</b><small>by RS</small></span></span>
+   <h1>מזגן בלי וויי־פיי, בשליטה מהטלפון: גם כשהמותג לא ברשימה</h1>
+   <p class="lead">יש לכם שלט חכם (משדר אינפרא־אדום) כמו <bdi>BroadLink RM4C mini</bdi> של בסטקון, והמזגן, למשל טורנדו, לא מופיע באפליקציה? כאן תמצאו למה לימוד השלט "לא מצליח לבודד את האותות", ושתי דרכים שעובדות: מהירה, ובטוחה.</p>
+   <div class="facts">
+    <div class="fact"><b>10 עד 25 דקות</b>זמן עבודה משוער</div>
+    <div class="fact"><b>3 שלבים</b>בלי תכנות</div>
+    <div class="fact"><b>השלט המקורי</b>ואפליקציה בטלפון</div>
+   </div>
+  </div>
+  <div>
+   <div class="snap" aria-label="המחשה: כל לחיצה בשלט המזגן שולחת את כל ההגדרות יחד">
+    <div class="remote">
+     <div class="lcd"><span class="mode">חימום</span><span class="deg">24°</span><span class="fan">מהירות: בינונית</span></div>
+     <div class="keys"><i></i><i></i><i class="up">▲</i><i class="dn">▼</i></div>
+    </div>
+    <div class="beam"><span></span><span></span><span></span></div>
+    <div class="packet">
+     <small>מה שנשלח בלחיצה אחת על "▼"</small>
+     <div class="row1"><b>מופעל</b><b>חימום</b><b>23°</b><b>בינונית</b><b>נדנוד כבוי</b></div>
+     <em>"תמונת מצב" מלאה, לא "תוריד מעלה"</em>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="ניווט במדריך"><div class="scroll">
+ <a href="#why">למה זה לא עבד</a><a href="#need">מה צריך</a><a href="#s1">1. מיקום</a><a href="#s2">2. הדרך המהירה</a><a href="#s3">3. הדרך הבטוחה</a><a href="#voice">שליטה בקול</a><a href="#ha">הום אסיסטנט</a><a href="#trouble">תקלות</a>
+</div></nav>
+
+<main>
+<section class="band" id="why"><div class="in">
+ <h2>למה הלימוד "לא מצליח לבודד את האותות"</h2>
+ <p class="lead">זה לא תקלה, ואתם לא עושים משהו לא נכון. ככה עובדים כמעט כל השלטים של מזגנים.</p>
+ <div class="cmp">
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></span><div><b>שלט של טלוויזיה: פקודות</b><p>כל כפתור שולח פקודה קצרה: "ערוץ הבא", "תגביר". הטלוויזיה זוכרת איפה היא, ולכן קל ללמד כל כפתור לחוד.</p></div></div>
+  <div class="item"><span class="ic mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="9" rx="2"/><path d="M7 17v2M12 17v3M17 17v2"/></svg></span><div><b>שלט של מזגן: תמונת מצב</b><p>השלט הוא זה שזוכר את המצב, ומה שמוצג על הצג שלו הוא מה שנשלח. כל לחיצה, על כל כפתור, שולחת את <b>כל</b> ההגדרות מחדש: הפעלה, מצב, מעלות, מהירות ונדנוד.</p></div></div>
+ </div>
+ <p style="margin-top:18px">לכן כשמלמדים את השלט החכם את כפתור "▼", הוא לא לומד "תוריד מעלה". הוא לומד "חימום, 23 מעלות, מהירות בינונית", כלומר את מה שהיה על הצג באותו רגע. כל לחיצה עליו תחזיר את המזגן בדיוק לשם.</p>
+ <p>יש שתי דרכים לעקוף את זה:</p>
+ <div class="need">
+  <div class="item"><span class="ic">2</span><div><b>הדרך המהירה: מאגר הקודים של האפליקציה</b><p>לבחור מותג שהקוד שלו זהה לשל המזגן. אז האפליקציה עצמה זוכרת את המצב ובונה את "תמונת המצב" בכל לחיצה, והחיצים עובדים. אצל טורנדו כדאי להתחיל ממותג <bdi>AUX</bdi> (בהמשך מוסבר למה).</p></div></div>
+  <div class="item"><span class="ic mint">3</span><div><b>הדרך הבטוחה: כפתור לכל מצב</b><p>במקום "למעלה" ו"למטה", מלמדים כפתורים כמו "חימום 24" ו"קירור 22". עובדת עם כל מזגן שיש לו שלט, גם אם אין שום מותג מתאים.</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="need" style="padding-top:0"><div class="in">
+ <h2>מה צריך לפני שמתחילים</h2>
+ <div class="need">
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M9 4.5a8 8 0 0 1 6 0"/></svg></span><div><b>השלט החכם, מחובר לאפליקציה</b><p>למשל <bdi>BestCon RM4C mini</bdi>, שעובד עם אפליקציית <bdi>BroadLink</bdi>. אם הוא כבר מופיע אצלכם באפליקציה, אתם מוכנים.</p></div></div>
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M10 7h4M10 11h4"/></svg></span><div><b>השלט המקורי של המזגן, עם סוללות טובות</b><p>צריך אותו רק בדרך השנייה, אבל טוב שיהיה בהישג יד.</p></div></div>
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.3 6.3 5 5M19 19l-1.3-1.3M6.3 17.7 5 19M19 5l-1.3 1.3"/><circle cx="12" cy="12" r="4"/></svg></span><div><b>מזגן שאפשר לשמוע</b><p>רוב המזגנים מצפצפים כשהם מקבלים פקודה. הצפצוף הוא הסימן הכי מהיר שהשלט החכם "נשמע".</p></div></div>
+ </div>
+ <details class="more"><summary>מילון מונחים קצר</summary>
+  <table class="stack"><thead><tr><th>מונח</th><th>מה זה</th></tr></thead><tbody>
+   <tr><td>אינפרא־אדום</td><td>האור הבלתי נראה שהשלט הרגיל שולח. הוא עובר רק בקו ישר, כמו פנס.</td></tr>
+   <tr><td>שלט חכם (משדר)</td><td>הקופסה הקטנה שמתחברת לוויי־פיי ו"מתחזה" לשלט המקורי. מכונה גם <bdi>IR Blaster</bdi>.</td></tr>
+   <tr><td>מאגר קודים</td><td>רשימת מותגים שהאפליקציה כבר מכירה את השפה של השלט שלהם, בלי ללמד אותה.</td></tr>
+   <tr><td>לימוד שלט</td><td>האפליקציה "מקליטה" לחיצה מהשלט המקורי ומשמיעה אותה שוב כשלוחצים על הכפתור בטלפון.</td></tr>
+   <tr><td>סצנה / שגרה</td><td>כפתור אחד בטלפון או משפט אחד לעוזר הקולי שמפעיל פקודה שמורה.</td></tr>
+  </tbody></table>
+ </details>
+ <h3>כמה זה עולה</h3>
+ <table class="stack"><thead><tr><th>רכיב</th><th>עלות</th><th>הערה</th></tr></thead><tbody>
+  <tr><td>אפליקציית ברודלינק</td><td>חינם</td><td>צריך חשבון חינמי באפליקציה</td></tr>
+  <tr><td>המדריך</td><td>חינם</td><td>בלי הרשמה ובלי פרסומות</td></tr>
+  <tr><td>השלט החכם</td><td>כבר יש לכם</td><td>אין צורך לקנות שום דבר נוסף</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+
+<article class="step" id="s1">
+ <div class="shead"><span class="num">1</span><div><h2>מיקום: השלט החכם חייב "לראות" את המזגן</h2><span class="time">כ־2 דקות</span></div></div>
+ <div class="cols"><div>
+  <ol class="do">
+   <li>הניחו את השלט החכם כך שיהיה קו ראייה ישר אל היחידה הפנימית של המזגן (החלק שעל הקיר). אין להסתיר אותו מאחורי טלוויזיה, ספרים או בתוך ארון.</li>
+   <li>מרחק: עד כ־8 מטרים, וכמה שיותר קרוב, יותר טוב. הוא משדר לכל הכיוונים, אבל חזק יותר כשהוא פונה אל המזגן.</li>
+   <li>בדיקה מהירה: אם המזגן מגיב לשלט המקורי כשאתם עומדים בדיוק במקום של השלט החכם, המיקום טוב.</li>
+  </ol>
+  <div class="note tip"><span>הרבה "למה זה לא עובד" נפתרים כאן. אם בשלבים הבאים המזגן לא מצפצף, חזרו לשלב הזה קודם.</span></div>
+ </div><div></div></div>
+</article>
+
+<article class="step" id="s2">
+ <div class="shead"><span class="num">2</span><div><h2>הדרך המהירה: מאגר הקודים, עם מותג "אחות"</h2><span class="time">כ־10 דקות</span></div></div>
+ <div class="cols"><div>
+  <p>טורנדו היא מותג ישראלי שמוכר מזגנים מתוצרת יצרנים סיניים. חלק גדול מהדגמים שלו נמכרים בפירוש כ"טורנדו <bdi>AUX</bdi>" או כסדרות שמבוססות על <bdi>AUX</bdi>, ולכן השלט שלהם מדבר באותה "שפה". זו גם ההמלצה שקיבלתם בתגובות, והיא נכונה. גם אם זה לא תפס, מנסים את המותגים הבאים ברשימה.</p>
+  <ol class="do">
+   <li>פתחו את אפליקציית <bdi>BroadLink</bdi> ולחצו על השלט החכם שלכם (או על <span class="path">+</span> למעלה).</li>
+   <li>בחרו <span class="path">Add appliance</span> (הוספת מכשיר), ואז את סוג המכשיר <span class="path">Air conditioner</span> (מזגן).</li>
+   <li>בשורת החיפוש של המותגים כתבו <span class="path">AUX</span> ובחרו בו.</li>
+   <li>האפליקציה תציג כפתור בדיקה (בדרך כלל הפעלה). כוונו את הטלפון לאן שנוח, השלט החכם הוא זה שמשדר, ולחצו עליו. <b>מה צריך לקרות:</b> המזגן מצפצף ונדלק או נכבה.</li>
+   <li>המזגן הגיב? לחצו "כן" ובדקו עוד כפתור או שניים שהאפליקציה מציעה, למשל מעלות או מצב. ענו בכנות: אם רק ההפעלה עבדה והמעלות לא, ענו "לא", והאפליקציה תעבור לקוד הבא של אותו מותג.</li>
+   <li>לא הגיב? לחצו "לא" (או <span class="path">Next</span>), והאפליקציה תנסה את הקוד הבא של אותו מותג. ל־<bdi>AUX</bdi> יש כמה קודים, שווה לעבור על כולם.</li>
+   <li>כשנמצא קוד שעובד, תנו לו שם, למשל "מזגן סלון", ושמרו.</li>
+  </ol>
+  <div class="note tip"><span><b>איך יודעים שזה הצליח:</b> נפתח מסך מזגן מלא, עם מצבים (קירור, חימום), מעלות וחיצים. לחצו "▼" ו־"▲" כמה פעמים: המזגן מצפצף ומשנה מעלה בכל פעם. זה בדיוק מה שהלימוד הידני לא הצליח לעשות, והבעיה נפתרה. אפשר לדלג לחלק על שליטה בקול.</span></div>
+  <h3>אם <bdi>AUX</bdi> לא עבד, נסו לפי הסדר</h3>
+  <p>ואם טורנדו עצמו מופיע ברשימת המותגים בגרסה שלכם, נסו אותו לפני הכול.</p>
+  <table class="stack"><thead><tr><th>מותג באפליקציה</th><th>למה הוא ברשימה</th></tr></thead><tbody>
+   <tr><td><bdi>Gree</bdi></td><td>אחד מהיצרנים הגדולים שמייצרים למותגים אחרים, והשלט שלו נפוץ מאוד.</td></tr>
+   <tr><td><bdi>Midea</bdi></td><td>כנ"ל, יצרן ענק שמייצר להרבה מותגים.</td></tr>
+   <tr><td><bdi>Chigo</bdi>, <bdi>Hisense</bdi></td><td>מותגים ששלטים חלופיים של טורנדו נמכרים כמתאימים גם להם.</td></tr>
+  </tbody></table>
+  <div class="note warn"><span>יש באפליקציה גם אפשרות של זיהוי אוטומטי, אם היא קיימת בגרסה שלכם: מכוונים את השלט המקורי אל השלט החכם, לוחצים כפתור אחד, והאפליקציה מחפשת קוד מתאים. אם היא מופיעה, שווה לנסות, אבל היא לא בכל הגרסאות. שמות הכפתורים באפליקציה משתנים מעט בין גרסאות; חפשו את המילים הקרובות.</span></div>
+ </div><div></div></div>
+</article>
+
+<article class="step" id="s3">
+ <div class="shead"><span class="num">3</span><div><h2>הדרך הבטוחה: כפתור לכל מצב</h2><span class="time">כ־15 דקות</span></div></div>
+ <div class="cols"><div>
+  <p>אם אף מותג לא עבד עד הסוף, זו הדרך שעובדת תמיד. במקום ללמד "למעלה" ו"למטה", מלמדים את המצבים שאתם באמת משתמשים בהם. כמעט כולם מסתדרים עם 5 עד 7 כפתורים.</p>
+  <h3>א. בוחרים את הכפתורים (דקה)</h3>
+  <p>רשימה שמתאימה לרוב הבתים:</p>
+  <table class="stack"><thead><tr><th>כפתור</th><th>מה הוא עושה</th></tr></thead><tbody>
+   <tr><td>כיבוי</td><td>מכבה את המזגן</td></tr>
+   <tr><td>חימום 22 / חימום 24 / חימום 26</td><td>מדליק על חימום, במעלות האלה</td></tr>
+   <tr><td>קירור 22 / קירור 24 / קירור 26</td><td>מדליק על קירור, במעלות האלה</td></tr>
+  </tbody></table>
+  <h3>ב. יוצרים שלט ריק באפליקציה (2 דקות)</h3>
+  <ol class="do">
+   <li>באפליקציה, בהוספת מכשיר, חפשו את האפשרות "לא מצאתי את המותג שלי, ללמוד את השלט" (באנגלית בערך <span class="path">Can't find my brand</span>), או סוג מכשיר "מותאם אישית" (<span class="path">Custom</span> / <span class="path">DIY</span>).</li>
+   <li>אם האפליקציה מאפשרת, הוסיפו כפתורים חדשים ותנו להם את השמות מהטבלה. אם יש רק כפתורים קבועים, למדו לתוכם לפי הסדר ורשמו לעצמכם מה נמצא איפה.</li>
+  </ol>
+  <h3>ג. מלמדים כל כפתור, עם הטריק (כ־10 דקות)</h3>
+  <p>הטריק: השלט שולח את <b>מה שיופיע על הצג שלו אחרי הלחיצה</b>. אז מכינים אותו מעלה אחת "לפני", ובזמן הלימוד לוחצים חץ פעם אחת. ככה, לדוגמה, מלמדים את "חימום 24":</p>
+  <ol class="do" style="counter-reset:s 2">
+   <li><b>הכנה בשקט:</b> כסו את הקצה הקדמי של השלט המקורי בכף היד (או סובבו אותו אל הקיר, הרחק מהמזגן), וכוונו בו: הפעלה, מצב חימום, מהירות שאתם אוהבים, ו־<b>23</b> מעלות. ככה המזגן לא "שומע" את ההכנות.</li>
+   <li>באפליקציה, לחצו על הכפתור "חימום 24" ובחרו ללמד אותו. האפליקציה מבקשת ללחוץ על השלט המקורי, ונורית בשלט החכם נדלקת.</li>
+   <li>קרבו את השלט המקורי לכ־5 עד 10 סנטימטרים מהשלט החכם, כוונו אליו, ולחצו <b>"▲" פעם אחת</b>. הצג עובר ל־24, וזה בדיוק מה שנלמד.</li>
+   <li>שמרו, ולחצו על הכפתור החדש בטלפון. <b>מה צריך לקרות:</b> המזגן מצפצף ועובר לחימום 24.</li>
+  </ol>
+  <p>חוזרים על אותו דבר לכל כפתור: "קירור 22" = מכינים קירור 23 בשקט, ובזמן הלימוד לוחצים "▼". אם המזגן נמצא כבר במעלה הנכונה, זה לא משנה, הוא פשוט יצפצף ויישאר.</p>
+  <h3>ד. כפתור הכיבוי</h3>
+  <ol class="do" style="counter-reset:s 6">
+   <li>כשהשלט המקורי מראה שהמזגן דולק, למדו את הכפתור "כיבוי" בלחיצה על <span class="path">ON/OFF</span>.</li>
+   <li>בדקו פעמיים: לחצו "כיבוי" בטלפון כשהמזגן דולק (נכבה), ושוב כשהוא כבוי. ברוב המזגנים מהסוג הזה הוא יישאר כבוי. אם הוא נדלק, המזגן שלכם עובד עם "מתג החלפה", וזה בסדר גמור: פשוט זכרו שהכפתור הזה מחליף מצב.</li>
+  </ol>
+  <div class="note tip"><span>אחרי שמשתמשים באפליקציה, הצג של השלט המקורי כבר לא מראה את מה שהמזגן עושה. זה תקין. בפעם הבאה שתלחצו בשלט המקורי, הוא פשוט ישלח את מה שעל הצג שלו.</span></div>
+ </div><div></div></div>
+</article>
+
+</div></section>
+
+<section class="band" id="voice" style="padding-top:0"><div class="in">
+ <h2>שליטה בקול, בתזמון ומחוץ לבית</h2>
+ <div class="need">
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div><b>גוגל או אלקסה</b><p>חברו את חשבון ברודלינק באפליקציה של גוגל הום או של אלקסה. מזגן מהדרך המהירה מופיע בדרך כלל כמזגן עם מעלות. בדרך הבטוחה, צרו שגרה: "מזגן חימום" מפעיל את הכפתור "חימום 24".</p></div></div>
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>תזמון</b><p>באפליקציית ברודלינק אפשר לתזמן כל כפתור, למשל "חימום 24" ב־6:30 בבוקר בימי חול, ו"כיבוי" ב־8:00.</p></div></div>
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span><div><b>מחוץ לבית</b><p>האפליקציה עובדת גם מבחוץ, כל עוד השלט החכם מחובר לוויי־פיי בבית.</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="ha" style="padding-top:0"><div class="in">
+ <h2>יש לכם הום אסיסטנט? יש דרך אפילו טובה יותר</h2>
+ <p>אם יש בבית מערכת הום אסיסטנט (מערכת קוד פתוח לניהול הבית החכם), אפשר לקבל מזגן מלא, עם מצבים, מעלות, מהירויות ותזמונים חכמים, בלי ללמד אף כפתור.</p>
+ <details class="more"><summary>איך עושים את זה בהום אסיסטנט</summary>
+  <ol class="do">
+   <li>מוסיפים את האינטגרציה הרשמית של ברודלינק: <span class="path">Settings › Devices &amp; services › Add integration › Broadlink</span>. השלט החכם מתגלה ברשת בדרך כלל לבד.</li>
+   <li>מתקינים מחנות הקהילה (<bdi>HACS</bdi>) את האינטגרציה <bdi>SmartIR</bdi>. היא מגיעה עם קובצי קודים מוכנים למזגנים, כולל טורנדו ו־<bdi>AUX</bdi>.</li>
+   <li>מגדירים מזגן חדש עם אחד מקובצי הקוד ובודקים. לטורנדו יש כמה קבצים מוכנים, ולמותג <bdi>AUX</bdi> עוד כמה. אם הראשון לא מתאים, מנסים את הבא:
+    <div class="codebox"><pre>Tornado: 1620, 1621, 1622, 1623, 1624, 1625, 1626, 1627
+AUX:     1960, 1961, 1962, 1963, 1964</pre></div></li>
+  </ol>
+  <p>ההגדרה של <bdi>SmartIR</bdi> נעשית בקובץ הגדרות (העתקה והדבקה, בלי תכנות). ההוראות המלאות והקודים העדכניים נמצאים בעמוד של הפרויקט:</p>
+  <p><a href="https://github.com/smartHomeHub/SmartIR/blob/master/docs/CLIMATE.md" target="_blank" rel="noopener">רשימת קודי המזגנים של <bdi>SmartIR</bdi></a> <span class="printurl">github.com/smartHomeHub/SmartIR</span></p>
+  <p>יש אצלכם דגם טורנדו עם וויי־פיי מובנה, או שאתם מוכנים להלחים? יש גם פתרון מקומי לגמרי, בלי ענן, למזגנים מבוססי <bdi>AUX</bdi>, דרך <bdi>ESPHome</bdi>. זה כבר לחובבים מתקדמים.</p>
+ </details>
+</div></section>
+
+<section class="band" id="trouble" style="padding-top:0"><div class="in">
+ <h2>תקלות נפוצות</h2>
+ <details class="more"><summary>משהו לא עובד? פתחו את רשימת התקלות</summary>
+  <table class="stack"><thead><tr><th>מה קורה</th><th>מה לבדוק</th></tr></thead><tbody>
+   <tr><td>המזגן לא מצפצף בשום קוד</td><td>מיקום (שלב 1): קו ראייה ישר, בלי מכשולים. בדקו שהשלט החכם מחובר: באפליקציה הוא לא מסומן כמנותק.</td></tr>
+   <tr><td>ההפעלה עובדת, המעלות לא</td><td>הקוד קרוב אבל לא מדויק. חזרו לשלב 2 וענו "לא" בבדיקת המעלות כדי לעבור לקוד הבא, או עברו למותג הבא.</td></tr>
+   <tr><td>הלימוד נכשל או "נגמר הזמן"</td><td>קרבו את השלט המקורי לכ־5 עד 10 ס"מ מהשלט החכם, החליפו סוללות בשלט המקורי, ולחצו לחיצה אחת קצרה מיד כשהנורית נדלקת.</td></tr>
+   <tr><td>כפתור שלמדתי עושה משהו אחר</td><td>השלט המקורי לא היה מוכן נכון לפני הלימוד. למדו את הכפתור מחדש עם הטריק בשלב 3.</td></tr>
+   <tr><td>"כיבוי" מדליק את המזגן</td><td>המזגן עובד עם מתג החלפה. זה תקין, ראו שלב 3, סעיף ד.</td></tr>
+   <tr><td>השלט החכם לא מתחבר לוויי־פיי</td><td>הוא עובד רק ברשת 2.4 גיגה־הרץ, לא ב־5. בנתבים עם רשת אחת לשני התדרים, קרבו אותו לנתב בזמן החיבור הראשון.</td></tr>
+  </tbody></table>
+  <p style="margin-top:16px">האפליקציות מתעדכנות מדי פעם, ושמות הכפתורים עשויים להשתנות מעט. העיקרון לא משתנה: או מותג מתאים מהמאגר, או כפתור לכל מצב.</p>
+ </details>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="in">
+ <span class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="12" cy="14.5" r="2.2"/></svg></span><span class="bname">HomeMind<b>IL</b><small>by RS</small></span></span>
+ <p style="margin-top:14px">מדריכים לבית חכם, בעברית ובגובה העיניים.</p>
+ <p><a href="https://homemindil.github.io/">לכל המדריכים באתר <bdi>HomeMindIL by RS</bdi></a></p>
+ <p>המדריך הוא פרויקט עצמאי. אין לו קשר רשמי, חסות או אישור מצד ברודלינק, בסטקון, טורנדו, <bdi>AUX</bdi>, גרי, מידאה, צ'יגו, הייסנס, גוגל, אמזון, הום אסיסטנט, <bdi>SmartIR</bdi> או <bdi>ESPHome</bdi>. כל הסימנים המסחריים שייכים לבעליהם.</p>
+ <p>המדריך מסופק כמו שהוא, ללא אחריות. אתם אחראים להגדרות של המכשירים שלכם ולעמידה בתנאי השימוש של כל שירות.</p>
+</div></footer>
+
+<script>
+{
+ for (const box of document.querySelectorAll('.codebox')) {
+  const b = document.createElement('button');
+  b.className = 'copy'; b.type = 'button'; b.textContent = 'העתקה';
+  b.addEventListener('click', async () => {
+   const text = box.querySelector('pre').textContent;
+   try { await navigator.clipboard.writeText(text); b.textContent = 'הועתק'; }
+   catch (e) { b.textContent = 'סמנו והעתיקו'; }
+   setTimeout(() => { b.textContent = 'העתקה'; }, 1800);
+  });
+  box.appendChild(b);
+ }
+}
+</script>
+
+<script>
+addEventListener('beforeprint',()=>document.querySelectorAll('details.more').forEach(d=>d.open=true));
+if(matchMedia('print').matches)document.querySelectorAll('details.more').forEach(d=>d.open=true);
+document.addEventListener('click',e=>{
+ const img=e.target.closest('.shot img'); if(!img||img.closest('.lb'))return;
+ const lb=document.createElement('div'); lb.className='lb';
+ const c=img.closest('.sw').cloneNode(true); lb.appendChild(c);
+ if(innerWidth<700){c.style.setProperty('width',Math.max(img.naturalWidth*1.4,innerWidth-24)+'px','important');lb.style.alignItems='flex-start';lb.style.justifyContent='flex-start'}
+ const x=document.createElement('button'); x.className='x'; x.type='button'; x.textContent='×'; x.setAttribute('aria-label','סגירה'); lb.appendChild(x);
+ lb.addEventListener('click',ev=>{if(ev.target===lb||ev.target===x)lb.remove()});
+ document.body.appendChild(lb);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.lb')?.remove()});
+</script>
+</body>
+</html>
