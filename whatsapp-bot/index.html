@@ -301,6 +301,7 @@ main a[href^="http"]:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba
   <div class="node ai"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><b>ג'מיני של גוגל</b><span>מבין את הבקשה ומנסח תשובה</span></div>
  </div>
  <div class="note tip"><span>אם ג'מיני עמוס, הבוט ממתין רגע ומנסה שוב. אפשר גם להגדיר עוזר גיבוי חינמי, וזה מוסבר בשלב 3. פעולה שכבר בוצעה בבית לא תתבצע פעמיים.</span></div>
+ <div class="note tip"><span>לפני שהתשובה נשלחת, הבוט בודק אותה מול המכשירים עצמם. אם המזגן כבר היה כבוי, תקבלו "המזגן כבר היה כבוי, לא שיניתי כלום", ולא "כיביתי". ואם ההודעה לא ברורה או שיש בה טעות הקלדה, הבוט לא מנחש: הוא אומר שלא הבין ושואל שאלת כן או לא, למשל "התכוונת לכבות את המזגן בסלון?".</span></div>
 </div></section>
 
 <section class="band" id="need" style="padding-top:0"><div class="in">
@@ -438,6 +439,7 @@ main a[href^="http"]:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba
     <li>היכנסו ל־<span class="path">Settings › People</span>. לכל אדם שיורשה לכתוב לבוט, פתחו את הכרטיס שלו והדליקו את <span class="path">Allow login</span>. כך הוא מקושר למשתמש בהום אסיסטנט.</li>
     <li>רשמו את המזהה של כל אדם. הוא נראה כמו <bdi>person.dana</bdi>, ומוצג ב־<span class="path">Settings › Entities</span> כשמחפשים <bdi>person.</bdi>. תצטרכו אותו בשלב 7.</li>
     <li>לבני בית השאירו את <span class="path">Administrator</span> כבוי. הבוט פועל בהרשאות של המשתמש של מי שכותב.</li>
+    <li>מומלץ: תנו לכל מכשיר חשוף כינוי בעברית, כמו "המזגן בסלון". לוחצים על המכשיר ברשימה שבסעיף הראשון ומוסיפים אותו תחת <span class="path">Aliases</span>. כך העוזר מבין אתכם טוב יותר, והבוט משתמש בכינוי הראשון כשם המכשיר בתשובות.</li>
    </ol>
   </div>
   <div>
@@ -605,6 +607,7 @@ whatsapp_business_management</pre></div>
    <tr><td>התראה לא הגיעה בוואטסאפ</td><td>שהמתג של ההתראות בהגדרות האינטגרציה דלוק, ושהטלפון משויך לאדם ב־<span class="path">Settings › People</span>. אם האדם לא כתב לבוט ב־24 השעות האחרונות: שמטא אישרה את התבנית ושיש אמצעי תשלום בחשבון העסקי.</td></tr>
    <tr><td>עבד יום אחד והפסיק</td><td>כנראה השתמשתם ב־<bdi>Access token</bdi> הזמני. צרו <bdi>Access token</bdi> של <bdi>System user</bdi> (שלב 6) והחליפו אותו בהגדרות האינטגרציה.</td></tr>
    <tr><td>הבוט אומר שהשירות עמוס</td><td>ג'מיני עמוס או שהמכסה של המפתח נגמרה. נסו שוב בעוד דקה, ובדקו את המכסה בגוגל אי־איי סטודיו.</td></tr>
+   <tr><td>הבוט אומר שלא הבין</td><td>זה מכוון: כשההודעה לא ברורה הוא לא מנחש. נסחו שוב, או ענו "כן" אם הוא הציע פירוש נכון. אם זה קורה עם מכשיר מסוים, תנו לו כינוי ברור בעברית (שלב 4).</td></tr>
    <tr><td>הבוט לא מכיר מכשיר</td><td>המכשיר לא חשוף לעוזר. חזרו לשלב 4.</td></tr>
    <tr><td>הבוט עונה רק על טקסט</td><td>כרגע זה צפוי: הודעות קוליות ותמונות לא נתמכות.</td></tr>
   </tbody>

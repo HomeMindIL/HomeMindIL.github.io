@@ -8,7 +8,7 @@
       "description_he": "משוחחים עם העוזר של הום אסיסטנט בוואטסאפ: שואלים מה המצב בבית, מדליקים ומכבים מכשירים ומקבלים התראות, בשפה חופשית ומכל מקום. דרך הממשק הרשמי של וואטסאפ לעסקים.",
       "icon": "assets/icons/whatsapp-assist-bridge.svg",
       "repo": "https://github.com/HomeMindIL/whatsapp-assist-bridge",
-      "version": "1.2.1"
+      "version": "1.2.2"
     },
     {
       "id": "kol-shabbat",
@@ -29,8 +29,8 @@
       "description_he": "מדריך התקנה מלא לחיבור הום אסיסטנט לוואטסאפ, צעד אחר צעד, עם צילום מסך לכל פעולה.",
       "time_he": "שעה עד שעתיים",
       "icon": "assets/icons/whatsapp-assist-bridge.svg",
-      "version": "1.1.0",
-      "updated": "2026-12-07",
+      "version": "1.2.2",
+      "updated": "2026-12-09",
       "pdf": "whatsapp-bot-guide-he.pdf"
     },
     {
