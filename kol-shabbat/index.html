@@ -267,6 +267,8 @@ a.inl{font-weight:700}
 .ks-times b{font-weight:800}
 @media (prefers-reduced-motion:reduce){.ks-icon,.ks-wave i{animation:none}}
 @media print{.ks-icon,.ks-card{transform:none;animation:none}}
+a.brand{color:inherit;text-decoration:none}
+.nav a.home{gap:7px;background:var(--indigo);color:#fff}.nav a.home:hover,.nav a.home:focus-visible{background:var(--indigo);color:#fff;filter:brightness(1.1)}.nav a.home:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -275,7 +277,7 @@ a.inl{font-weight:700}
 <header class="band hero">
  <div class="in">
   <div>
-   <span class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="12" cy="14.5" r="2.2"/></svg></span><span class="bname">HomeMind<b>IL</b><small>by RS</small></span></span>
+   <a class="brand" href="https://homemindil.github.io/" aria-label="לדף הבית של HomeMindIL"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="12" cy="14.5" r="2.2"/></svg></span><span class="bname">HomeMind<b>IL</b><small>by RS</small></span></a>
    <h1>קול-שבת: אינטגרציה להשמעת פרשת השבוע במערכת הרמקולים הביתית</h1>
    <p class="lead">לפני כל שבת, בשעה שתבחרו, הרמקולים בבית משמיעים סיפור קצר על פרשת השבוע, בשפה שגם ילדים מבינים, ואחריו את שעת הדלקת הנרות ושעת צאת השבת. זו אינטגרציה חינמית בקוד פתוח להום אסיסטנט, והמדריך עובר איתכם על כל לחיצה.</p>
    <div class="facts">
@@ -300,6 +302,7 @@ a.inl{font-weight:700}
 </header>
 
 <nav class="nav" aria-label="ניווט במדריך"><div class="scroll">
+ <a class="home" href="https://homemindil.github.io/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>לדף הבית</a>
  <a href="#how">איך זה עובד</a><a href="#need">מה צריך</a><a href="#part1">חלק א: ג'מיני</a><a href="#s1">1. מפתח</a><a href="#s2">2. חיבור ג'מיני</a><a href="#part2">חלק ב: קול שבת</a><a href="#s3">3. החנות</a><a href="#s4">4. הוספה</a><a href="#s5">5. התקנה</a><a href="#s6">6. מתי</a><a href="#s7">7. איפה</a><a href="#s8">8. עוצמה</a><a href="#s9">9. סיום</a><a href="#after">אחרי ההתקנה</a><a href="#trouble">תקלות</a>
 </div></nav>
 

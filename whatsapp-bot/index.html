@@ -248,6 +248,8 @@ main a[href^="http"]::after{content:"↗";font-size:15px;opacity:.9}
 main a[href^="http"]:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,91,240,.45)}
 @media print{main a[href^="http"]{display:inline;padding:0;background:none;color:var(--indigo)!important;box-shadow:none;margin:0}main a[href^="http"]::before,main a[href^="http"]::after{content:none}}
 .dl{display:inline-block;background:var(--indigo);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:12px}@media print{.dl{display:none}}
+a.brand{color:inherit;text-decoration:none}
+.nav a.home{gap:7px;background:var(--indigo);color:#fff}.nav a.home:hover,.nav a.home:focus-visible{background:var(--indigo);color:#fff;filter:brightness(1.1)}.nav a.home:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -256,7 +258,7 @@ main a[href^="http"]:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba
 <header class="band hero">
  <div class="in">
   <div>
-   <span class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="12" cy="14.5" r="2.2"/></svg></span><span class="bname">HomeMind<b>IL</b><small>by RS</small></span></span>
+   <a class="brand" href="https://homemindil.github.io/" aria-label="לדף הבית של HomeMindIL"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8696A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="12" cy="14.5" r="2.2"/></svg></span><span class="bname">HomeMind<b>IL</b><small>by RS</small></span></a>
    <h1>הבית שלכם עונה בוואטסאפ: מדריך התקנה מלא</h1>
    <p class="lead">איך מחברים את הום אסיסטנט לוואטסאפ, כך שתוכלו לשאול מה המצב בבית, להדליק ולכבות מכשירים ולקבל התראות, בשפה חופשית ומכל מקום. החיבור עובר דרך הממשק הרשמי של וואטסאפ לעסקים, בעזרת אינטגרציה חינמית בקוד פתוח.</p>
    <div class="facts">
@@ -286,6 +288,7 @@ main a[href^="http"]:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba
 </header>
 
 <nav class="nav" aria-label="ניווט במדריך"><div class="scroll">
+ <a class="home" href="https://homemindil.github.io/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>לדף הבית</a>
  <a href="#how">איך זה עובד</a><a href="#need">מה צריך</a><a href="#s1">1. התקנה</a><a href="#s2">2. כתובת חיצונית</a><a href="#s3">3. ג'מיני</a><a href="#s4">4. הרשאות</a><a href="#s5">5. אפליקציה במטא</a><a href="#s6">6. <bdi>Token</bdi> ו־<bdi>App secret</bdi></a><a href="#s7">7. הגדרת הבוט</a><a href="#s8">8. חיבור ופרסום</a><a href="#alerts">התראות</a><a href="#safety">אבטחה</a><a href="#trouble">תקלות</a>
 </div></nav>
 
