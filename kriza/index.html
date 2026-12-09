@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כריזה: מדריך התקנה</title>
+<meta name="claude:search" content="מדריך התקנה בעברית, שלב אחר שלב, לאינטגרציה החינמית כריזה להום אסיסטנט: מקלידים הודעה, והיא נשמעת בקול עברי ברמקולים שבחרתם, ואז כל רמקול חוזר למה שניגן.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE: a calm, patient friend who knows smart homes; honest about cost and effort.
+   PICTURE: the Kriza icon, tilted, over a card with a typed message, room chips and an Announce button. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F5F7FC,#0E1424);--paper:light-dark(#FFFFFF,#161E33);--ink:light-dark(#14213D,#E8ECF7);--muted:light-dark(#56627F,#A3AECB);
+ --line:light-dark(#E3E8F4,#26304A);--indigo:light-dark(#4B4BE0,#8C8CFF);--indigo-bg:light-dark(#EEF0FF,#22264A);
+ --mint:light-dark(#139E86,#4FD8BE);--mint-bg:light-dark(#E3F8F3,#13302C);--warn:light-dark(#B45309,#F4B860);--warn-bg:light-dark(#FFF6E6,#33270F);
+ --red:light-dark(#C2410C,#FF9C7A);--red-bg:light-dark(#FFF0EA,#3A1F17);--code:light-dark(#F1F3FA,#0B1020);--shadow:light-dark(#14213D14,#00000055)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Heebo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--indigo);font-weight:600;text-underline-offset:3px}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.86em}
+code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.05;font-weight:900;margin:14px 0 18px;text-wrap:balance;letter-spacing:-.5px}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h3{font-size:21px;line-height:1.3;margin:22px 0 8px}
+p{margin:0 0 12px}
+.lead{font-size:20px;color:var(--muted);max-width:40em}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.phone{animation:none!important}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 85% 0%,light-dark(#DCDFFF,#232A5C) 0,transparent 70%),radial-gradient(50% 60% at 0% 100%,light-dark(#CFF3EA,#123A35) 0,transparent 70%),var(--bg)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:20px;direction:ltr}
+.brand b{color:var(--indigo)}
+.bname{display:inline-flex;align-items:baseline;gap:0}.bname small{font-size:.62em;font-weight:600;color:var(--muted);margin-left:8px;letter-spacing:.3px}
+.foot .bname small{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#5B5BF0,#22C3A6);display:grid;place-items:center;box-shadow:0 8px 22px #5B5BF040}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font-size:15px;line-height:1.35;box-shadow:0 4px 14px var(--shadow)}
+.fact b{display:block;font-size:17px}
+.phone{width:min(340px,100%);margin-inline:auto;aspect-ratio:9/15;border-radius:44px;background:#0B1324;padding:12px;box-shadow:0 34px 70px var(--shadow);transform:rotate(-3deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-3deg) translateY(-8px)}}
+.screen{height:100%;border-radius:34px;background:#EFEAE2;background-image:radial-gradient(#d9d2c5 1px,transparent 1.4px);background-size:18px 18px;color:#111B21;overflow:hidden;display:flex;flex-direction:column}
+.chathead{background:#008069;color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.2}
+.chathead small{display:block;font-weight:400;opacity:.85;font-size:12.5px}
+.av{width:38px;height:38px;border-radius:50%;background:#DFE5E7;display:grid;place-items:center}
+.av svg{stroke:#8696A0}
+.msgs{flex:1;overflow:hidden;justify-content:flex-end;padding:12px 10px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.38}
+.m{max-width:82%;padding:6px 9px 4px;border-radius:8px;box-shadow:0 1px .5px #0b141a26}
+.m.bot{align-self:flex-start;background:#fff;border-top-right-radius:0}
+.m.me{align-self:flex-end;background:#D9FDD3;border-top-left-radius:0}
+.m i{display:block;font-style:normal;font-size:11px;color:#667781;text-align:left;direction:ltr;margin-top:1px}
+.m.me i::after{content:" \2713\2713";color:#53BDEB;letter-spacing:-3px;margin-left:3px}
+.wbar{display:flex;gap:8px;align-items:center;padding:8px 10px 12px}
+.wbar span{flex:1;background:#fff;border-radius:20px;padding:9px 14px;font-size:13.5px;color:#8696A0}
+.wbar b{width:38px;height:38px;border-radius:50%;background:#00A884;display:grid;place-items:center}
+.sample{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+
+/* section nav */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:6px;max-width:1080px;margin:0 auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.nav a{white-space:nowrap;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--indigo-bg);color:var(--indigo);outline:none}
+@media(max-width:900px){.nav{position:static}}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:22px;align-items:stretch}
+.node{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;box-shadow:0 8px 22px var(--shadow);margin-inline:14px}
+.node:not(:last-child)::after{content:"";position:absolute;top:50%;left:-24px;width:20px;height:2px;background:var(--indigo)}
+.node:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 5px);left:-26px;border:6px solid transparent;border-right-color:var(--indigo);border-left:0}
+.node .ic{width:46px;height:46px;border-radius:14px;margin:0 auto 10px;display:grid;place-items:center;background:var(--indigo-bg);color:var(--indigo)}
+.node.ai .ic{background:var(--mint-bg);color:var(--mint)}
+.node b{display:block;font-size:16px;line-height:1.3}
+.node span{display:block;font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:4px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr);gap:22px}.node{margin:0}.node:not(:last-child)::after{top:auto;bottom:-18px;left:50%;width:2px;height:14px}.node:not(:last-child)::before{top:auto;bottom:-24px;left:calc(50% - 5px);border:6px solid transparent;border-top-color:var(--indigo);border-bottom:0}}
+
+/* checklist */
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:20px}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.item .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--indigo-bg);color:var(--indigo)}
+.item b{display:block;font-size:17px;line-height:1.35}
+.item p{font-size:15px;color:var(--muted);margin:4px 0 0;line-height:1.55}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:16px;margin-top:14px}
+th,td{text-align:start;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--code);font-weight:700;font-size:15px}
+tr:last-child td{border-bottom:0}
+
+/* steps */
+.step{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,36px);margin-top:26px;box-shadow:0 14px 40px var(--shadow);break-inside:auto}
+.shead{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+.num{flex:none;width:54px;height:54px;border-radius:16px;background:var(--indigo);color:#fff;font-weight:900;font-size:26px;display:grid;place-items:center}
+.shead h2{margin:0;font-size:clamp(24px,3vw,32px)}
+.time{font-size:14px;color:var(--muted);font-weight:500}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+ol.do{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.do>li{counter-increment:s;position:relative;padding-inline-start:40px;margin-bottom:12px}
+ol.do>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--indigo-bg);color:var(--indigo);font-weight:800;font-size:15px;display:grid;place-items:center}
+.path{display:inline;unicode-bidi:isolate;white-space:nowrap;background:var(--indigo-bg);color:var(--indigo);border-radius:6px;padding:1px 7px;font-weight:600;font-size:.94em}
+
+/* notes */
+.note{border-radius:16px;padding:14px 18px;margin:14px 0;font-size:15.5px;line-height:1.6;display:flex;gap:12px}
+.note::before{flex:none;font-weight:800;border-radius:8px;padding:0 8px;height:26px;display:grid;place-items:center;font-size:13px}
+.note.tip{background:var(--mint-bg)}.note.tip::before{content:"טיפ";background:var(--mint);color:var(--paper)}
+.note.warn{background:var(--warn-bg)}.note.warn::before{content:"שימו לב";background:var(--warn);color:var(--paper)}
+.note.lock{background:var(--red-bg)}.note.lock::before{content:"שימו לב";background:var(--red);color:var(--paper)}
+
+/* code */
+.codebox{position:relative;margin:12px 0}
+.codebox pre{margin:0;background:var(--code);border:1px solid var(--line);border-radius:14px;padding:14px 16px;padding-inline-end:16px;padding-top:40px;direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.6}
+.copy{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;font:600 13px Heebo,sans-serif;padding:4px 12px;min-height:32px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+
+/* mock screens */
+.mock{background:#fff;color:#1d2433;border-radius:18px;border:1px solid #DDE3F0;box-shadow:0 18px 44px var(--shadow);overflow:hidden;direction:ltr;font-family:Heebo,system-ui,sans-serif;font-size:14px;line-height:1.45}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F2F4FA;border-bottom:1px solid #E3E8F4;font-size:12.5px;color:#66708A}
+.bar i{width:10px;height:10px;border-radius:50%;background:#D5DAE6}
+.bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb{padding:18px;position:relative}
+.mt{font-weight:800;font-size:16px;margin-bottom:12px}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:12px;color:#66708A;margin-bottom:3px}
+.fld div{border:1px solid #D5DAE6;border-radius:8px;padding:7px 10px;background:#FAFBFE;font-family:'JetBrains Mono',monospace;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld.rtl{direction:rtl;text-align:right}.fld.rtl div{direction:ltr;text-align:left}
+.hl{position:relative;box-shadow:0 0 0 3px #5B5BF0;border-radius:9px}
+.fld.hl{box-shadow:none}.fld.hl div{box-shadow:0 0 0 3px #5B5BF0;border-color:#5B5BF0}
+.btn{display:inline-block;background:#4B4BE0;color:#fff;border-radius:8px;padding:7px 16px;font-weight:700;font-size:13px}
+.btn.ghost{background:#EEF0FF;color:#4B4BE0}
+.tg{display:inline-block;width:34px;height:20px;border-radius:999px;background:#22C3A6;position:relative;vertical-align:middle}
+.tg::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.chk::before{content:"✓";width:16px;height:16px;border-radius:4px;background:#4B4BE0;color:#fff;font-size:11px;display:grid;place-items:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #EEF1F7}
+.row:last-child{border-bottom:0}
+.fld,.row,.btn,.hl{position:relative}
+.pin{position:absolute;top:-12px;right:-12px;width:26px;height:26px;border-radius:50%;background:#F43F5E;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;box-shadow:0 4px 10px #F43F5E66;z-index:2;font-family:Heebo,sans-serif}
+.pin.l{right:auto;left:-12px}.row .pin{top:50%;margin-top:-13px;right:-14px}
+.shot{margin:0 auto 20px}.shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #DDE3F0;box-shadow:0 14px 36px var(--shadow)}.shot figcaption{font-size:13.5px;color:var(--muted);text-align:center;margin-top:8px}
+.sw{position:relative;display:block}.sw .pp{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:#F0384F;color:#fff;font:700 16px/30px Heebo,system-ui,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.45);border:2px solid #fff;direction:ltr}
+.step .cols{grid-template-columns:minmax(0,1fr)}.step .cols>div:empty{display:none}
+.do li .shot,.step .shot.in{margin:14px 0 18px;max-width:560px}
+.sw .bx{position:absolute;border:2.5px solid #F0384F;border-radius:7px;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 12px rgba(240,56,79,.35)}
+.do li .codebox{margin-top:10px}.do li .codebox pre{white-space:pre-wrap;word-break:break-all}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+.legend{font-size:14.5px;color:var(--muted);margin-top:10px;padding:0;list-style:none}
+.legend li{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}
+.legend b{flex:none;width:20px;height:20px;border-radius:50%;background:#F43F5E;color:#fff;font-size:11px;display:grid;place-items:center}
+
+/* footer */
+.foot{background:var(--ink);color:var(--bg)}
+.foot a{color:light-dark(#9FE8DA,#139E86)}
+.foot p{color:color-mix(in srgb,var(--bg) 78%,transparent);font-size:15px}
+.foot .brand b{color:light-dark(#A9A9FF,#4B4BE0)}
+
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.phone{width:min(300px,80%)}}
+@media(max-width:600px){.path{white-space:normal;display:inline-block;direction:ltr;max-width:100%;line-height:1.45;padding:2px 7px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}body{font-size:16px}}
+
+@page{size:A4;margin:14mm 12mm}
+@media print{
+ .step .cols{grid-template-columns:1fr !important}.do li .shot img{max-height:240px}
+ .sw{display:block;width:fit-content;max-width:100%;margin:0 auto}.sw .bx{box-shadow:none!important}.do li .shot,.step .shot.in{margin-inline:0!important;max-width:100%!important}.sw .pp{width:22px;height:22px;font-size:12px;line-height:22px}
+ .shot{break-inside:avoid}.shot img{box-shadow:none;max-height:300px;width:auto;max-width:100%;margin:0 auto}.shot figcaption{font-size:11.5px}
+ :root{color-scheme:light}
+ body{font-size:13px;background:#fff}
+ .nav,.copy{display:none!important}
+ .band{padding:10px 0}
+ .hero{background:#fff}
+ .phone{animation:none;width:240px;box-shadow:none}
+ .step,.item,.node,.mock,.fact{box-shadow:none}
+ .step{border:1px solid #E3E8F4;padding:18px;margin-top:16px;border-radius:18px}
+ .shead{break-after:avoid}h2,h3{break-after:avoid}
+ .hero .in{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:20px}
+ .phone,.phone[style]{transform:none!important;width:210px!important}
+ .m,.logo,.pin,.fact{box-shadow:none!important}
+ .need{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .item{padding:12px}
+ .flow{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .node{padding:10px 6px;margin-inline:8px}.node span{font-size:11px}
+ .node:not(:last-child)::after{top:50%;bottom:auto;left:-14px;width:12px;height:2px}
+ .node:not(:last-child)::before{top:calc(50% - 5px);bottom:auto;left:-16px;border:5px solid transparent;border-right-color:#4B4BE0;border-left:0}
+ .note{font-size:12.5px}.lead{font-size:15px}.legend,.cap{font-size:11.5px}table{font-size:12.5px}.codebox pre{font-size:11.5px}
+ .codebox pre{padding-top:12px;white-space:pre-wrap;word-break:break-all}
+ h3{font-size:16px;margin:14px 0 6px}
+ .item b{font-size:14px}.item p{font-size:12px}
+ .mock,.note,.codebox,.item,table,.node{break-inside:avoid}
+ .cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+ h1{font-size:40px}h2{font-size:26px}
+ a{color:#4B4BE0}
+ .foot{background:#fff;color:#14213D;border-top:2px solid #E3E8F4}.foot p{color:#56627F}.foot a{color:#4B4BE0}
+ .printurl{display:inline!important}
+}
+.printurl{display:none;font-family:'JetBrains Mono',monospace;font-size:.8em;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+
+details.more{margin:14px 0;border:1px solid var(--line);border-radius:16px;padding:0 16px;background:var(--indigo-bg)}
+details.more>summary{cursor:pointer;font-weight:700;color:var(--indigo);padding:13px 0;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-block;width:1.3em;font-weight:800}
+details.more[open]>summary::before{content:"−"}
+details.more[open]{padding-bottom:6px}
+.shot img{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:99;background:rgba(8,12,24,.92);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.lb .sw{width:min(1000px,100%)!important;max-width:none!important;margin:auto;flex:none}
+.lb .sw img{width:100%;max-height:none;border-radius:10px}
+.lb .x{position:fixed;top:10px;left:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#111;font-size:22px;line-height:40px}
+@media(max-width:600px){
+ .step{padding:16px 14px;border-radius:20px}
+ ol.do>li{padding-inline-start:34px}
+ .do li .shot,.step .shot.in{max-width:none!important;margin-inline-start:-34px;margin-block:12px 16px}
+ .step .shot.in{margin-inline-start:0}
+ .shot img{border-radius:10px}
+ .shot figcaption::after{content:" · הקישו להגדלה";opacity:.75}
+ .hero .phone{aspect-ratio:auto;transform:none;animation:none;width:min(320px,92%)}
+ .hero .phone .screen{height:auto}
+ .hero .phone .msgs{flex:none}
+}
+@media print{details.more{border:0;padding:0;background:none}details.more>summary{padding:4px 0}details.more>summary::before{content:none}.lb{display:none}}
+
+@media(max-width:600px){
+ .facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .fact{padding:8px 8px;font-size:12.5px}
+ .flow{gap:8px}
+ .node{display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:center;text-align:start;padding:10px 12px;border-radius:14px}
+ .node .ic{width:38px;height:38px;margin:0;grid-row:span 2;border-radius:11px}
+ .node b{font-size:15px}.node span{margin-top:0;font-size:13px}
+ .node:not(:last-child)::after,.node:not(:last-child)::before{display:none}
+ .need{gap:8px}.need .item{padding:12px}
+}
+
+@media(max-width:600px){
+ .stack td{padding:2px 14px!important;padding-inline-start:14px!important}
+ .stack td::before{display:none!important}
+ .stack td:first-child{font-weight:700}
+ .stack td:nth-child(2){color:var(--indigo);font-weight:600}
+ .stack td:nth-child(3){color:var(--muted);font-size:13.5px;line-height:1.5}
+}
+
+main a[href^="http"]{display:inline-flex;align-items:center;gap:7px;margin:6px 0 2px;padding:8px 16px;border-radius:999px;background:var(--indigo);color:#fff!important;text-decoration:none;font-weight:700;font-size:15px;line-height:1.3;box-shadow:0 4px 14px rgba(91,91,240,.35);transition:transform .15s,box-shadow .15s}
+main a[href^="http"]::before{content:"🔗";font-size:14px}
+main a[href^="http"]::after{content:"↗";font-size:15px;opacity:.9}
+main a[href^="http"]:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,91,240,.45)}
+@media print{main a[href^="http"]{display:inline;padding:0;background:none;color:var(--indigo)!important;box-shadow:none;margin:0}main a[href^="http"]::before,main a[href^="http"]::after{content:none}}
+
+/* Kriza additions */
+mark.todo{background:var(--warn-bg);color:var(--warn);border:1px dashed var(--warn);border-radius:6px;padding:0 6px;font-size:13px;font-weight:700;cursor:help}
+.dl{display:inline-block;background:var(--indigo);color:light-dark(#fff,#0E1424)!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:12px}@media print{.dl{display:none}}
+.flow.f4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.flow.f4{grid-template-columns:minmax(0,1fr)}}@media print{.flow.f4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+h2.part{margin:56px 0 6px;font-size:clamp(28px,3.6vw,40px);font-weight:900;background:linear-gradient(90deg,#5B5BF0,#8B5CF6,#22C3A6);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
+h2.part:first-child{margin-top:8px}
+a.inl{font-weight:700}
+.ph{aspect-ratio:16/9;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--muted);font-size:15px;background:var(--paper)}
+.draft{background:var(--warn-bg);color:var(--warn);font-weight:700;text-align:center;padding:10px 16px;font-size:15px}
+@media print{.draft{display:none}}
+.kz-pic{position:relative;width:min(380px,100%);margin-inline:auto;padding-top:8px}
+.kz-icon{display:block;width:150px;height:150px;margin:0 auto -38px;transform:rotate(-6deg);filter:drop-shadow(0 22px 34px #262F7355);position:relative;z-index:2;animation:float 6s ease-in-out infinite}
+.kz-card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:52px 20px 18px;box-shadow:0 30px 60px var(--shadow);transform:rotate(2deg)}
+.shead h3{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;text-wrap:balance}
+.kz-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.kz-row b{font-weight:600}.kz-row .v{color:var(--muted)}.kz-row .go{color:var(--indigo);font-weight:800}
+.kz-bar{flex:1;max-width:120px;height:4px;border-radius:4px;background:var(--line);position:relative}.kz-bar::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:50%;border-radius:4px;background:var(--indigo)}
+@media print{.step,.step .cols,.step .cols>div{display:block!important}.step{break-inside:auto}h2.part{break-before:page;break-after:avoid;margin-top:0}h2.part+.lead{break-after:avoid}.shead,.shead+.cols>div>p:first-child{break-after:avoid}.step .do>li{break-inside:auto}.band{break-inside:auto}.pp{box-shadow:none!important}#trouble{break-before:page}.codebox{break-inside:avoid}h3+p,p+.codebox{break-before:avoid}.foot{break-inside:avoid}.foot .in p{margin:6px 0}}
+.kz-lbl{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+.kz-msg{border:1.5px solid var(--indigo);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.5;background:var(--bg)}
+.kz-msg::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--indigo);vertical-align:-3px;margin-inline-start:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.kz-rooms{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.kz-rooms span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px}
+.kz-rooms span.on{background:var(--indigo-bg);border-color:transparent;color:var(--indigo);font-weight:700}
+.kz-rooms span.on::before{content:"";width:8px;height:8px;border-radius:50%;background:#FF8A5B}
+.kz-go{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kz-btn{background:var(--ink);color:var(--paper);border-radius:12px;padding:8px 18px;font-weight:800;font-size:15px}
+.kz-st{font-size:13px;color:var(--mint);font-weight:700}
+@media (prefers-reduced-motion:reduce){.kz-icon,.kz-msg::after{animation:none}}
+@media print{.kz-icon,.kz-card{transform:none;animation:none}}
+</style>
+<body>
+
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <span class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="12" cy="14.5" r="2.2"/></svg></span><span class="bname">HomeMind<b>IL</b><small>by RS</small></span></span>
+   <h1>כריזה: מקלידים הודעה, והבית מכריז אותה בקול עברי ברמקולים</h1>
+   <p class="lead">כותבים משפט בטלפון או במחשב, בוחרים רמקולים ולוחצים על כפתור ההכרזה. ההודעה נשמעת בקול עברי טבעי של ג'מיני בכל הרמקולים שבחרתם, ואחר כך הרמקולים חוזרים למה שעשו קודם. זו אינטגרציה חינמית בקוד פתוח להום אסיסטנט, והמדריך עובר איתכם על כל לחיצה.</p>
+   <div class="facts">
+    <div class="fact"><b>כ־20 דקות</b>זמן עבודה משוער</div>
+    <div class="fact"><b>8 שלבים</b>בלי תכנות</div>
+    <div class="fact"><b>מחשב וחשבון גוגל</b>ולפעמים גם חשבון גיטהאב</div>
+   </div>
+  </div>
+  <div>
+   <div class="kz-pic">
+    <img class="kz-icon" src="shots/kriza-icon.png" alt="">
+    <div class="kz-card" role="img" aria-label="דוגמה לכרטיס ההכרזה בלוח הבקרה">
+     <p class="kz-lbl">כריזה</p>
+     <div class="kz-msg">הארוחה מוכנה, כולם לשולחן</div>
+     <div class="kz-row"><b>הכרזה</b><span class="go">לחץ</span></div>
+     <div class="kz-row"><b>עוצמה</b><span class="kz-bar"></span><span class="v">50%</span></div>
+     <div class="kz-row"><b>מצב</b><span class="v">מוכן</span></div>
+    </div>
+    <p class="sample">איור של הכרטיס בלוח הבקרה.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="ניווט במדריך"><div class="scroll">
+ <a href="#how">איך זה עובד</a><a href="#need">מה צריך</a><a href="#part1">חלק א: ג'מיני</a><a href="#s1">1. מפתח</a><a href="#s2">2. חיבור ג'מיני</a><a href="#part2">חלק ב: התקנה</a><a href="#s3">3. החנות</a><a href="#s4">4. הוספה</a><a href="#s5">5. התקנה</a><a href="#part3">חלק ג: הגדרה</a><a href="#s6">6. איפה</a><a href="#s7">7. שמות</a><a href="#s8">8. הכרזה ראשונה</a><a href="#use">שימוש יומיומי</a><a href="#trouble">תקלות</a>
+</div></nav>
+
+<main>
+<section class="band" id="how"><div class="in">
+ <h2>איך זה עובד</h2>
+ <p class="lead">רק הטקסט של ההודעה יוצא מהבית, אל גוגל, כדי להפוך לקול. כל השאר קורה בבית.</p>
+ <div class="flow f4">
+  <div class="node"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg></div><b>מקלידים הודעה</b><span>בלוח הבקרה, בטלפון או במחשב. אפשר גם להכתיב עם המיקרופון של המקלדת</span></div>
+  <div class="node ai"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><b>ג'מיני של גוגל</b><span>הופך את הטקסט לקול עברי טבעי, לפני שנוגעים ברמקולים</span></div>
+  <div class="node"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="14" r="3"/><path d="M12 6h.01"/></svg></div><b>הרמקולים שבחרתם</b><span>משמיעים יחד, בעוצמת ההכרזה</span></div>
+  <div class="node"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></div><b>חוזרים למה שהיה</b><span>מוזיקה, רדיו, טלוויזיה או פטיפון, באותה עוצמה</span></div>
+ </div>
+</div></section>
+
+<section class="band" id="need" style="padding-top:0"><div class="in">
+ <h2>מה צריך לפני שמתחילים</h2>
+ <div class="need">
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg></span><div><b>הום אסיסטנט מעודכן</b><p>גרסה <bdi>2025.10</bdi> ומעלה, עם חנות הקהילה (<bdi>HACS</bdi>, שבגרסאות חדשות נקראת <bdi>Marketplace</bdi>).</p></div></div>
+  <div class="item"><span class="ic" style="background:var(--mint-bg);color:var(--mint)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><div><b>חשבון גוגל</b><p>כדי ליצור מפתח חינמי לג'מיני. לא צריך כרטיס אשראי.</p></div></div>
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="14" r="3"/></svg></span><div><b>רמקולים שמחוברים להום אסיסטנט</b><p>מכל מערכת: רמקולים חכמים מכל מערכת שמחוברת להום אסיסטנט. כל רמקול שיודע לנגן קובץ קול.</p></div></div>
+  <div class="item"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><b>חשבון חינמי בגיטהאב</b><p>רק אם החנות עוד לא מחוברת לגיטהאב. בשלב 4 מוסבר איך.</p></div></div>
+ </div>
+ <div class="note tip"><span>כבר התקנתם את קול-שבת? אז ג'מיני כבר מחובר והחנות כבר מחוברת לגיטהאב. ההתקנה תהיה קצרה בהרבה.</span></div>
+
+ <details class="more"><summary>מילון מונחים קצר</summary>
+  <table class="stack"><thead><tr><th>מונח</th><th>מה זה</th></tr></thead><tbody>
+   <tr><td>אינטגרציה</td><td>רכיב שמוסיף להום אסיסטנט יכולת חדשה. כריזה היא אינטגרציה, וגם ג'מיני.</td></tr>
+   <tr><td>חנות הקהילה</td><td>המקום בהום אסיסטנט שממנו מורידים אינטגרציות של הקהילה. נקראת <bdi>HACS</bdi>, ובגרסאות חדשות <bdi>Marketplace</bdi>.</td></tr>
+   <tr><td>גיטהאב</td><td>האתר שבו נשמר הקוד של האינטגרציה. החנות מורידה ממנו את כריזה.</td></tr>
+   <tr><td>מפתח (<bdi>API key</bdi>)</td><td>מעין סיסמה שגוגל נותנת לכם, כדי שהום אסיסטנט יוכל להשתמש בקול של ג'מיני. שומרים אותו לעצמכם.</td></tr>
+   <tr><td>מכסה</td><td>מספר ההקראות החדשות שמותר ביום עם המפתח החינמי.</td></tr>
+   <tr><td>ישות</td><td>שורה בהום אסיסטנט שמראה מצב או מבצעת פעולה, למשל שדה ההודעה או כפתור ההכרזה.</td></tr>
+   <tr><td>לוח בקרה</td><td>המסך בהום אסיסטנט שבו רואים ולוחצים על הכפתורים של הבית (<bdi>Dashboard</bdi>).</td></tr>
+  </tbody></table>
+ </details>
+
+ <h3>כמה זה עולה</h3>
+ <table class="stack"><thead><tr><th>רכיב</th><th>עלות</th><th>הערה</th></tr></thead><tbody>
+  <tr><td>כריזה</td><td>חינם</td><td>קוד פתוח ברישיון <bdi>MIT</bdi></td></tr>
+  <tr><td>הקול של ג'מיני</td><td>מפתח חינמי</td><td>כעשר הקראות חדשות ביום בחינם. הודעה שכבר נאמרה פעם, באותה מילה בדיוק, נשמרת ולא נספרת שוב. המכסה מתחדשת כל יום. לא צריך כרטיס אשראי. שימו לב: בשכבה החינמית גוגל עשויה להשתמש בטקסט שנשלח אליה לשיפור השירותים שלה</td></tr>
+  <tr><td>רמקולים</td><td>מה שכבר יש לכם</td><td>כל רמקול שמחובר להום אסיסטנט ויודע לנגן קובץ קול</td></tr>
+ </tbody></table>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+
+<h2 id="part1" class="part">חלק א: הקול של ג'מיני</h2>
+<p class="lead">קודם מכינים את הקול. אם ג'מיני כבר מחובר אצלכם להום אסיסטנט (למשל בשביל קול-שבת או העוזר הקולי), דלגו ישר ל<a class="inl" href="#part2">חלק ב</a>.</p>
+
+<article class="step" id="s1">
+ <div class="shead"><span class="num">1</span><div><h3>יצירת מפתח חינמי בגוגל</h3><span class="time">כ־3 דקות</span></div></div>
+ <div class="cols"><div>
+  <ol class="do">
+   <li>פתחו במחשב את האתר <bdi>Google AI Studio</bdi> בכתובת שלמטה, והתחברו עם חשבון הגוגל שלכם.
+    <div class="codebox"><pre>https://aistudio.google.com/apikey</pre></div>
+    תגיעו לעמוד <span class="path">API Keys</span>.
+    <figure class="shot" style="max-width:600px"><div class="sw"><img src="shots/s1a-api-keys.png" alt="עמוד המפתחות. לוחצים Create API key" loading="lazy"><span class="bx" style="left:84%;top:7%;width:13%;height:17%"></span></div><figcaption>עמוד המפתחות. לוחצים <bdi>Create API key</bdi></figcaption></figure></li>
+   <li>לחצו <span class="path">Create API key</span>.</li>
+   <li>בחלון שנפתח תנו למפתח שם שתזהו, למשל <bdi>Kriza</bdi>, ולחצו <span class="path">Create key</span>.
+    <figure class="shot" style="max-width:380px"><div class="sw"><img src="shots/s1b-create-key.png" alt="נותנים שם ולוחצים Create key. בצילום שם המפתח מוסתר" loading="lazy"><span class="bx" style="left:74.5%;top:72%;width:21%;height:14%"></span></div><figcaption>נותנים שם ולוחצים <bdi>Create key</bdi>. בצילום שם המפתח מוסתר</figcaption></figure></li>
+   <li>נפתח החלון <span class="path">API key details</span> עם המפתח החדש. לחצו <span class="path">Copy key</span>, והמפתח מועתק. השאירו אותו בזיכרון ההעתקה לשלב הבא.
+    <figure class="shot" style="max-width:380px"><div class="sw"><img src="shots/s1c-key-created.png" alt="המפתח נוצר. בצילום הפרטים מוסתרים, אצלכם יופיעו במלואם" loading="lazy"><span class="bx" style="left:76.5%;top:85.5%;width:19.5%;height:9%"></span></div><figcaption>המפתח נוצר. בצילום הפרטים מוסתרים, אצלכם יופיעו במלואם</figcaption></figure></li>
+  </ol>
+  <div class="note warn"><span>המפתח הוא כמו סיסמה. אל תשלחו אותו לאף אחד ואל תפרסמו אותו.</span></div>
+ </div><div></div></div>
+</article>
+
+<article class="step" id="s2">
+ <div class="shead"><span class="num">2</span><div><h3>חיבור ג'מיני להום אסיסטנט</h3><span class="time">כ־3 דקות</span></div></div>
+ <div class="cols"><div>
+  <ol class="do">
+   <li>בהום אסיסטנט, בתפריט הצד, לחצו <span class="path">Settings</span> ואז <span class="path">Devices &amp; services</span>. נפתח מסך האינטגרציות. בפינה הימנית התחתונה לחצו <span class="path">+ Add integration</span>.
+    <figure class="shot" style="max-width:620px"><div class="sw"><img src="shots/s2a-devices-services.png" alt="מסך האינטגרציות. מסומנים Settings בתפריט והכפתור Add integration" loading="lazy"><span class="bx" style="left:.3%;top:85.8%;width:15.5%;height:4.4%"></span><span class="bx" style="left:88.5%;top:93.4%;width:10.6%;height:5.2%"></span></div><figcaption>מסך האינטגרציות. מסומנים <bdi>Settings</bdi> בתפריט והכפתור <bdi>Add integration</bdi></figcaption></figure></li>
+   <li>בחלון החיפוש <span class="path">Select brand</span> כתבו <bdi>Google Gemini</bdi>. מופיעה שורה אחת, <span class="path">Google</span>. לחצו עליה.
+    <figure class="shot" style="max-width:520px"><div class="sw"><img src="shots/s2b-search-gemini.png" alt="מחפשים ולוחצים על Google" loading="lazy"><span class="bx" style="left:1%;top:68%;width:97%;height:26%"></span></div><figcaption>מחפשים ולוחצים על <bdi>Google</bdi></figcaption></figure></li>
+   <li>נפתחת רשימה של כל השירותים של גוגל. גללו ולחצו <span class="path">Google Gemini</span>.
+    <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s2b2-google-list.png" alt="בוחרים Google Gemini מהרשימה" loading="lazy"><span class="bx" style="left:.5%;top:85.5%;width:99%;height:9%"></span></div><figcaption>בוחרים <bdi>Google Gemini</bdi> מהרשימה</figcaption></figure></li>
+   <li>הדביקו בשדה <span class="path">API key</span> את המפתח משלב 1 ולחצו <span class="path">Submit</span>.
+    <figure class="shot" style="max-width:520px"><div class="sw"><img src="shots/s2c-gemini-key.png" alt="מדביקים את המפתח ולוחצים Submit" loading="lazy"><span class="bx" style="left:4%;top:42%;width:92%;height:19%"></span><span class="bx" style="left:83%;top:81%;width:14.5%;height:14%"></span></div><figcaption>מדביקים את המפתח ולוחצים <bdi>Submit</bdi></figcaption></figure></li>
+   <li>נפתח חלון של הום אסיסטנט בשם <span class="path">Name and assign</span> עם ארבעה מכשירים של ג'מיני. <b>לא צריך למלא כאן כלום.</b> לחצו <span class="path">Skip and finish</span>.
+    <figure class="shot" style="max-width:380px"><div class="sw"><img src="shots/s2d-name-and-assign.png" alt="אין צורך לבחור אזור. לוחצים Skip and finish" loading="lazy"><span class="bx" style="left:75%;top:93.5%;width:22.5%;height:5%"></span></div><figcaption>אין צורך לבחור אזור. לוחצים <bdi>Skip and finish</bdi></figcaption></figure></li>
+  </ol>
+  <p><b>איפה אתם עכשיו:</b> בעמוד של האינטגרציה <bdi>Google Gemini</bdi>. זה סימן שהחיבור הצליח. כדי להמשיך לחלק ב, לחצו על החץ חזרה בפינה השמאלית העליונה.</p>
+  <figure class="shot in" style="max-width:620px"><div class="sw"><img src="shots/s2e-gemini-page.png" alt="העמוד של ג'מיני אחרי החיבור. החץ חזרה מסומן" loading="lazy"><span class="bx" style="left:1.2%;top:1%;width:4.2%;height:9.5%"></span></div><figcaption>העמוד של ג'מיני אחרי החיבור. החץ חזרה מסומן</figcaption></figure>
+ </div><div></div></div>
+</article>
+
+<h2 id="part2" class="part">חלק ב: התקנת כריזה</h2>
+<p class="lead">מורידים את כריזה מחנות הקהילה. אם כבר התקנתם ככה אינטגרציה אחרת, למשל קול-שבת, שלבים 3 ו־4 יהיו קצרים יותר.</p>
+
+<article class="step" id="s3">
+ <div class="shead"><span class="num">3</span><div><h3>פתיחת חנות הקהילה</h3><span class="time">כדקה</span></div></div>
+ <div class="cols"><div>
+  <ol class="do">
+   <li>בתפריט הצד לחצו <span class="path">Settings</span>, ובמסך שנפתח לחצו <span class="path">Marketplace</span>.
+    <figure class="shot" style="max-width:620px"><div class="sw"><img src="shots/s3a-open-marketplace.png" alt="מסך ההגדרות. מסומנים Settings והשורה Marketplace" loading="lazy"><span class="bx" style="left:.3%;top:85.8%;width:15.5%;height:4.4%"></span><span class="bx" style="left:39%;top:61.6%;width:38%;height:6.8%"></span></div><figcaption>מסך ההגדרות. מסומנים <bdi>Settings</bdi> והשורה <bdi>Marketplace</bdi></figcaption></figure></li>
+   <li>בכניסה הראשונה החנות מציגה חלון אזהרה: מה שבחנות נכתב בידי הקהילה ולא נבדק על ידי הום אסיסטנט. סמנו <span class="path">I understand the risks and agree</span> ולחצו <span class="path">Continue</span>.
+    <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s3b-warning.png" alt="חלון האזהרה: מסמנים את התיבה ולוחצים Continue" loading="lazy"><span class="bx" style="left:3.5%;top:77.3%;width:93%;height:9%"></span><span class="bx" style="left:81%;top:91%;width:17%;height:7%"></span></div><figcaption>חלון האזהרה: מסמנים את התיבה ולוחצים <bdi>Continue</bdi></figcaption></figure></li>
+  </ol>
+  <p><b>איפה אתם עכשיו:</b> ברשימת החנות. החלון הזה מופיע רק בפעם הראשונה.</p>
+  <div class="note tip"><span>בגרסאות ישנות של הום אסיסטנט אין <bdi>Marketplace</bdi> בהגדרות. במקומה מתקינים את <bdi>HACS</bdi> לפי המדריך הרשמי שלה (כ־20 עד 30 דקות), והיא מופיעה בתפריט הצד: <a href="https://hacs.xyz/docs/use/" target="_blank" rel="noopener">מדריך ההתקנה של <bdi>HACS</bdi></a> <span class="printurl">hacs.xyz/docs/use</span></span></div>
+ </div><div></div></div>
+</article>
+
+<article class="step" id="s4">
+ <div class="shead"><span class="num">4</span><div><h3>הוספת כריזה לחנות</h3><span class="time">כ־3 דקות</span></div></div>
+ <div class="cols"><div>
+  <ol class="do">
+   <li>למעלה מימין לחצו <span class="path">Add from link</span>.
+    <figure class="shot" style="max-width:620px"><div class="sw"><img src="shots/s4a-add-from-link.png" alt="הכפתור Add from link בראש החנות" loading="lazy"><span class="bx" style="left:84.6%;top:3%;width:10.8%;height:13%"></span></div><figcaption>הכפתור <bdi>Add from link</bdi> בראש החנות</figcaption></figure></li>
+   <li>נפתח החלון <span class="path">Add from a GitHub link</span>. הדביקו בשדה את הכתובת של כריזה ולחצו <span class="path">Add</span>.
+    <div class="codebox"><pre>https://github.com/HomeMindIL/kriza</pre></div>
+    <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s4b-paste-link.png" alt="מדביקים את הכתובת ולוחצים Add" loading="lazy"></div><figcaption>מדביקים את הכתובת ולוחצים <bdi>Add</bdi></figcaption></figure></li>
+   <li>אם החנות עוד לא מחוברת לגיטהאב, נפתח החלון <span class="path">Connect GitHub</span>. הוא מסביר שהחיבור רק קורא מידע ציבורי ושאת הסיסמה של גיטהאב לא מקלידים בהום אסיסטנט. לחצו <span class="path">Continue</span>.
+    <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s4c-connect-github.png" alt="החיבור לגיטהאב: לוחצים Continue" loading="lazy"><span class="bx" style="left:81%;top:82%;width:17%;height:14%"></span></div><figcaption>החיבור לגיטהאב: לוחצים <bdi>Continue</bdi></figcaption></figure></li>
+   <li>החלון מראה קישור וקוד של 8 תווים. לחצו על הקישור <span class="path">github.com/login/device</span>. בלשונית שנפתחת התחברו לגיטהאב (אין חשבון? נרשמים בחינם באותו מסך), הקלידו את הקוד ואשרו.
+    <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s4d-github-code.png" alt="הקישור והקוד. בצילום הקוד מוסתר, אצלכם הוא יופיע" loading="lazy"><span class="bx" style="left:38.5%;top:45.5%;width:36%;height:5.5%"></span><span class="bx" style="left:20.5%;top:60.5%;width:59%;height:12%"></span></div><figcaption>הקישור והקוד. בצילום הקוד מוסתר, אצלכם הוא יופיע</figcaption></figure>
+    <div class="note warn"><span>הקוד תקף לזמן קצר. עשו את זה מיד. אם הוא פג, סגרו את החלון ולחצו שוב <bdi>Add from link</bdi>.</span></div></li>
+   <li>חזרו ללשונית של הום אסיסטנט. ברגע שגיטהאב מאשר, מופיעה ההודעה <span class="path">Reconfiguration was successful</span>. לחצו <span class="path">Close</span> (סימון 5 בצילום).</li>
+   <li>חזרתם לחלון <span class="path">Add from a GitHub link</span>, והכתובת עדיין בשדה. לחצו שוב <span class="path">Add</span> (סימון 6 בצילום).</li>
+  </ol>
+  <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s4e-reconfig-done.png" alt="אחרי החיבור לגיטהאב: סוגרים את ההודעה ולוחצים שוב Add" loading="lazy"><span class="pp" style="left:93%;top:53%">5</span><span class="pp" style="left:92%;top:76%">6</span></div><figcaption>אחרי החיבור לגיטהאב: סוגרים את ההודעה ולוחצים שוב <bdi>Add</bdi></figcaption></figure>
+  <ul class="legend"><li><b>5</b>סגירת ההודעה שהחיבור הצליח</li><li><b>6</b>שוב <bdi>Add</bdi>, הפעם כריזה נוספת</li></ul>
+  <p><b>מה קורה עכשיו:</b> החלון נטען לרגע ונסגר לבד. זה תקין: כריזה נוספה לחנות, אבל <b>עוד לא הותקנה</b>.</p>
+ </div><div></div></div>
+</article>
+
+<article class="step" id="s5">
+ <div class="shead"><span class="num">5</span><div><h3>התקנת כריזה</h3><span class="time">כ־2 דקות</span></div></div>
+ <div class="cols"><div>
+  <ol class="do">
+   <li>כריזה מופיעה עכשיו בראש החנות, תחת <span class="path">New</span>. לחצו עליה.
+    <figure class="shot" style="max-width:620px"><div class="sw"><img src="shots/s5a-store-new.png" alt="כריזה בראש החנות" loading="lazy"></div><figcaption>כריזה בראש החנות</figcaption></figure></li>
+   <li>בעמוד של כריזה לחצו <span class="path">Install</span>.
+    <figure class="shot" style="max-width:620px"><div class="sw"><img src="shots/s5b-store-page.png" alt="העמוד של כריזה בחנות. לוחצים Install" loading="lazy"></div><figcaption>העמוד של כריזה בחנות. לוחצים <bdi>Install</bdi></figcaption></figure></li>
+   <li>בחלון האישור לחצו שוב <span class="path">Install</span>.</li>
+  </ol>
+  <p><b>מה קורה עכשיו:</b> פס התקדמות רץ כמה שניות, ומיד אחריו נפתח לבד מסך ההגדרה של כריזה. לא צריך להפעיל מחדש את הום אסיסטנט.</p>
+  <div class="note tip"><span>סגרתם את מסך ההגדרה בטעות? בעמוד של כריזה בחנות מופיע עכשיו הכפתור <bdi>Set up</bdi>. לחצו עליו, והמסך ייפתח שוב.</span></div>
+ </div><div></div></div>
+</article>
+
+<h2 id="part3" class="part">חלק ג: הגדרה</h2>
+<p class="lead">שני מסכים קצרים: איפה להכריז, ואילו שמות צריכים עזרה בהגייה. בזמן ההגדרה שום רמקול לא משמיע כלום.</p>
+
+<article class="step" id="s6">
+ <div class="shead"><span class="num">6</span><div><h3>איפה להכריז?</h3><span class="time">כדקה</span></div></div>
+ <div class="cols"><div>
+  <p>זה המסך הראשון של ההגדרה (<span class="path">Where to announce?</span>, ובעברית "איפה להכריז?"). הוא כותב כמה רמקולים נמצאו בבית, וכולם כבר מסומנים. טלוויזיות לא נכללות ברשימה, חוץ מטלוויזיות של גוגל קאסט, שמופיעות לא מסומנות.</p>
+  <ol class="do">
+   <li>בדקו את רשימת הרמקולים (סימון 1). כדי להסיר רמקול לחצו על ה־✕ שלידו. לכל רמקול שנשאר ברשימה יהיה בלוח הבקרה מתג משלו, ואפשר לכבות אותו בלי לחזור להגדרות. רמקול שהסרתם כאן לא יקבל מתג. כדי להוסיף אותו אחר כך, חוזרים להגדרות (ראו "שינוי הגדרות" בהמשך).</li>
+   <li>קבעו את <span class="path">Announcement volume</span>, עוצמת ההכרזה (סימון 2). ברירת המחדל היא 50%. אחרי כל הכרזה כל רמקול חוזר לעוצמה שהייתה לו.</li>
+   <li>לחצו <span class="path">Submit</span> (סימון 3).</li>
+  </ol>
+  <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s6a-where.png" alt="המסך &quot;איפה להכריז&quot;" loading="lazy"><span class="bx" style="left:4%;top:33.6%;width:92%;height:27.6%"></span><span class="pp" style="left:4%;top:33.6%">1</span><span class="bx" style="left:4%;top:68.5%;width:92%;height:9.5%"></span><span class="pp" style="left:4%;top:68.5%">2</span><span class="bx" style="left:83.4%;top:93.6%;width:14%;height:5%"></span><span class="pp" style="left:83.4%;top:93.6%">3</span></div><figcaption>המסך "איפה להכריז"</figcaption></figure>
+  <ul class="legend"><li><b>1</b>הרמקולים שנמצאו</li><li><b>2</b>עוצמת ההכרזה</li><li><b>3</b>מעבר למסך הבא</li></ul>
+  <details class="more"><summary>מה יש בהגדרות המתקדמות (לרוב לא צריך לגעת)</summary>
+   <p>בתחתית המסך יש <span class="path">Advanced</span>, ובו שם הקול של ג'מיני. ברירת המחדל היא <bdi>sulafat</bdi>, אותו קול כמו בקול-שבת. אפשר לכתוב שם של קול אחר של ג'מיני.</p>
+   <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s6b-advanced.png" alt="ההגדרות המתקדמות, פתוחות" loading="lazy"></div><figcaption>ההגדרות המתקדמות, פתוחות</figcaption></figure>
+  </details>
+  <div class="note tip"><span>יש רמקולים שלא יודעים לנגן קובץ קול. המסך כותב את שמם כלא נתמכים.</span></div>
+  <div class="note tip"><span>אם במקום המסך הזה מופיע המסך <span class="path">A Hebrew voice is needed</span>, ג'מיני עוד לא מחובר. עשו את <a class="inl" href="#part1">חלק א</a>, חזרו למסך ולחצו <bdi>Submit</bdi>. המסך בודק שוב.</span></div>
+  <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s6x-voice-needed.png" alt="המסך שמופיע כשג'מיני עוד לא מחובר" loading="lazy"></div><figcaption>המסך שמופיע כשג'מיני עוד לא מחובר</figcaption></figure>
+ </div><div></div></div>
+</article>
+
+<article class="step" id="s7">
+ <div class="shead"><span class="num">7</span><div><h3>שמות שצריכים עזרה</h3><span class="time">כדקה, או דילוג</span></div></div>
+ <div class="cols"><div>
+  <p>לפעמים הקול אומר שם לא נכון, למשל של אחד מבני הבית. במסך הזה (<span class="path">Names that need help</span>) כותבים איך להגיד אותו. אפשר גם להשאיר ריק ולהוסיף אחר כך.</p>
+  <ol class="do">
+   <li>בשדה <span class="path">Name fixes</span> כתבו תיקון אחד בכל שורה: המילה כמו שהיא כתובה, סימן שוויון, ואיך להגיד אותה. אפשר עם ניקוד, או בכתיב שנשמע נכון. לדוגמה:
+    <div class="codebox"><pre>יובל = יוּבַל</pre></div></li>
+   <li>לחצו <span class="path">Submit</span>.</li>
+  </ol>
+  <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s7a-names.png" alt="המסך &quot;שמות שצריכים עזרה&quot;" loading="lazy"></div><figcaption>המסך "שמות שצריכים עזרה"</figcaption></figure>
+  <p>התיקון חל רק על מילים שלמות, וגם כשלפני המילה יש ו, ה, ב, כ, ל, מ או ש. למשל "וליובל" יתוקן גם הוא.</p>
+ </div><div></div></div>
+</article>
+
+<article class="step" id="s8">
+ <div class="shead"><span class="num">8</span><div><h3>סיום וההכרזה הראשונה</h3><span class="time">כ־2 דקות</span></div></div>
+ <div class="cols"><div>
+  <ol class="do">
+   <li>מופיע החלון של הום אסיסטנט <span class="path">Name and assign</span>, כבר עם האייקון של כריזה. <b>לא צריך למלא כאן כלום</b>. לחצו <span class="path">Skip and finish</span>.
+    <figure class="shot" style="max-width:440px"><div class="sw"><img src="shots/s8a-name-and-assign.png" alt="לוחצים Skip and finish" loading="lazy"><span class="bx" style="left:75.2%;top:84.4%;width:22.4%;height:11.4%"></span></div><figcaption>לוחצים <bdi>Skip and finish</bdi></figcaption></figure></li>
+   <li>אתם בעמוד של כריזה. בשדה <span class="path">Message</span> כתבו משפט קצר, למשל "בדיקה, שומעים אותי?". אפשר עד 255 תווים.</li>
+   <li>בדקו שהמתגים <span class="path">Play on …</span> דולקים ליד הרמקולים שבהם תרצו לשמוע.</li>
+   <li>ליד <span class="path">Announce</span> לחצו <span class="path">Press</span>.</li>
+  </ol>
+  <figure class="shot" style="max-width:360px"><div class="sw"><img src="shots/s8b-device-page.png" alt="העמוד של כריזה. המספרים הם הסעיפים שלמעלה: ההודעה, המתגים והכפתור" loading="lazy"><span class="bx" style="left:15.6%;top:20.5%;width:77.4%;height:9.8%"></span><span class="pp" style="left:15.6%;top:20.5%">2</span><span class="bx" style="left:80.8%;top:33.8%;width:13.6%;height:29.4%"></span><span class="pp" style="left:80.8%;top:33.8%">3</span><span class="bx" style="left:78.8%;top:12.9%;width:15%;height:6%"></span><span class="pp" style="left:78.8%;top:12.9%">4</span></div><figcaption>העמוד של כריזה. המספרים הם הסעיפים שלמעלה: ההודעה, המתגים והכפתור</figcaption></figure>
+  <p><b>מה קורה עכשיו:</b> שורת המצב <span class="path">Status</span> עוברת ל־<bdi>Creating the voice</bdi> (יוצר את הקול) ואז ל־<bdi>Speaking</bdi> (מכריז). הרמקולים משמיעים את ההודעה, חוזרים למה שניגנו, ושדה ההודעה מתרוקן לקראת הפעם הבאה.</p>
+ </div><div></div></div>
+</article>
+
+</div></section>
+
+<section class="band" id="use" style="padding-top:0"><div class="in">
+ <h2>שימוש יומיומי</h2>
+ <h3>מה רואים בעמוד של כריזה</h3>
+ <table class="stack"><thead><tr><th>שורה</th><th>מה היא עושה</th></tr></thead><tbody>
+  <tr><td><bdi>Message</bdi></td><td>שדה ההודעה. בטלפון אפשר ללחוץ על המיקרופון במקלדת ולהכתיב.</td></tr>
+  <tr><td><bdi>Play on …</bdi></td><td>מתג לכל רמקול. רק רמקולים שהמתג שלהם דולק משמיעים.</td></tr>
+  <tr><td><bdi>Volume</bdi></td><td>עוצמת ההכרזה, באחוזים.</td></tr>
+  <tr><td><bdi>Announce</bdi></td><td>מכריז את ההודעה ומרוקן את השדה.</td></tr>
+  <tr><td><bdi>Status</bdi></td><td>מה קורה עכשיו: <bdi>Ready</bdi> (מוכן), <bdi>Creating the voice</bdi> (יוצר את הקול), <bdi>Speaking</bdi> (מכריז), <bdi>Played</bdi> (הושמע), או הסבר כשיש בעיה: <bdi>No text</bdi> (אין טקסט, כתבו הודעה), <bdi>No speaker</bdi> (אין רמקול, הדליקו לפחות מתג אחד), <bdi>Voice not set up</bdi> (הקול לא מותקן, חברו את ג'מיני לפי חלק א), <bdi>Daily voice quota used up</bdi> (המכסה היומית של הקול נגמרה) או <bdi>Error</bdi> (שגיאה). בהום אסיסטנט בעברית מופיעות המילים שבסוגריים.</td></tr>
+ </tbody></table>
+
+ <h3>להוסיף ללוח הבקרה</h3>
+ <p>הכי נוח להכריז מכרטיס בלוח הבקרה, גם מהטלפון. אם זה לוח <span class="path">Overview</span> שהום אסיסטנט בנה לבד, לחצו קודם על העיפרון ואז על <span class="path">Take control</span>. אפשר גם ליצור לוח חדש רק לכריזה. בלוח שלכם לחצו על העיפרון למעלה, <span class="path">+ Add card</span>, גללו עד <span class="path">Manual</span>, ומחקו את מה שכתוב שם. הדביקו את זה ולחצו <span class="path">Save</span>:</p>
+ <div class="codebox"><pre>type: entities
+title: כריזה
+entities:
+  - entity: text.kriza_message
+    name: הודעה
+  - entity: button.kriza_announce
+    name: הכרזה
+  - entity: number.kriza_volume
+    name: עוצמה
+  - entity: sensor.kriza_status
+    name: מצב</pre></div> <figure class="shot" style="max-width:460px"><div class="sw"><img src="shots/s9a-card.png" alt="הכרטיס בלוח הבקרה" loading="lazy"></div><figcaption>הכרטיס בלוח הבקרה</figcaption></figure>
+ <p>רוצים בכרטיס גם את המתגים של הרמקולים? הוסיפו לרשימה שורה לכל רמקול. השם הוא <bdi>switch.kriza_speaker_</bdi> ואחריו שם הישות של הרמקול עצמו, בלי <bdi>media_player.</bdi> שבהתחלה. למשל לרמקול <bdi>media_player.kitchen</bdi>:</p>
+ <div class="codebox"><pre>  - entity: switch.kriza_speaker_kitchen
+    name: מטבח</pre></div>
+ <p>את השם המדויק רואים בעמוד של כריזה: לחצו על המתג ואז על גלגל השיניים, והשם מופיע בשדה <span class="path">Entity ID</span>.</p>
+
+ <h3>מה חוזר אחרי ההכרזה</h3>
+ <p>כל מערכת רמקולים חוזרת בדרך הכי טובה שהיא יודעת. יש מערכות שיכולות לשמור את מה שהתנגן ולהחזיר הכול, כולל הקבוצות בין החדרים. רמקולים שיודעים "להכריז" בעצמם מנמיכים את מה שמתנגן וממשיכים לבד. בשאר הרמקולים כריזה זוכרת את העוצמה, ההשתקה, הכניסה (למשל טלוויזיה או פטיפון) ואם הרמקול היה כבוי, ומחזירה אותם. האם השיר ימשיך מאותה שנייה בדיוק, תלוי ברמקול. הפירוט לפי סוג מערכת נמצא בעמוד של כריזה בגיטהאב.</p>
+
+ <h3>הכרזות מאוטומציות</h3>
+ <p>אפשר להכריז גם מאוטומציה, למשל כשהשער נפתח או כשהכביסה מוכנה. בעורך האוטומציות הוסיפו פעולה, חפשו <bdi>Kriza</bdi> ובחרו <bdi>Announce</bdi>. אפשר גם להדביק במצב <span class="path">Edit in YAML</span>:</p>
+ <div class="codebox"><pre>action: kriza.announce
+data:
+  message: "הכביסה מוכנה"
+  volume: 40
+  entity_id:
+    - media_player.kitchen
+    - media_player.living_room</pre></div>
+ <p>בדוגמה ההכרזה נשמעת רק בשני הרמקולים שברשימה (<bdi>volume</bdi> ו־<bdi>entity_id</bdi> אפשר להשמיט). בלי <bdi>entity_id</bdi> היא נשמעת ברמקולים שהמתג שלהם דולק. הפעולה מסתיימת רק אחרי שההכרזה נגמרה, ולכן אפשר לשרשר אחריה פעולות נוספות. זכרו שכל הודעה חדשה משתמשת בהקראה אחת מהמכסה היומית.</p>
+
+ <h3>שינוי הגדרות</h3>
+ <p>פתחו <span class="path">Settings › Devices &amp; services</span>, לחצו על <bdi>Kriza</bdi>, ובעמוד שנפתח לחצו על גלגל השיניים. נפתחים אותם שני מסכים: איפה להכריז, ושמות שצריכים עזרה.</p>
+
+ <h3>פרטיות</h3>
+ <p>הדבר היחיד שיוצא מהבית הוא טקסט ההודעה, שנשלח לגוגל כדי להפוך לקול. אל תכתבו בהודעות סיסמאות או מידע רגיש.</p>
+</div></section>
+
+<section class="band" id="trouble" style="padding-top:0"><div class="in">
+ <h2>תקלות נפוצות</h2>
+ <details class="more"><summary>משהו לא עובד? פתחו את רשימת התקלות</summary>
+  <table class="stack"><thead><tr><th>מה קורה</th><th>מה לבדוק</th></tr></thead><tbody>
+   <tr><td>לחצתי על כפתור ההכרזה ושום דבר לא נשמע</td><td>מה כתוב בשורה <bdi>Status</bdi>. כשיש בעיה, מופיעה גם התראה בהום אסיסטנט עם הסיבה. הקול נוצר לפני שנוגעים ברמקולים, ולכן במקרה כזה המוזיקה לא נקטעת, וההודעה נשארת בשדה כדי לנסות שוב.</td></tr>
+   <tr><td><bdi>Daily voice quota used up</bdi></td><td>המכסה החינמית של ג'מיני, כעשר הקראות חדשות ביום, נגמרה. היא מתחדשת למחרת. הודעה שכבר נאמרה פעם, מילה במילה, עדיין תושמע.</td></tr>
+   <tr><td>במסך ההגדרה מופיע <bdi>A Hebrew voice is needed</bdi></td><td>ג'מיני לא מחובר. עשו את חלק א, חזרו למסך ולחצו <bdi>Submit</bdi>.</td></tr>
+   <tr><td>רמקול חסר ברשימה, או אין לו מתג בלוח</td><td>מתג יש רק לרמקולים שנשארו ברשימה בהגדרה. פתחו <span class="path">Settings › Devices &amp; services › Kriza</span>, לחצו על גלגל השיניים והוסיפו אותו.</td></tr>
+   <tr><td>הטלוויזיה שלי לא ברשימה</td><td>בכוונה: ברשימה מופיעים רמקולים בלבד. טלוויזיה של גוגל קאסט כן מופיעה, אבל לא מסומנת.</td></tr>
+   <tr><td>אחרי הלחיצה כתוב <bdi>No text</bdi>, <bdi>No speaker</bdi> או <bdi>Voice not set up</bdi></td><td>אין הודעה בשדה, אין אף מתג רמקול דולק, או שג'מיני עוד לא מחובר (חלק א).</td></tr>
+   <tr><td>רמקול מופיע כלא נתמך</td><td>הוא לא יודע לנגן קובץ קול, למשל רמקול שיודע רק לדבר בקול של העוזר שלו.</td></tr>
+   <tr><td>המוזיקה לא חזרה בדיוק מאותו מקום</td><td>זה תלוי ברמקול. העוצמה והכניסה תמיד חוזרות.</td></tr>
+   <tr><td>שם נשמע לא נכון</td><td>הוסיפו אותו ל"שמות שצריכים עזרה" בהגדרות.</td></tr>
+   <tr><td>אין <bdi>Marketplace</bdi> בהגדרות, או אין כפתור <bdi>Add from link</bdi></td><td>יש לכם גרסה ישנה, עם <bdi>HACS</bdi>. בתוך <bdi>HACS</bdi> לחצו על שלוש הנקודות למעלה ← <bdi>Custom repositories</bdi>, הדביקו את הכתובת, בחרו סוג <bdi>Integration</bdi> ולחצו <bdi>Add</bdi>. אחרי ההורדה הפעילו מחדש את הום אסיסטנט, ואז הוסיפו את כריזה דרך <bdi>Add integration</bdi>.</td></tr>
+  </tbody></table>
+  <p style="margin-top:16px">המסכים בהום אסיסטנט מתעדכנים מדי פעם, ולכן ייתכן שתראו מסך קצת שונה מהצילומים. משהו לא ברור? כתבו לנו במאגר:</p>
+  <p><a href="https://github.com/HomeMindIL/kriza" target="_blank" rel="noopener">המאגר של כריזה בגיטהאב</a> <span class="printurl">github.com/HomeMindIL/kriza</span></p>
+ </details>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="in">
+ <span class="brand"><span class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><circle cx="12" cy="14.5" r="2.2"/></svg></span><span class="bname">HomeMind<b>IL</b><small>by RS</small></span></span>
+ <p style="margin-top:14px">מדריכים לבית חכם, בעברית ובגובה העיניים.</p>
+ <p><a href="https://homemindil.github.io/">לכל המדריכים באתר <bdi>HomeMindIL by RS</bdi></a></p>
+ <p>המדריך והאינטגרציה הם פרויקט עצמאי בקוד פתוח. אין להם קשר רשמי, חסות או אישור מצד גוגל, הום אסיסטנט, נאבו קאסה, גיטהאב או יצרני הרמקולים. כל הסימנים המסחריים שייכים לבעליהם.</p>
+ <p>המדריך מסופק כמו שהוא, ללא אחריות. אתם אחראים להגדרות של המערכת שלכם ולעמידה בתנאי השימוש של כל שירות. כל השמות במדריך בדויים.</p>
+</div></footer>
+
+
+<script>
+{
+ for (const box of document.querySelectorAll('.codebox')) {
+  const b = document.createElement('button');
+  b.className = 'copy'; b.type = 'button'; b.textContent = 'העתקה';
+  b.addEventListener('click', async () => {
+   const text = box.querySelector('pre').textContent;
+   try { await navigator.clipboard.writeText(text); b.textContent = 'הועתק'; }
+   catch (e) { b.textContent = 'סמנו והעתיקו'; }
+   setTimeout(() => { b.textContent = 'העתקה'; }, 1800);
+  });
+  box.appendChild(b);
+ }
+}
+</script>
+
+<script>
+addEventListener('beforeprint',()=>document.querySelectorAll('details.more').forEach(d=>d.open=true));
+if(matchMedia('print').matches)document.querySelectorAll('details.more').forEach(d=>d.open=true);
+document.addEventListener('click',e=>{
+ const img=e.target.closest('.shot img'); if(!img||img.closest('.lb'))return;
+ const lb=document.createElement('div'); lb.className='lb';
+ const c=img.closest('.sw').cloneNode(true); lb.appendChild(c);
+ if(innerWidth<700){c.style.setProperty('width',Math.max(img.naturalWidth*1.4,innerWidth-24)+'px','important');lb.style.alignItems='flex-start';lb.style.justifyContent='flex-start'}
+ const x=document.createElement('button'); x.className='x'; x.type='button'; x.textContent='×'; x.setAttribute('aria-label','סגירה'); lb.appendChild(x);
+ lb.addEventListener('click',ev=>{if(ev.target===lb||ev.target===x)lb.remove()});
+ document.body.appendChild(lb);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.lb')?.remove()});
+</script>
+</body>
+</html>

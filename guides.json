@@ -18,6 +18,15 @@
       "icon": "assets/icons/kol-shabbat.png",
       "repo": "https://github.com/HomeMindIL/kol-shabbat",
       "version": "0.1.4"
+    },
+    {
+      "id": "kriza",
+      "name": "Kriza",
+      "title_he": "כריזה",
+      "description_he": "מקלידים הודעה, והבית מכריז אותה בקול עברי טבעי של ג׳מיני ברמקולים שבחרתם. אחר כך הרמקולים חוזרים למה שעשו קודם.",
+      "icon": "assets/icons/kriza.png",
+      "repo": "https://github.com/HomeMindIL/kriza",
+      "version": "0.1.0"
     }
   ],
   "guides": [
@@ -44,6 +53,18 @@
       "version": "0.1.4",
       "updated": "2026-12-08",
       "pdf": "kol-shabbat-guide-he.pdf"
+    },
+    {
+      "slug": "kriza",
+      "integration": "kriza",
+      "status": "published",
+      "title_he": "כריזה: מקלידים הודעה, והבית מכריז אותה בקול עברי",
+      "description_he": "מדריך התקנה מלא בעברית, צעד אחר צעד, עם צילום מסך לכל פעולה: מפתח חינמי לג׳מיני, התקנה מהחנות ובחירת הרמקולים.",
+      "time_he": "כ־20 דקות",
+      "icon": "assets/icons/kriza.png",
+      "version": "0.1.0",
+      "updated": "2026-12-09",
+      "pdf": "kriza-guide-he.pdf"
     }
   ]
 }
