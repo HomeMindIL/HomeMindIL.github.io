@@ -247,9 +247,9 @@ main a[href^="http"]::before{content:"🔗";font-size:14px}
 main a[href^="http"]::after{content:"↗";font-size:15px;opacity:.9}
 main a[href^="http"]:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(91,91,240,.45)}
 @media print{main a[href^="http"]{display:inline;padding:0;background:none;color:var(--indigo)!important;box-shadow:none;margin:0}main a[href^="http"]::before,main a[href^="http"]::after{content:none}}
-.dl{display:inline-block;background:var(--indigo);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:12px}@media print{.dl{display:none}}
 a.brand{color:inherit;text-decoration:none}
 .nav a.home{gap:7px;background:var(--indigo);color:#fff}.nav a.home:hover,.nav a.home:focus-visible{background:var(--indigo);color:#fff;filter:brightness(1.1)}.nav a.home:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dl{display:inline-block;background:var(--indigo);color:#fff!important;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:12px}@media print{.dl{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -289,7 +289,7 @@ a.brand{color:inherit;text-decoration:none}
 
 <nav class="nav" aria-label="ניווט במדריך"><div class="scroll">
  <a class="home" href="https://homemindil.github.io/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>לדף הבית</a>
- <a href="#how">איך זה עובד</a><a href="#need">מה צריך</a><a href="#s1">1. התקנה</a><a href="#s2">2. כתובת חיצונית</a><a href="#s3">3. ג'מיני</a><a href="#s4">4. הרשאות</a><a href="#s5">5. אפליקציה במטא</a><a href="#s6">6. <bdi>Token</bdi> ו־<bdi>App secret</bdi></a><a href="#s7">7. הגדרת הבוט</a><a href="#s8">8. חיבור ופרסום</a><a href="#alerts">התראות</a><a href="#safety">אבטחה</a><a href="#trouble">תקלות</a>
+ <a href="#how">איך זה עובד</a><a href="#need">מה צריך</a><a href="#s1">1. התקנה</a><a href="#s2">2. כתובת חיצונית</a><a href="#s3">3. ג'מיני</a><a href="#s4">4. הרשאות</a><a href="#s5">5. אפליקציה במטא</a><a href="#s6">6. <bdi>Token</bdi> ו־<bdi>App secret</bdi></a><a href="#s7">7. הגדרת הבוט</a><a href="#s8">8. חיבור ופרסום</a><a href="#alerts">התראות</a><a href="#timers">לזמן מוגבל</a><a href="#safety">אבטחה</a><a href="#trouble">תקלות</a>
 </div></nav>
 
 <main>
@@ -585,6 +585,28 @@ whatsapp_business_management</pre></div>
  </div>
 </div></section>
 
+<section class="band" id="timers" style="padding-top:0"><div class="in">
+ <h2>לזמן מוגבל, או בעוד זמן מה</h2>
+ <p>מגרסה 1.3.0 אפשר לבקש מהבוט לעשות משהו רק לזמן מה, או מאוחר יותר. כותבים בשפה רגילה, בלי מילה מיוחדת:</p>
+ <ul>
+  <li>"תדליק את הדוד ל־5 דקות": הדוד נדלק עכשיו, והבוט מכבה אותו לבד אחרי 5 דקות.</li>
+  <li>"כבה את האור לשעה": האור נכבה עכשיו, ונדלק שוב אחרי שעה.</li>
+  <li>"תכבה את המזגן בעוד שעה", או "תדליק את האור בעוד דקה ותשאיר אותו דלוק למשך 3 דקות".</li>
+  <li>אפשר גם לפי שעה: "תדליק את הדוד עד 19:00", "תדליק את המזגן מ־20:00 עד 22:00".</li>
+  <li>"מה מתוזמן?" מציג מה מחכה, ו"בטל את התזמון" מבטל.</li>
+ </ul>
+ <p>כשמגיע הזמן תקבלו הודעה בוואטסאפ עם מה שקרה באמת, למשל: "⏰ כמתוזמן, כיביתי את הדוד". אם משהו לא הסתדר, תקבלו הודעה עם סימן אזהרה ⚠️ שאומרת מה לבדוק.</p>
+ <div class="need">
+  <div class="item"><div><b>אילו מכשירים</b><p>אורות, מתגים, מאווררים, מזגנים, מכשירי אדים ומתגי עזר, כל עוד הם חשופים לעוזר (שלב 4). מנעולים, שערים, תריסים ואזעקה לא מתוזמנים, בכוונה.</p></div></div>
+  <div class="item"><div><b>רק הדלקה וכיבוי</b><p>עד 24 שעות קדימה, ולמשך עד 24 שעות. לא "תכוון את המזגן ל־24 בשש", ולא משהו שחוזר כל יום: לזה יש אוטומציות.</p></div></div>
+  <div class="item"><div><b>כבר דלוק?</b><p>אם המכשיר כבר דלוק וביקשתם להדליק אותו לחצי שעה, הבוט לא משנה כלום עכשיו, אבל כן מכבה אותו בעוד חצי שעה, ואומר לכם את זה. וכך גם בכיוון ההפוך.</p></div></div>
+  <div class="item"><div><b>אם הבית היה כבוי</b><p>התזמונים נשמרים גם אחרי הפעלה מחדש. כיבוי שהתעכב יתבצע כשהבית חוזר, עם הערה שבוצע באיחור. הדלקה שהתעכבה ביותר מ־15 דקות לא תתבצע, ותקבלו על כך הודעה.</p></div></div>
+  <div class="item"><div><b>כל אחד והתזמונים שלו</b><p>הפעולה מתבצעת בהרשאות של מי שביקש. כל אדם רואה ומבטל רק את שלו, עד 20 תזמונים ממתינים לאדם.</p></div></div>
+  <div class="item"><div><b>עלות</b><p>אין עלות חדשה. אם עברו יותר מ־24 שעות מההודעה האחרונה שלכם לבוט, ההודעה נשלחת בתבנית, בדיוק כמו התראה.</p></div></div>
+ </div>
+ <div class="note tip"><span>כבר התקנתם גרסה קודמת? בהום אסיסטנט פתחו את <span class="path">HACS</span>, ליד האינטגרציה יופיע עדכון. אם הוא לא מופיע, בתפריט שלוש הנקודות בחרו לרענן את המידע. עדכנו והפעילו את הום אסיסטנט מחדש. ההגדרות, המספרים המורשים והחיבור למטא נשארים כמו שהם.</span></div>
+</div></section>
+
 <section class="band" id="safety" style="padding-top:0"><div class="in">
  <h2>אבטחה ופרטיות</h2>
  <div class="need">
@@ -594,6 +616,8 @@ whatsapp_business_management</pre></div>
   <div class="item"><div><b>לאן עובר הטקסט</b><p>תוכן ההודעות עובר דרך מטא ודרך ספק הבינה המלאכותית. קראו את תנאי הפרטיות שלהם, וספרו על כך לבני הבית שאתם מוסיפים.</p></div></div>
   <div class="item"><div><b>היכן נשמרים הפרטים</b><p>ה־<bdi>Access token</bdi> וה־<bdi>App secret</bdi> נשמרים רק בהגדרות של הום אסיסטנט אצלכם.</p></div></div>
   <div class="item"><div><b>בוט לבית, לא צ'אט כללי</b><p>הבוט עונה רק על נושאים שקשורים לבית, בהתאם לכללים של מטא.</p></div></div>
+  <div class="item"><div><b>מי שהוסר, מפסיק</b><p>אדם שהוסר מרשימת המורשים, או שהמשתמש שלו בהום אסיסטנט שונה או הושבת, לא מקבל יותר תשובות, ותזמונים שלו לא מתבצעים. חריג אחד: מה שהוא הדליק "לזמן מה" עדיין ייכבה בזמן.</p></div></div>
+  <div class="item"><div><b>מחיקה מוחקת הכול</b><p>מחיקת האינטגרציה מוחקת גם את מה שהיא שמרה: מתי כל אדם כתב לאחרונה, ותזמונים שממתינים.</p></div></div>
   <div class="item"><div><b>יומן ההודעות</b><p>טקסט ההודעות נשמר במסד הנתונים של הבית כאירוע. אפשר להחריג אותו בהגדרות של רכיב ההקלטה.</p></div></div>
  </div>
 </div></section>
@@ -611,6 +635,9 @@ whatsapp_business_management</pre></div>
    <tr><td>עבד יום אחד והפסיק</td><td>כנראה השתמשתם ב־<bdi>Access token</bdi> הזמני. צרו <bdi>Access token</bdi> של <bdi>System user</bdi> (שלב 6) והחליפו אותו בהגדרות האינטגרציה.</td></tr>
    <tr><td>הבוט אומר שהשירות עמוס</td><td>ג'מיני עמוס או שהמכסה של המפתח נגמרה. נסו שוב בעוד דקה, ובדקו את המכסה בגוגל אי־איי סטודיו.</td></tr>
    <tr><td>הבוט אומר שלא הבין</td><td>זה מכוון: כשההודעה לא ברורה הוא לא מנחש. נסחו שוב, או ענו "כן" אם הוא הציע פירוש נכון. אם זה קורה עם מכשיר מסוים, תנו לו כינוי ברור בעברית (שלב 4).</td></tr>
+   <tr><td>ביקשתי "לחצי שעה" והמכשיר נשאר דלוק</td><td>כנראה מותקנת גרסה ישנה מ־1.3.0. עדכנו את האינטגרציה והפעילו את הום אסיסטנט מחדש (ההסבר בחלק "לזמן מוגבל").</td></tr>
+   <tr><td>הגיעה הודעה עם ⚠️ על תזמון</td><td>הבוט ניסה לבצע את הפעולה, אבל המכשיר לא הגיע למצב המבוקש, או שהבית לא פעל בזמן. בדקו את המכשיר בהום אסיסטנט.</td></tr>
+   <tr><td>בתזמון הבוט לא מוצא את המכשיר</td><td>הוא מוצא מכשיר גם בניסוח קצת שונה, כל עוד רק מכשיר אחד מתאים. תנו למכשיר כינוי ברור בעברית (שלב 4), וודאו שהוא חשוף לעוזר.</td></tr>
    <tr><td>הבוט לא מכיר מכשיר</td><td>המכשיר לא חשוף לעוזר. חזרו לשלב 4.</td></tr>
    <tr><td>הבוט עונה רק על טקסט</td><td>כרגע זה צפוי: הודעות קוליות ותמונות לא נתמכות.</td></tr>
   </tbody>
