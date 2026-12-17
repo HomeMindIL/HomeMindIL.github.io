@@ -198,6 +198,47 @@ def with_meta(text, block):
     return re.sub(r"(<title>.*?</title>\n)", lambda m: m.group(1) + block + "\n", text, count=1, flags=re.S)
 
 
+MORE_CSS = ("<style>.sm{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--line)}.sm .in{max-width:1080px;margin:0 auto}"
+            ".sm h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 14px}.sm ul{list-style:none;margin:0;padding:0;display:grid;"
+            "grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}"
+            ".sm li a{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;"
+            "padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:700;line-height:1.35;min-height:64px}"
+            ".sm li a:hover{border-color:var(--indigo)}.sm li img{flex:none;width:40px;height:40px;border-radius:11px}"
+            ".sm p{margin:16px 0 0;color:var(--muted);font-size:15.5px}@media print{.sm{display:none}}</style>")
+
+
+def more_block(data, ints, page):
+    """'More guides' + where to report a problem, placed before the footer of a guide page."""
+    me = next(g for g in data["guides"] if g["slug"] + "/index.html" == page)
+    others = [g for g in data["guides"] if g["status"] == "published" and g is not me]
+    items = "\n".join(f'  <li><a href="../{e(g["slug"])}/"><img src="../{e(g["icon"])}" alt="" width="40" height="40" loading="lazy">'
+                      f'<span>{e(g["title_he"])}</span></a></li>' for g in others)
+    ask = ""
+    if me.get("integration"):
+        repo = ints[me["integration"]]["repo"]
+        ask = (f'\n <p>נתקעתם, או מצאתם טעות במדריך? אפשר לפתוח דיווח בעמוד הקוד של האינטגרציה: '
+               f'<a href="{e(repo)}/issues">דיווח בגיטהאב</a>.</p>')
+    return (f'<!-- site:more -->\n{MORE_CSS}\n<section class="sm" aria-label="עוד מדריכים"><div class="in">\n'
+            f' <h2>עוד מדריכים באתר</h2>\n <ul>\n{items}\n </ul>{ask}\n'
+            f' <p><a href="../">לכל המדריכים והאינטגרציות</a></p>\n</div></section>\n<!-- /site:more -->')
+
+
+def with_more(text, block):
+    if "<!-- site:more -->" in text:
+        return re.sub(r"<!-- site:more -->.*?<!-- /site:more -->", lambda m: block, text, flags=re.S)
+    if text.count('<footer class="band foot">') != 1:
+        fail("guide page has no single <footer class=\"band foot\"> to place the more-guides block before")
+    return text.replace('<footer class="band foot">', block + "\n" + '<footer class="band foot">')
+
+
+def sitemap(data):
+    urls = [(data["site"]["url"], ""), (data["site"]["url"] + "guides/", "")]
+    urls += [(data["site"]["url"] + g["slug"] + "/", g["updated"]) for g in data["guides"] if g["status"] == "published"]
+    rows = "\n".join(f"  <url><loc>{e(u)}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for u, d in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + rows + "\n</urlset>\n")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -217,6 +258,8 @@ def main():
             new = render(new, blocks(data, ints, a.base, up))
         elif a.out:
             continue
+        else:
+            new = with_more(new, more_block(data, ints, page))
         if a.out:
             dst = Path(a.out) / page
             dst.parent.mkdir(parents=True, exist_ok=True)
@@ -227,6 +270,16 @@ def main():
             else:
                 (SITE / page).write_text(new, encoding="utf-8")
                 print(f"updated {page}")
+    if not a.out:
+        extra = {"sitemap.xml": sitemap(data), "robots.txt": f"User-agent: *\nAllow: /\nSitemap: {data['site']['url']}sitemap.xml\n"}
+        for name, body in extra.items():
+            f = SITE / name
+            if not f.is_file() or f.read_text(encoding="utf-8") != body:
+                if a.check:
+                    stale.append(name)
+                else:
+                    f.write_text(body, encoding="utf-8")
+                    print(f"updated {name}")
     if a.out:
         shutil.copytree(SITE / "assets", Path(a.out) / "assets", dirs_exist_ok=True)
         print(f"wrote copy to {a.out} (guide links -> {a.base or 'relative'})")
