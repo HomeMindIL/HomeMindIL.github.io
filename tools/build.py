@@ -6,6 +6,11 @@ The pages are hand-written HTML. Only the blocks between
 are generated, so the page stays readable and works with no JavaScript, from file://,
 on GitHub Pages and as a claude.ai artifact.
 
+It also writes the link-preview block (<!-- site:meta --> ... <!-- /site:meta -->: description,
+canonical, Open Graph, favicon) into the <head> of the two site pages AND of every published
+guide page, from guides.json. A guide folder copied again from its source loses the block;
+running this script puts it back. The share images come from tools/og.py.
+
 Usage (run from anywhere; stdlib only):
     python3 tools/build.py              rewrite index.html and guides/index.html in place
     python3 tools/build.py --check      exit 1 if a page is out of date (nothing written)
@@ -38,6 +43,8 @@ def fail(msg):
 
 def load():
     data = json.loads((SITE / "guides.json").read_text(encoding="utf-8"))
+    if not data.get("site", {}).get("url", "").endswith("/"):
+        fail('site.url is missing or does not end with "/"')
     ints = {i["id"]: i for i in data["integrations"]}
     for i in data["integrations"]:
         for k in ("id", "name", "title_he", "description_he", "icon", "repo", "version"):
@@ -144,6 +151,53 @@ def render(text, parts):
     return re.sub(r"<!-- catalog:([a-z]+) -->.*?<!-- /catalog:\1 -->", sub, text, flags=re.S)
 
 
+def meta_block(data, ints, page):
+    """Head tags for link previews. page = 'index.html', 'guides/index.html' or '<slug>/index.html'."""
+    site = data["site"]
+    root = site["url"]
+    up = "../" * page.count("/")
+    src = (SITE / page).read_text(encoding="utf-8")
+    title = html.unescape(re.search(r"<title>(.*?)</title>", src, re.S).group(1).strip())
+    if page in site["pages"]:
+        info, kind = site["pages"][page], "website"
+        desc, share = info["description_he"], info["share"]
+    else:
+        g = next(g for g in data["guides"] if g["slug"] + "/index.html" == page)
+        kind, share = "article", g.get("share") or {}
+        desc = ints[g["integration"]]["description_he"] if g.get("integration") else g["description_he"]
+        title = g["title_he"]
+    if not share.get("image"):
+        fail(f"{page}: no share.image (run tools/og.py and add it to guides.json)")
+    if not (SITE / share["image"]).is_file():
+        fail(f"{page}: share image {share['image']} not found (run python3 tools/og.py)")
+    url = root + page[: -len("index.html")]
+    alt = f'{share.get("title_he") or title} · {site["name"]}'
+    tags = [
+        f'<meta name="description" content="{e(desc)}">',
+        f'<link rel="canonical" href="{e(url)}">',
+        f'<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">',
+        f'<meta property="og:type" content="{kind}">',
+        f'<meta property="og:site_name" content="{e(site["name"])}">',
+        '<meta property="og:locale" content="he_IL">',
+        f'<meta property="og:title" content="{e(title)}">',
+        f'<meta property="og:description" content="{e(desc)}">',
+        f'<meta property="og:url" content="{e(url)}">',
+        f'<meta property="og:image" content="{e(root + share["image"])}">',
+        '<meta property="og:image:type" content="image/png">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{e(alt)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    return "<!-- site:meta -->\n" + "\n".join(tags) + "\n<!-- /site:meta -->"
+
+
+def with_meta(text, block):
+    if "<!-- site:meta -->" in text:
+        return re.sub(r"<!-- site:meta -->.*?<!-- /site:meta -->", lambda m: block, text, flags=re.S)
+    return re.sub(r"(<title>.*?</title>\n)", lambda m: m.group(1) + block + "\n", text, count=1, flags=re.S)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -154,10 +208,15 @@ def main():
         sys.exit("--base is only for --out copies; the site itself uses relative links")
     data, ints = load()
     stale = []
-    for page in PAGES:
+    guide_pages = [g["slug"] + "/index.html" for g in data["guides"] if g["status"] == "published"]
+    for page in PAGES + guide_pages:
         up = "../" * page.count("/")
         src = (SITE / page).read_text(encoding="utf-8")
-        new = render(src, blocks(data, ints, a.base, up))
+        new = with_meta(src, meta_block(data, ints, page))
+        if page in PAGES:
+            new = render(new, blocks(data, ints, a.base, up))
+        elif a.out:
+            continue
         if a.out:
             dst = Path(a.out) / page
             dst.parent.mkdir(parents=True, exist_ok=True)

@@ -1,5 +1,26 @@
 {
   "_readme": "Catalog of the HomeMindIL by RS site. Edit this file, then run: python3 tools/build.py  (it rewrites the generated parts of index.html and guides/index.html). Steps: ~/.claude/skills/homemindil-guide/references/site.md",
+  "site": {
+    "url": "https://homemindil.github.io/",
+    "name": "HomeMindIL by RS",
+    "pages": {
+      "index.html": {
+        "description_he": "אינטגרציות חינמיות בקוד פתוח להום אסיסטנט, ומדריכי התקנה בעברית ובגובה העיניים: צעד אחר צעד, עם צילום מסך לכל פעולה.",
+        "share": {
+          "image": "assets/og/home.png",
+          "pill_he": "קוד פתוח · בעברית",
+          "title_he": "בית חכם, בעברית",
+          "sub_he": "אינטגרציות חינמיות להום אסיסטנט, ומדריכי התקנה בגובה העיניים"
+        }
+      },
+      "guides/index.html": {
+        "description_he": "כל מדריכי ההתקנה של HomeMindIL by RS, בעברית ובגובה העיניים.",
+        "share": {
+          "image": "assets/og/home.png"
+        }
+      }
+    }
+  },
   "integrations": [
     {
       "id": "whatsapp-assist-bridge",
@@ -40,7 +61,13 @@
       "icon": "assets/icons/whatsapp-assist-bridge.svg",
       "version": "1.4.0",
       "updated": "2026-12-17",
-      "pdf": "whatsapp-bot-guide-he.pdf"
+      "pdf": "whatsapp-bot-guide-he.pdf",
+      "share": {
+        "image": "assets/og/whatsapp-bot.png",
+        "pill_he": "מדריך התקנה בעברית",
+        "title_he": "הבית עונה בוואטסאפ",
+        "sub_he": "מדריך התקנה מלא להום אסיסטנט, צעד אחר צעד"
+      }
     },
     {
       "slug": "kol-shabbat",
@@ -52,7 +79,13 @@
       "icon": "assets/icons/kol-shabbat.png",
       "version": "0.1.4",
       "updated": "2026-12-08",
-      "pdf": "kol-shabbat-guide-he.pdf"
+      "pdf": "kol-shabbat-guide-he.pdf",
+      "share": {
+        "image": "assets/og/kol-shabbat.png",
+        "pill_he": "מדריך התקנה בעברית",
+        "title_he": "קול שבת",
+        "sub_he": "הבית מספר את פרשת השבוע, לפני כל שבת"
+      }
     },
     {
       "slug": "kriza",
@@ -64,7 +97,13 @@
       "icon": "assets/icons/kriza.png",
       "version": "0.1.1",
       "updated": "2026-12-12",
-      "pdf": "kriza-guide-he.pdf"
+      "pdf": "kriza-guide-he.pdf",
+      "share": {
+        "image": "assets/og/kriza.png",
+        "pill_he": "מדריך התקנה בעברית",
+        "title_he": "כריזה",
+        "sub_he": "מקלידים הודעה, והבית מכריז אותה בקול עברי"
+      }
     },
     {
       "slug": "ac-remote",
@@ -75,7 +114,13 @@
       "icon": "assets/icons/ac-remote.svg",
       "version": "",
       "updated": "2026-12-09",
-      "pdf": "ac-remote-guide-he.pdf"
+      "pdf": "ac-remote-guide-he.pdf",
+      "share": {
+        "image": "assets/og/ac-remote.png",
+        "pill_he": "מדריך התקנה בעברית",
+        "title_he": "מזגן בלי וויי־פיי",
+        "sub_he": "מלמדים שלט חכם לשלוט בו מהטלפון"
+      }
     }
   ]
 }
